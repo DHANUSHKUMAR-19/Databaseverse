@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Engineering — pipelines, streaming & lakehouses | DatabaseVerse</title>
+  <meta name="description" content="Data engineering, made clear: ETL vs ELT, Kafka and Flink streaming, Airflow and dbt, warehouses vs lakehouses (Snowflake, BigQuery, Databricks, Iceberg, Delta), data quality, interview questions and a pipeline chooser. Free, no signup." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://databaseverse.com/data-engineering" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://databaseverse.com/data-engineering" />
+  <meta property="og:title" content="Data Engineering — DatabaseVerse" />
+  <meta property="og:description" content="Pipelines, streaming, lakehouses and the plumbing that turns raw events into decisions — with a pipeline chooser, learning path and interview prep." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/engage.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/universe.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script>
+    (function () {
+      var isProd = /^(www\.)?databaseverse\.com$/.test(location.hostname);
+      var s = document.createElement('script'); s.async = true;
+      s.src = isProd ? 'https://assets.adobedtm.com/01296dd00565/a42dd287d8cf/launch-054eefbb1b75.min.js'
+                     : 'https://assets.adobedtm.com/01296dd00565/a42dd287d8cf/launch-f305d0022692-development.min.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/liquid.css" />
+  <link rel="stylesheet" href="css/intelligence.css" />
+  <link rel="stylesheet" href="css/superb.css" />
+  <link rel="stylesheet" href="css/flagship.css" />
+  <link rel="stylesheet" href="css/calm.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/webpage.css" />
+  <link rel="stylesheet" href="css/verse-ai.css" />
+  <link rel="stylesheet" href="css/restore.css" />
+  <script src="js/glass.js" defer></script>
+  <meta name="theme-color" content="#050607" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- NAV -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="nav-logo" href="index.html"><span class="logo-icon">D</span><span class="logo-text-main">Database</span><span class="logo-text-dim">Verse</span></a>
+  <ul class="nav-links" id="navLinks" role="list">
+    <li class="nav-item" data-nav="databases">
+      <a class="nav-top" href="database/index.html">Databases</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Databases submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="database/index.html#verse-guide"><b>Verse Guide</b><span>Describe your app, get a ranked pick</span></a>
+          <a href="database/index.html#verse-map"><b>Verse Map</b><span>23 databases as planets in 7 systems</span></a>
+          <a href="database/index.html#databases"><b>Catalogue</b><span>Search and filter all 23</span></a>
+          <a href="best-database-for/index.html"><b>Best database for…</b><span>Recommended stacks by use case</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="compare">
+      <a class="nav-top" href="compare/index.html">Compare</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Compare submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="database/index.html#comparator"><b>Compare Arena</b><span>Any two databases, head-to-head</span></a>
+          <a href="compare/postgresql-vs-mysql.html"><b>PostgreSQL vs MySQL</b><span>The classic decision, verdict first</span></a>
+          <a href="compare/postgresql-vs-mongodb.html"><b>PostgreSQL vs MongoDB</b><span>SQL or documents?</span></a>
+          <a href="database/index.html#quiz"><b>60-second quiz</b><span>Four questions, one verdict</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="practice">
+      <a class="nav-top" href="playground.html">Practice</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Practice submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="playground.html"><b>Playground</b><span>Real SQL, MongoDB & Redis in-browser</span></a>
+          <a href="interview.html"><b>Interview Prep</b><span>DBMS topics, SQL patterns, 30-day plan</span></a>
+          <a href="cheatsheets/index.html"><b>Cheat Sheets</b><span>SQL, PostgreSQL, MongoDB, Redis — printable</span></a>
+          <a href="learn.html"><b>Missions</b><span>Flashcards, scored quiz, daily question</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="ai">
+      <a class="nav-top" href="ai.html">AI</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="AI submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="agents.html#agent-builder"><b>Build Your Agent</b><span>Goal, tools, memory, guardrails — blueprint in minutes</span></a>
+          <a href="ai.html"><b>AI Verse</b><span>LLMs, RAG, embeddings, evals</span></a>
+          <a href="data-engineering.html"><b>Data Engineering</b><span>Pipelines, Kafka, lakehouses, dbt</span></a>
+          <a href="radar.html"><b>Radar</b><span>Fresh AI & market signals, daily</span></a>
+          <a href="radar.html#free-credits"><b>Free tokens & credits</b><span>Official free-tier tracker</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="jobs">
+      <a class="nav-top" href="careers.html">Jobs</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Jobs submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="careers.html"><b>Latest openings</b><span>Auto-updated, skill-matched</span></a>
+          <a href="interview.html"><b>Interview Prep</b><span>Get ready to apply</span></a>
+          <a href="data-engineering.html#de-path"><b>Data Engineer Path</b><span>Pipelines to lakehouse, with XP</span></a>
+          <a href="worlds.html#learning-paths"><b>Learning Paths</b><span>Backend, Data, AI, System Design</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="tools">
+      <a class="nav-top" href="tools.html">Tools</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Tools submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="tools.html"><b>Developer Tools</b><span>Schema, regex, JSONPath, indexes</span></a>
+          <a href="architecture.html"><b>Architecture Builder</b><span>Design a stack for your app</span></a>
+          <a href="architecture.html#concept-labs"><b>Concept Labs</b><span>CAP, B-tree, JOIN & cache simulators</span></a>
+          <a href="worlds.html"><b>Developer Worlds</b><span>System design, APIs, DevOps & more</span></a>
+      </div></div>
+    </li>
+  </ul>
+  <div class="nav-right">
+    <span class="dv-theme-wrap"><button type="button" class="dv-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Colour theme: Obsidian. Activate to change theme." title="Theme: Obsidian — click to change"><span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Obsidian</span><span aria-hidden="true">&#9662;</span></button></span>
+    <a href="playground.html" class="nav-pill">&#9654; Run Query</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</nav>
+<main class="page-wrap" id="main-content">
+  <section class="page-hero" aria-label="Data Engineering hero">
+    <p class="crumb"><a href="index.html">DatabaseVerse</a> · Explore · Data Engineering</p>
+    <h1>Data <em>Engineering</em></h1>
+    <p class="lede">Pipelines, streaming and lakehouses — the plumbing that turns raw events into decisions. ETL vs ELT, Kafka vs Flink, warehouse vs lakehouse, with a chooser, a path and interview prep.</p>
+    <div class="hero-ctas"><a href="#pipeline-chooser" class="btn btn-lg btn-amber">Choose my pipeline</a><a href="#de-path" class="btn btn-lg btn-ghost">Start the path</a></div>
+    <div class="hero-chips"><span>ETL / ELT</span><span>Kafka · Flink · Spark</span><span>Airflow · dbt</span><span>Iceberg · Delta</span><span>Interview prep</span></div>
+  </section>
+
+  <section class="pv-section" id="pipeline-chooser" aria-label="Pipeline chooser"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Interactive</span><h2>Batch, streaming, or <em>lakehouse?</em></h2><p>Answer three questions; get an architecture with the trade-off named. No hype — most teams need boring batch done well.</p></div>
+    <div id="deChooser" class="de-chooser"><div class="live-fallback"><b>Pipeline chooser</b><span>Freshness, volume and sources decide the stack: streaming for seconds, ELT lakehouse at scale, simple batch otherwise.</span></div></div>
+  </div></section>
+
+  <section class="pv-section" id="etl-elt" aria-label="ETL vs ELT"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Core decision</span><h2>ETL vs <em>ELT</em></h2><p>Where should transformation live — before loading, or inside the warehouse?</p></div>
+    <div class="de-flow" aria-label="Modern ELT flow">
+      <div class="de-node"><b>Sources</b><span>Apps, APIs, events, files</span></div><span class="de-arrow">→</span>
+      <div class="de-node"><b>Ingest</b><span>Airbyte, Fivetran, Kafka Connect</span></div><span class="de-arrow">→</span>
+      <div class="de-node"><b>Land raw</b><span>Object storage / warehouse staging</span></div><span class="de-arrow">→</span>
+      <div class="de-node"><b>Transform</b><span>dbt models, tested &amp; versioned</span></div><span class="de-arrow">→</span>
+      <div class="de-node"><b>Serve</b><span>BI, APIs, ML features, reverse ETL</span></div>
+    </div>
+    <div class="bento">
+      <article class="pv-card glass half"><h3>ETL — transform first</h3><p>Clean and shape data in a processing engine (Spark, Glue) before loading. Still right when data must be masked/tokenised before it lands, or the target cannot handle raw volume. Cost: logic lives outside the warehouse, harder to reprocess history.</p></article>
+      <article class="pv-card glass half"><h3>ELT — load, then transform</h3><p>Land raw, transform with SQL where compute is elastic (Snowflake, BigQuery, Databricks) using dbt. Reprocessing is cheap when logic changes — and it always changes. The modern default for analytics.</p></article>
+    </div>
+  </div></section>
+
+  <section class="pv-section" id="streaming" aria-label="Batch vs streaming"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Freshness</span><h2>Batch vs <em>streaming</em></h2><p>Kafka, Flink and Spark Structured Streaming — when events beat schedules.</p></div>
+    <table class="de-table"><thead><tr><th></th><th>Batch</th><th>Streaming</th></tr></thead><tbody>
+      <tr><th>Freshness</th><td>Minutes to daily</td><td>Seconds</td></tr>
+      <tr><th>Stack</th><td>Airflow/Dagster + dbt + warehouse</td><td>Kafka + Flink / Spark Streaming + lakehouse</td></tr>
+      <tr><th>Hard parts</th><td>Backfills, idempotent loads, late files</td><td>Exactly-once, watermarks, late/out-of-order events, state</td></tr>
+      <tr><th>Choose when</th><td>Dashboards, reports, ML training sets</td><td>Fraud, pricing, alerting, live product features</td></tr>
+    </tbody></table>
+    <p style="margin-top:1rem">Kafka is the log everything flows through; Flink is the stateful processor for true event-time streaming; Spark Structured Streaming reuses the Spark/SQL skills teams already have. Start with the <a class="pv-link" href="database/index.html#verse-map">Verse Map</a> time-series and streaming-adjacent stores, then design the whole system in the <a class="pv-link" href="architecture.html">Architecture Builder</a>.</p>
+  </div></section>
+
+  <section class="pv-section" id="lakehouse" aria-label="Warehouse vs lakehouse"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Storage</span><h2>Warehouse vs <em>lakehouse</em></h2><p>Snowflake and BigQuery vs Databricks, Iceberg and Delta on object storage.</p></div>
+    <div class="bento">
+      <article class="pv-card glass"><h3>Warehouses</h3><p>Snowflake, BigQuery, Redshift: managed SQL analytics with separation of storage and compute. Fastest path to governed BI; watch credit/slot costs on unpartitioned scans.</p></article>
+      <article class="pv-card glass"><h3>Lakehouses</h3><p>Iceberg, Delta Lake and Hudi add ACID transactions, time travel and schema evolution to Parquet on S3/GCS. One copy serves SQL, Spark and ML — no warehouse/lake duplication.</p></article>
+      <article class="pv-card glass"><h3>Modelling</h3><p>Star schemas still win for BI; data vault suits audit-heavy integration; one-big-table suits wide, fast-moving product analytics. Model for the questions, not the source systems.</p></article>
+    </div>
+  </div></section>
+
+  <section class="pv-section" id="orchestration" aria-label="Orchestration"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Reliability</span><h2>Orchestration &amp; <em>idempotency</em></h2><p>Airflow and Dagster run the DAG; idempotent tasks make re-runs safe.</p></div>
+    <div class="bento">
+      <article class="pv-card glass half"><h3>The replay rule</h3><p>A pipeline re-runs yesterday’s batch and revenue doubles — the load was not idempotent. Merge/upsert on a natural key, or delete-then-insert per partition, so reprocessing any window produces the same result.</p></article>
+      <article class="pv-card glass half"><h3>Backfills are a feature</h3><p>Parameterise by logical date, keep raw data immutable, and test backfill paths before you need them at 2 a.m. Freshness SLOs + alerting beat heroic debugging.</p></article>
+    </div>
+  </div></section>
+
+  <section class="pv-section" id="quality" aria-label="Data quality and lineage"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Trust</span><h2>Quality, contracts &amp; <em>lineage</em></h2><p>A dashboard nobody trusts is worse than no dashboard.</p></div>
+    <div class="bento">
+      <article class="pv-card glass"><h3>Tests at the boundary</h3><p>dbt tests, Great Expectations, freshness and volume checks on every critical table. Fail the pipeline loudly; never publish silently wrong numbers.</p></article>
+      <article class="pv-card glass"><h3>Data contracts</h3><p>Producers own schema, semantics and SLOs. Breaking changes get versions and notice — like APIs, because they are APIs.</p></article>
+      <article class="pv-card glass"><h3>Lineage</h3><p>Trace any metric back to source rows. When finance asks “why did revenue move?”, lineage turns a week of archaeology into an afternoon.</p></article>
+    </div>
+  </div></section>
+
+  <section class="pv-section" id="more-topics" aria-label="More data engineering topics"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Go deeper</span><h2>The topics that <em>complete the picture</em></h2><p>CDC, reverse ETL, semantic layers, Spark internals, cloud stacks, real-time OLAP, feature stores and cost — the rest of the modern data stack.</p></div>
+    <div class="bento">
+      <article class="pv-card glass"><h3>CDC — change data capture</h3><p>Debezium reads the database WAL/binlog and streams row changes to Kafka: no polling, no missed deletes, near-real-time replicas and search indexes. Pair with a schema registry so breaking changes fail loudly.</p></article>
+      <article class="pv-card glass"><h3>Reverse ETL</h3><p>Warehouse → Salesforce, HubSpot, ad platforms (Hightouch, Census). The warehouse becomes the source of truth for product and marketing, not just dashboards.</p></article>
+      <article class="pv-card glass"><h3>Semantic layer &amp; metrics</h3><p>dbt Semantic Layer / Cube define “revenue” once; every BI tool and API reads the same definition. Kills the two-dashboards-two-numbers problem.</p></article>
+      <article class="pv-card glass"><h3>Spark internals</h3><p>Partitions, shuffle, skew and spill decide whether a job runs in minutes or melts the cluster. Broadcast small joins, salt hot keys, watch the DAG — not just the code.</p></article>
+      <article class="pv-card glass"><h3>SQL &amp; Python for DE</h3><p>Window functions, incremental merges and idempotent SQL in dbt; Python for ingestion, APIs and orchestration glue. These two carry 90% of the job.</p></article>
+      <article class="pv-card glass"><h3>Cloud DE stacks</h3><p>AWS: S3 + Glue/EMR + Redshift/Athena. GCP: GCS + Dataflow/Dataproc + BigQuery. Azure: ADLS + Synapse/Fabric. Same patterns, different logos — learn the pattern.</p></article>
+      <article class="pv-card glass"><h3>Real-time OLAP</h3><p>ClickHouse, Druid and Pinot answer dashboard queries over billions of fresh rows in sub-seconds. Reach for them when the warehouse is too slow or too expensive for user-facing analytics.</p></article>
+      <article class="pv-card glass"><h3>Feature stores</h3><p>Feast/Tecton serve the same features offline for training and online for inference — no training-serving skew, point-in-time correctness included.</p></article>
+      <article class="pv-card glass"><h3>Cost optimisation</h3><p>Partition pruning, clustering, incremental models, warehouse auto-suspend and query-history audits. The cheapest pipeline is the one that scans less.</p></article>
+    </div>
+  </div></section>
+
+  <section class="pv-section" id="de-path" aria-label="Data Engineering learning path"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Learning path · XP</span><h2>Become a <em>data engineer</em></h2><p>Twelve steps from analytical SQL to designing pipelines in interviews. Progress saves in your browser.</p></div>
+    <div id="dePath"><p class="section-sub">Analytical SQL · Columnar thinking · ETL vs ELT · Orchestration · Streaming · Lakehouse · Quality · Interview drill</p></div>
+    <p style="margin-top:1rem">See the full <a class="pv-link" href="worlds.html#learning-paths">Data Engineer path</a> alongside Backend, AI and System Design, then check <a class="pv-link" href="careers.html">data roles hiring now</a> and your skill match.</p>
+  </div></section>
+
+  <section class="pv-section" id="interview" aria-label="Data engineering interview questions"><div class="pv-wrap">
+    <div class="pv-head"><span class="section-label">Interview prep</span><h2>Questions they <em>actually ask</em></h2><p>With the shape of a senior answer.</p></div>
+    <div class="bento">
+      <article class="pv-card glass half"><h3>“Design ingestion for 1B events/day”</h3><p>Kafka partitioned by key, schema registry, stream processor for validation/dedupe, lakehouse landing with compaction, freshness SLOs and dead-letter queues. Name failure modes unprompted.</p></article>
+      <article class="pv-card glass half"><h3>“Batch or streaming?”</h3><p>Ask the freshness requirement first. Seconds → streaming with its exactly-once cost; hourly → batch ELT. Senior answers price the complexity, not just pick the shiny option.</p></article>
+      <article class="pv-card glass half"><h3>“Revenue doubled after a re-run”</h3><p>Non-idempotent load. Fix with merge on natural key or partition overwrite, add row-count reconciliation, and make replay a tested path.</p></article>
+      <article class="pv-card glass half"><h3>“Warehouse or lakehouse?”</h3><p>Governed BI fast → warehouse. One copy for SQL + ML + streaming, open formats → Iceberg/Delta lakehouse. Often both: lakehouse storage, warehouse serving.</p></article>
+    </div>
+    <p style="margin-top:1rem">More drills: <a class="pv-link" href="interview.html">Interview Prep</a> · <a class="pv-link" href="learn.html?tab=interview">scored quiz</a> · <a class="pv-link" href="playground.html">analytical SQL live</a></p>
+  </div></section>
+</main>
+<section class="newsletter-strip" id="verse-letter" aria-label="The Verse Letter — newsletter waitlist">
+  <h2>The Verse Letter — launching soon</h2>
+  <p>Join the waitlist for database decisions, interview patterns and free-credit alerts. One useful email a week when we launch — no spam, ever. Meanwhile, the <a href="cheatsheets/sql.html">SQL cheat sheet</a> is free right now, no email needed.</p>
+  <div class="newsletter-form"><input type="email" placeholder="you@company.com" aria-label="Email address" /><button type="button">Join waitlist</button></div>
+  <p class="newsletter-note">Email delivery is not live yet — joining saves your spot in this browser, and we will announce the launch on the site.</p>
+</section>
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-sitemap">
+    <div><a class="nav-logo" href="index.html"><span class="logo-icon">D</span><span class="logo-text-main">Database</span><span class="logo-text-dim">Verse</span></a>
+      <p style="color:var(--text-2);font-size:.9rem;margin-top:.8rem">The developer universe: databases at the core, AI, agents, architecture, careers and fresh signals orbiting around them. Free, no login.</p>
+      <div class="footer-social" style="margin-top:1rem">
+        <a href="https://x.com/dhanushbangady" target="_blank" rel="noopener" aria-label="Twitter / X">X</a>
+        <a href="https://www.linkedin.com/in/dhanush-kumar-609387221/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://github.com/DHANUSHKUMAR-19/Databaseverse" target="_blank" rel="noopener" aria-label="GitHub repository">GH</a>
+        <a href="https://medium.com/@dhanushkumar19" target="_blank" rel="noopener" aria-label="Medium">M</a>
+      </div></div>
+    <nav aria-label="Explore"><h3>Explore</h3><ul>
+      <li><a href="database/index.html#verse-map">Verse Map</a></li><li><a href="database/index.html#databases">Databases</a></li>
+      <li><a href="data-engineering.html">Data Engineering</a></li><li><a href="worlds.html">Developer Worlds</a></li><li><a href="index.html#trending">Trending in the Verse</a></li><li><a href="architecture.html">Architecture Builder</a></li>
+      <li><a href="database/index.html">All 23 databases</a></li><li><a href="compare/index.html">Comparisons</a></li><li><a href="best-database-for/index.html">Best database for…</a></li></ul></nav>
+    <nav aria-label="AI"><h3>AI</h3><ul>
+      <li><a href="ai.html">AI Verse</a></li><li><a href="agents.html#agent-builder">Build Your Agent</a></li><li><a href="agents.html">Agentic AI Lab</a></li>
+      <li><a href="radar.html">AI &amp; Market Radar</a></li><li><a href="radar.html#free-credits">Free tokens &amp; credits</a></li></ul></nav>
+    <nav aria-label="Build"><h3>Build</h3><ul>
+      <li><a href="playground.html">Playground</a></li><li><a href="tools.html">Developer Tools</a></li>
+      <li><a href="architecture.html#concept-labs">Concept Labs</a></li><li><a href="ai.html#rag-builder">RAG Builder</a></li></ul></nav>
+    <nav aria-label="Learn"><h3>Learn</h3><ul>
+      <li><a href="learn.html">Missions</a></li><li><a href="worlds.html#learning-paths">Learning Paths</a></li>
+      <li><a href="careers.html">Careers &amp; Jobs</a></li><li><a href="interview.html">Interview Prep</a></li>
+      <li><a href="cheatsheets/index.html">Cheat Sheets</a></li><li><a href="learn.html?tab=interview">Interview Quiz</a></li></ul></nav>
+  </div>
+  <p class="footer-disclosure">How we make money, honestly: DatabaseVerse is free and rankings are never for sale. Some links may become affiliate links in future, and clearly labelled sponsor slots may appear — recommendations will never be bought. <a href="index.html#methodology">Our methodology</a>.</p>
+  <div class="footer-copy" style="text-align:center;padding:0 1.25rem 2rem">&copy; <span class="js-year">2026</span> <a href="index.html">DatabaseVerse</a> &mdash; built for engineers</div>
+</footer>
+<div id="toast" role="status" aria-live="polite"><span class="toast-icon">&#10003;</span><span class="toast-msg"></span></div>
+<script type="module" src="./js/datalayer.js"></script>
+<script type="module">
+  import { initNav, initNewsletter } from './js/nav.js';
+  import { initGlobalSearch } from './js/engage.js';
+  import { initMotion } from './js/motion.js';
+  import { initFlagship } from './js/flagship.js';
+  import { initIntelligence } from './js/intelligence.js';
+  import { initVerseAi } from './js/verse-ai.js';
+  import { initUniverse } from './js/universe.js';
+  import { initDataEng } from './js/data-eng.js';
+  initNav(); initGlobalSearch(); initNewsletter();
+  initUniverse();
+  initDataEng();
+  initIntelligence();
+  initVerseAi();
+  initMotion();
+  initFlagship();
+</script>
+</body>
+</html>

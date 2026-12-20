@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.databaseverse.com/sitemap.xml
+Sitemap: https://databaseverse.com/sitemap.xml

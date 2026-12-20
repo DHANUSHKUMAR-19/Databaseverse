@@ -3,12 +3,12 @@
  * Glossary, Interview Q&A, Benchmarks, Migration Guides
  */
 'use strict';
-import { showToast, copyText } from './nav.js';
+import { showToast, copyText, updateUrlParams, getUrlParam, shareLink, copyShareText } from './nav.js';
 
 /* ══════════════════════════════════════
    DATA
 ══════════════════════════════════════ */
-const GLOSSARY = [
+export const GLOSSARY = [
   { term:'ACID',          def:'Atomicity, Consistency, Isolation, Durability. The four properties that guarantee database transactions are processed reliably.',                                            tags:['transactions','SQL'] },
   { term:'BASE',          def:'Basically Available, Soft-state, Eventually consistent. The alternative to ACID used by many distributed NoSQL systems.',                                                   tags:['NoSQL','distributed'] },
   { term:'B-Tree',        def:'Balanced tree data structure used by most relational databases to implement indexes. Provides O(log n) lookups, inserts, and deletes.',                                     tags:['indexing','internals'] },
@@ -44,7 +44,7 @@ const GLOSSARY = [
   { term:'Window Function',def:'SQL function that computes a value across a set of related rows ("window") without collapsing them into one row. E.g. RANK(), LAG(), SUM() OVER (PARTITION BY ...).',   tags:['SQL'] },
 ];
 
-const IQA = [
+export const IQA = [
   {
     n:1, diff:'easy', q:'What is the difference between DELETE, TRUNCATE, and DROP?',
     a:'DELETE removes specific rows and can be rolled back (logged). TRUNCATE removes all rows instantly with minimal logging, cannot be rolled back in most databases, but keeps the table structure. DROP removes the entire table structure and all its data permanently.',
@@ -243,27 +243,136 @@ const MIGRATIONS = [
 /* ══════════════════════════════════════
    INIT
 ══════════════════════════════════════ */
-export function initLearn() {
-  // Tab switching
-  document.querySelectorAll('.learn-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.learn-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.learn-section').forEach(s => s.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.section)?.classList.add('active');
-    });
+const TAB_BY_SECTION = {
+  'sec-glossary': 'glossary', 'sec-iqa': 'interview',
+  'sec-bench': 'benchmarks', 'sec-migrate': 'migrations',
+};
+const SECTION_BY_TAB = Object.fromEntries(
+  Object.entries(TAB_BY_SECTION).map(([k, v]) => [v, k]));
+
+function activateLearnTab(sectionId, { updateUrl = true } = {}) {
+  document.querySelectorAll('.learn-tab').forEach(t => {
+    const on = t.dataset.section === sectionId;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', String(on));
   });
+  document.querySelectorAll('.learn-section').forEach(sec =>
+    sec.classList.toggle('active', sec.id === sectionId));
+  if (updateUrl && TAB_BY_SECTION[sectionId]) {
+    updateUrlParams({ tab: TAB_BY_SECTION[sectionId] });
+  }
+}
+
+export function initLearn() {
+  document.querySelectorAll('.learn-tab').forEach(tab => {
+    tab.addEventListener('click', () => activateLearnTab(tab.dataset.section));
+  });
+  const tabParam = getUrlParam('tab');
+  if (SECTION_BY_TAB[tabParam]) activateLearnTab(SECTION_BY_TAB[tabParam], { updateUrl: false });
 
   initGlossary();
   initIQA();
   initBenchmarks();
   initMigrations();
+
+  // Deep-linked search (from global search)
+  const q = getUrlParam('q');
+  if (q) {
+    if (tabParam === 'interview') {
+      const input = document.getElementById('iqaSearch');
+      if (input) { input.value = q; input.dispatchEvent(new Event('input')); }
+    } else {
+      const input = document.getElementById('glossarySearch');
+      if (input) { input.value = q; input.dispatchEvent(new Event('input')); }
+    }
+  }
 }
 
 /* ── GLOSSARY ── */
+const LEARNED_KEY = 'dbv-learned-glossary';
+function loadLearned() {
+  try { return new Set(JSON.parse(localStorage.getItem(LEARNED_KEY) || '[]')); }
+  catch { return new Set(); }
+}
+function saveLearned(set) {
+  try { localStorage.setItem(LEARNED_KEY, JSON.stringify([...set])); } catch {}
+}
+
 function initGlossary() {
   const grid = document.getElementById('glossaryGrid');
   if (!grid) return;
+  const learned = loadLearned();
+  let flashMode = false;
+  let flashIdx = 0;
+  let flashFlipped = false;
+  const flashOrder = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term));
+
+  function updateProgress() {
+    const fill = document.getElementById('glossaryProgressFill');
+    const label = document.getElementById('glossaryProgressLabel');
+    const pct = Math.round((learned.size / GLOSSARY.length) * 100);
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.textContent = `${learned.size}/${GLOSSARY.length} terms learned (${pct}%)`;
+  }
+
+  function renderFlashcard() {
+    const host = document.getElementById('flashcardHost');
+    if (!host) return;
+    const g = flashOrder[flashIdx];
+    const isLearned = learned.has(g.term);
+    host.innerHTML = `
+      <div class="flash-wrap">
+        <button type="button" class="flash-card" id="flashCard"
+          aria-label="Flashcard for ${g.term}. Activate to ${flashFlipped ? 'hide' : 'reveal'} the definition.">
+          <span class="flash-term">${g.term}</span>
+          ${flashFlipped
+            ? `<span class="flash-def">${g.def}</span>`
+            : `<span class="flash-hint">Tap / press Enter to reveal definition</span>`}
+        </button>
+        <div class="flash-controls">
+          <button class="btn btn-sm btn-ghost" id="flashPrev">&larr; Prev</button>
+          <button class="btn btn-sm ${isLearned ? 'btn-teal' : 'btn-amber'}" id="flashKnow">
+            ${isLearned ? '&#10003; Learned' : 'I know this'}</button>
+          <button class="btn btn-sm btn-ghost" id="flashShuffle">Shuffle</button>
+          <button class="btn btn-sm btn-ghost" id="flashNext">Next &rarr;</button>
+        </div>
+        <div class="flash-count">Card ${flashIdx + 1} of ${flashOrder.length}</div>
+      </div>`;
+    document.getElementById('flashCard').addEventListener('click', () => {
+      flashFlipped = !flashFlipped; renderFlashcard();
+    });
+    document.getElementById('flashPrev').addEventListener('click', () => {
+      flashIdx = (flashIdx - 1 + flashOrder.length) % flashOrder.length;
+      flashFlipped = false; renderFlashcard();
+    });
+    document.getElementById('flashNext').addEventListener('click', () => {
+      flashIdx = (flashIdx + 1) % flashOrder.length;
+      flashFlipped = false; renderFlashcard();
+    });
+    document.getElementById('flashShuffle').addEventListener('click', () => {
+      for (let i = flashOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashOrder[i], flashOrder[j]] = [flashOrder[j], flashOrder[i]];
+      }
+      flashIdx = 0; flashFlipped = false; renderFlashcard();
+    });
+    document.getElementById('flashKnow').addEventListener('click', () => {
+      learned.has(g.term) ? learned.delete(g.term) : learned.add(g.term);
+      saveLearned(learned); updateProgress(); renderFlashcard();
+      if (learned.size === GLOSSARY.length) showToast('All terms learned — glossary complete!');
+    });
+  }
+
+  document.getElementById('flashcardToggle')?.addEventListener('click', e => {
+    flashMode = !flashMode;
+    e.currentTarget.classList.toggle('active', flashMode);
+    e.currentTarget.setAttribute('aria-pressed', String(flashMode));
+    e.currentTarget.textContent = flashMode ? 'Browse terms' : 'Flashcards';
+    grid.classList.toggle('hidden', flashMode);
+    document.getElementById('flashcardHost')?.classList.toggle('hidden', !flashMode);
+    if (flashMode) renderFlashcard();
+  });
+  updateProgress();
 
   function render(filter = '', letter = '') {
     const items = GLOSSARY
@@ -276,12 +385,28 @@ function initGlossary() {
 
     grid.innerHTML = items.length
       ? items.map(g => `
-          <div class="gterm">
+          <div class="gterm${learned.has(g.term) ? ' learned' : ''}">
             <div class="gterm-word">${g.term}</div>
             <div class="gterm-def">${g.def}</div>
             <div class="gterm-tags">${g.tags.map(t => `<span class="gterm-tag">${t}</span>`).join('')}</div>
+            <button type="button" class="gterm-learned-btn" data-term="${g.term}"
+              aria-pressed="${learned.has(g.term)}"
+              aria-label="Mark ${g.term} as ${learned.has(g.term) ? 'not learned' : 'learned'}">
+              ${learned.has(g.term) ? '&#10003; Learned' : 'Mark as learned'}</button>
           </div>`).join('')
       : `<div style="color:var(--text-3);font-family:var(--font-mono);grid-column:1/-1">No terms found.</div>`;
+
+    grid.querySelectorAll('.gterm-learned-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const term = btn.dataset.term;
+        learned.has(term) ? learned.delete(term) : learned.add(term);
+        saveLearned(learned);
+        updateProgress();
+        render(document.getElementById('glossarySearch')?.value.toLowerCase().trim() || '',
+               document.querySelector('.alpha-btn.active')?.dataset.letter || '');
+        if (learned.size === GLOSSARY.length) showToast('All terms learned — glossary complete!');
+      });
+    });
   }
 
   render();
@@ -328,7 +453,20 @@ function initIQA() {
       : `<div style="color:var(--text-3);font-family:var(--font-mono);grid-column:1/-1">No questions found.</div>`;
 
     grid.querySelectorAll('.iqa-card').forEach(card => {
-      card.querySelector('.iqa-q')?.addEventListener('click', () => card.classList.toggle('open'));
+      const head = card.querySelector('.iqa-q');
+      if (head) {
+        head.setAttribute('role', 'button');
+        head.setAttribute('tabindex', '0');
+        head.setAttribute('aria-expanded', 'false');
+        const toggle = () => {
+          const open = card.classList.toggle('open');
+          head.setAttribute('aria-expanded', String(open));
+        };
+        head.addEventListener('click', toggle);
+        head.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      }
     });
   }
 
@@ -347,6 +485,120 @@ function initIQA() {
   document.getElementById('iqaSearch')?.addEventListener('input', e => {
     render(activeDiff, e.target.value.toLowerCase());
   });
+
+  initIqaQuiz(grid);
+}
+
+/* ── SCORED INTERVIEW QUIZ ── */
+function initIqaQuiz(grid) {
+  const startBtn = document.getElementById('iqaQuizStart');
+  const host = document.getElementById('iqaQuizHost');
+  if (!startBtn || !host) return;
+
+  const bestLabel = document.getElementById('iqaBestLabel');
+  const showBest = () => {
+    try {
+      let best = null; try { best = JSON.parse(localStorage.getItem('dbv-iqa-best') || 'null'); } catch {}
+      if (best && bestLabel) {
+        bestLabel.textContent = `Best: ${best.score}/${best.total} · best streak ${best.streak}`;
+      }
+    } catch {}
+  };
+  showBest();
+
+  let order = [], idx = 0, score = 0, streak = 0, bestStreak = 0, revealed = false;
+
+  function renderCard() {
+    if (idx >= order.length) { renderResults(); return; }
+    const item = order[idx];
+    host.innerHTML = `
+      <div class="iqa-quiz-card">
+        <div class="iqa-quiz-meta">
+          <span>Question <b>${idx + 1}/${order.length}</b></span>
+          <span>Score <b>${score}</b></span>
+          <span>Streak <b>${streak}</b></span>
+          <span>${item.diff}</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${order.length}"
+             aria-valuenow="${idx}" aria-label="Quiz progress">
+          <div class="progress-fill" style="width:${(idx / order.length) * 100}%"></div>
+        </div>
+        <div class="iqa-quiz-q" style="margin-top:var(--s-6)">${item.q}</div>
+        ${revealed ? `<div class="iqa-quiz-a">${item.a}</div>` : ''}
+        <div class="iqa-quiz-actions">
+          ${revealed
+            ? `<button class="btn btn-md btn-amber" id="iqaKnew">I knew this</button>
+               <button class="btn btn-md btn-ghost" id="iqaMissed">I didn't know</button>`
+            : `<button class="btn btn-md btn-amber" id="iqaReveal">Reveal answer</button>`}
+          <button class="btn btn-md btn-ghost" id="iqaQuit">Quit quiz</button>
+        </div>
+      </div>`;
+    document.getElementById('iqaReveal')?.addEventListener('click', () => { revealed = true; renderCard(); });
+    document.getElementById('iqaKnew')?.addEventListener('click', () => answer(true));
+    document.getElementById('iqaMissed')?.addEventListener('click', () => answer(false));
+    document.getElementById('iqaQuit').addEventListener('click', endQuiz);
+  }
+
+  function answer(knew) {
+    if (knew) { score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+    else streak = 0;
+    idx++; revealed = false;
+    renderCard();
+  }
+
+  function renderResults() {
+    const pct = Math.round((score / order.length) * 100);
+    const verdict = pct >= 80 ? 'Interview-ready.' : pct >= 50 ? 'Solid — review the misses and retry.' : 'Good start — the glossary flashcards will help.';
+    try {
+      let prev = null; try { prev = JSON.parse(localStorage.getItem('dbv-iqa-best') || 'null'); } catch {}
+      if (!prev || score > prev.score) {
+        localStorage.setItem('dbv-iqa-best',
+          JSON.stringify({ score, total: order.length, streak: bestStreak }));
+      }
+    } catch {}
+    showBest();
+    const shareText = `I scored ${score}/${order.length} (${pct}%) on the DatabaseVerse interview quiz — best streak ${bestStreak}. Try it: https://databaseverse.com/learn?tab=interview`;
+    host.innerHTML = `
+      <div class="iqa-quiz-card" style="text-align:center">
+        <div class="iqa-quiz-meta" style="justify-content:center"><span>Quiz complete</span></div>
+        <div class="iqa-quiz-score">${score}/${order.length}</div>
+        <p class="iqa-quiz-a">${pct}% · best streak ${bestStreak}<br>${verdict}</p>
+        <div class="iqa-quiz-actions" style="justify-content:center">
+          <button class="btn btn-md btn-amber" id="iqaShareResult">Share result</button>
+          <button class="btn btn-md btn-ghost" id="iqaCopyResult">Copy result</button>
+          <button class="btn btn-md btn-ghost" id="iqaRetry">Retry quiz</button>
+          <button class="btn btn-md btn-ghost" id="iqaDone">Back to questions</button>
+        </div>
+      </div>`;
+    document.getElementById('iqaShareResult').addEventListener('click', () =>
+      shareLink('My DatabaseVerse interview quiz result', shareText));
+    document.getElementById('iqaCopyResult').addEventListener('click', () => copyShareText(shareText));
+    document.getElementById('iqaRetry').addEventListener('click', startQuiz);
+    document.getElementById('iqaDone').addEventListener('click', endQuiz);
+  }
+
+  function startQuiz() {
+    order = [...IQA];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    idx = 0; score = 0; streak = 0; bestStreak = 0; revealed = false;
+    grid.classList.add('hidden');
+    host.classList.remove('hidden');
+    startBtn.classList.add('hidden');
+    renderCard();
+    host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function endQuiz() {
+    host.classList.add('hidden');
+    host.innerHTML = '';
+    grid.classList.remove('hidden');
+    startBtn.classList.remove('hidden');
+  }
+
+  startBtn.addEventListener('click', startQuiz);
 }
 
 /* ── BENCHMARKS ── */
@@ -371,7 +623,13 @@ function initBenchmarks() {
       </div>
     </div>`).join('');
 
-  // Animate bars when scrolled into view
+  // Animate bars when scrolled into view (fallback: show immediately)
+  if (!('IntersectionObserver' in window)) {
+    grid.querySelectorAll('.bench-fill').forEach(bar => {
+      bar.style.width = (bar.dataset.pct || 0) + '%';
+    });
+    return;
+  }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {

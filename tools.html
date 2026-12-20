@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Developer Tools &mdash; Schema, Regex, JSONPath, Index Advisor | DatabaseVerse</title>
   <meta name="description" content="6 free database developer tools: Schema Designer with DDL generation, Connection String Builder, Regex Tester, JSON Path Evaluator, Data Type Cheatsheet, and Index Advisor." />
-  <link rel="canonical" href="https://www.databaseverse.com/tools.html" />
+  <link rel="canonical" href="https://databaseverse.com/tools" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/tools.css" />
+  <link rel="stylesheet" href="css/engage.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/pages.css" />
   <script>
     /* Adobe Tags — dev on localhost, prod on databaseverse.com
        To switch: update the hostname check below or swap src values */
@@ -25,23 +28,84 @@
       document.head.appendChild(s);
     })();
   </script>
+  <link rel="stylesheet" href="css/liquid.css" />
+  <link rel="stylesheet" href="css/intelligence.css" />
+  <link rel="stylesheet" href="css/superb.css" />
+  <link rel="stylesheet" href="css/flagship.css" />
+  <link rel="stylesheet" href="css/calm.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/webpage.css" />
+  <link rel="stylesheet" href="css/verse-ai.css" />
+  <link rel="stylesheet" href="css/restore.css" />
+  <script src="js/glass.js" defer></script>
+  <meta name="theme-color" content="#050607" />
 </head>
 <body>
 
 <a href="#main-content" class="skip-link">Skip to content</a>
 
+<!-- NAV -->
 <nav class="site-nav" aria-label="Main navigation">
-  <a class="nav-logo" href="index.html">
-    <span class="logo-icon">D</span>
-    <span class="logo-text-main">Database</span><span class="logo-text-dim">Verse</span>
-  </a>
+  <a class="nav-logo" href="index.html"><span class="logo-icon">D</span><span class="logo-text-main">Database</span><span class="logo-text-dim">Verse</span></a>
   <ul class="nav-links" id="navLinks" role="list">
-    <li><a href="index.html">Databases</a></li>
-    <li><a href="playground.html">Playground</a></li>
-    <li><a href="tools.html" class="active">Tools</a></li>
-    <li><a href="learn.html">Learn</a></li>
+    <li class="nav-item" data-nav="databases">
+      <a class="nav-top" href="database/index.html">Databases</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Databases submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="database/index.html#verse-guide"><b>Verse Guide</b><span>Describe your app, get a ranked pick</span></a>
+          <a href="database/index.html#verse-map"><b>Verse Map</b><span>23 databases as planets in 7 systems</span></a>
+          <a href="database/index.html#databases"><b>Catalogue</b><span>Search and filter all 23</span></a>
+          <a href="best-database-for/index.html"><b>Best database for…</b><span>Recommended stacks by use case</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="compare">
+      <a class="nav-top" href="compare/index.html">Compare</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Compare submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="database/index.html#comparator"><b>Compare Arena</b><span>Any two databases, head-to-head</span></a>
+          <a href="compare/postgresql-vs-mysql.html"><b>PostgreSQL vs MySQL</b><span>The classic decision, verdict first</span></a>
+          <a href="compare/postgresql-vs-mongodb.html"><b>PostgreSQL vs MongoDB</b><span>SQL or documents?</span></a>
+          <a href="database/index.html#quiz"><b>60-second quiz</b><span>Four questions, one verdict</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="practice">
+      <a class="nav-top" href="playground.html">Practice</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Practice submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="playground.html"><b>Playground</b><span>Real SQL, MongoDB & Redis in-browser</span></a>
+          <a href="interview.html"><b>Interview Prep</b><span>DBMS topics, SQL patterns, 30-day plan</span></a>
+          <a href="cheatsheets/index.html"><b>Cheat Sheets</b><span>SQL, PostgreSQL, MongoDB, Redis — printable</span></a>
+          <a href="learn.html"><b>Missions</b><span>Flashcards, scored quiz, daily question</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="ai">
+      <a class="nav-top" href="ai.html">AI</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="AI submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="agents.html#agent-builder"><b>Build Your Agent</b><span>Goal, tools, memory, guardrails — blueprint in minutes</span></a>
+          <a href="ai.html"><b>AI Verse</b><span>LLMs, RAG, embeddings, evals</span></a>
+          <a href="data-engineering.html"><b>Data Engineering</b><span>Pipelines, Kafka, lakehouses, dbt</span></a>
+          <a href="radar.html"><b>Radar</b><span>Fresh AI & market signals, daily</span></a>
+          <a href="radar.html#free-credits"><b>Free tokens & credits</b><span>Official free-tier tracker</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="jobs">
+      <a class="nav-top" href="careers.html">Jobs</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Jobs submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="careers.html"><b>Latest openings</b><span>Auto-updated, skill-matched</span></a>
+          <a href="interview.html"><b>Interview Prep</b><span>Get ready to apply</span></a>
+          <a href="data-engineering.html#de-path"><b>Data Engineer Path</b><span>Pipelines to lakehouse, with XP</span></a>
+          <a href="worlds.html#learning-paths"><b>Learning Paths</b><span>Backend, Data, AI, System Design</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="tools">
+      <a class="nav-top" href="tools.html">Tools</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Tools submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="tools.html"><b>Developer Tools</b><span>Schema, regex, JSONPath, indexes</span></a>
+          <a href="architecture.html"><b>Architecture Builder</b><span>Design a stack for your app</span></a>
+          <a href="architecture.html#concept-labs"><b>Concept Labs</b><span>CAP, B-tree, JOIN & cache simulators</span></a>
+          <a href="worlds.html"><b>Developer Worlds</b><span>System design, APIs, DevOps & more</span></a>
+      </div></div>
+    </li>
   </ul>
   <div class="nav-right">
+    <span class="dv-theme-wrap"><button type="button" class="dv-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Colour theme: Obsidian. Activate to change theme." title="Theme: Obsidian — click to change"><span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Obsidian</span><span aria-hidden="true">&#9662;</span></button></span>
     <a href="playground.html" class="nav-pill">&#9654; Run Query</a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
   </div>
@@ -50,7 +114,7 @@
 <main class="page-wrap" id="main-content">
 
   <header class="tools-hero">
-    <span class="section-label">Developer Tools</span>
+    <span class="section-label">Tools</span>
     <h1>6 tools. Zero setup. <em style="color:var(--amber)">Ship faster.</em></h1>
     <p>Schema designer, connection string builder, regex tester, JSONPath evaluator, data type cheatsheet, and an index advisor. All in the browser.</p>
   </header>
@@ -60,19 +124,19 @@
     <button class="tool-nav-btn active" data-tool="tool-schema"    role="tab" aria-selected="true">
       <span class="tool-nav-icon">&#9638;</span> Schema Designer
     </button>
-    <button class="tool-nav-btn" data-tool="tool-connstr"  role="tab">
+    <button class="tool-nav-btn" data-tool="tool-connstr"  role="tab" aria-selected="false">
       <span class="tool-nav-icon">&#128279;</span> Connection Builder
     </button>
-    <button class="tool-nav-btn" data-tool="tool-regex"    role="tab">
+    <button class="tool-nav-btn" data-tool="tool-regex"    role="tab" aria-selected="false">
       <span class="tool-nav-icon">.*</span> Regex Tester
     </button>
-    <button class="tool-nav-btn" data-tool="tool-jsonpath" role="tab">
+    <button class="tool-nav-btn" data-tool="tool-jsonpath" role="tab" aria-selected="false">
       <span class="tool-nav-icon">{ }</span> JSON Path
     </button>
-    <button class="tool-nav-btn" data-tool="tool-datatypes" role="tab">
+    <button class="tool-nav-btn" data-tool="tool-datatypes" role="tab" aria-selected="false">
       <span class="tool-nav-icon">&#128202;</span> Data Types
     </button>
-    <button class="tool-nav-btn" data-tool="tool-indexadv" role="tab">
+    <button class="tool-nav-btn" data-tool="tool-indexadv" role="tab" aria-selected="false">
       <span class="tool-nav-icon">&#128270;</span> Index Advisor
     </button>
   </div>
@@ -90,10 +154,10 @@
       <div class="tool-body">
         <div class="tool-col">
           <div class="tool-col-title">Table definition</div>
-          <label class="field-label">Table name</label>
+          <label class="field-label" for="schTable">Table name</label>
           <input class="field-input" id="schTable" type="text" value="users" placeholder="table_name" style="margin-bottom:1rem" />
 
-          <label class="field-label">Dialect</label>
+          <label class="field-label" for="schDialect">Dialect</label>
           <select class="field-select" id="schDialect" style="margin-bottom:1rem">
             <option value="postgres">PostgreSQL</option>
             <option value="mysql">MySQL</option>
@@ -117,7 +181,7 @@
             <div class="code-pane-bar">
               <div class="code-pane-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
               <span class="code-pane-lang">SQL</span>
-              <button class="code-pane-copy" id="copyDDLBtn" onclick="window.copyDDL()">copy</button>
+              <button class="code-pane-copy" id="copyDDLBtn" aria-label="Copy generated DDL" onclick="window.copyDDL()">copy</button>
             </div>
             <div class="code-pane-body" id="schemaOutput"></div>
           </div>
@@ -141,7 +205,7 @@
           <div class="tool-col-title">Connection details</div>
           <div class="conn-form">
             <div>
-              <label class="field-label">Database</label>
+              <label class="field-label" for="connDB">Database</label>
               <select class="field-select" id="connDB">
                 <option value="postgres">PostgreSQL</option>
                 <option value="mysql">MySQL</option>
@@ -152,25 +216,25 @@
             </div>
             <div class="conn-row">
               <div style="flex:1">
-                <label class="field-label">Host</label>
+                <label class="field-label" for="connHost">Host</label>
                 <input class="field-input" id="connHost" type="text" value="localhost" />
               </div>
               <div class="conn-port">
-                <label class="field-label">Port</label>
+                <label class="field-label" for="connPort">Port</label>
                 <input class="field-input" id="connPort" type="text" value="5432" />
               </div>
             </div>
             <div>
-              <label class="field-label">Database name</label>
+              <label class="field-label" for="connName">Database name</label>
               <input class="field-input" id="connName" type="text" value="mydb" />
             </div>
             <div class="conn-row">
               <div style="flex:1">
-                <label class="field-label">Username</label>
+                <label class="field-label" for="connUser">Username</label>
                 <input class="field-input" id="connUser" type="text" value="postgres" />
               </div>
               <div style="flex:1">
-                <label class="field-label">Password</label>
+                <label class="field-label" for="connPass">Password</label>
                 <input class="field-input" id="connPass" type="password" value="password" />
               </div>
             </div>
@@ -227,7 +291,7 @@
           <div class="tool-col-title">Test string (matches highlighted live)</div>
           <textarea
             class="field-textarea"
-            id="regexTest"
+            id="regexTest" aria-label="Regex test string"
             rows="6"
             spellcheck="false"
             placeholder="Paste or type your test string here..."
@@ -258,13 +322,13 @@ SELECT name FROM users WHERE id = 42;</textarea>
           <div class="tool-col-title">JSON input</div>
           <textarea
             class="field-textarea"
-            id="jsonInput"
+            id="jsonInput" aria-label="JSON input"
             rows="14"
             spellcheck="false"
             style="font-family:var(--font-mono);font-size:.76rem;margin-bottom:1rem"
           ></textarea>
           <div class="json-path-bar">
-            <label class="field-label" style="margin:0;width:90px;flex-shrink:0">JSONPath</label>
+            <label class="field-label" for="jsonPath" style="margin:0;width:90px;flex-shrink:0">JSONPath</label>
             <input class="field-input" id="jsonPath" type="text" placeholder="$.users[*].name" style="font-family:var(--font-mono)" aria-label="JSONPath expression" spellcheck="false" />
           </div>
           <div class="json-path-presets">
@@ -325,7 +389,7 @@ SELECT name FROM users WHERE id = 42;</textarea>
         <div class="tool-col">
           <div class="advisor-form">
             <div>
-              <label class="field-label">SQL query</label>
+              <label class="field-label" for="advQuery">SQL query</label>
               <textarea
                 class="field-textarea"
                 id="advQuery"
@@ -337,11 +401,11 @@ SELECT name FROM users WHERE id = 42;</textarea>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
               <div>
-                <label class="field-label">Table name (for generated SQL)</label>
+                <label class="field-label" for="advTable">Table name (for generated SQL)</label>
                 <input class="field-input" id="advTable" type="text" value="users" />
               </div>
               <div>
-                <label class="field-label">Dialect</label>
+                <label class="field-label" for="advDialect">Dialect</label>
                 <select class="field-select" id="advDialect">
                   <option value="postgres">PostgreSQL</option>
                   <option value="mysql">MySQL</option>
@@ -365,29 +429,40 @@ SELECT name FROM users WHERE id = 42;</textarea>
 
 </main>
 
-<section class="newsletter-strip">
-  <h2>Stay ahead of the stack</h2>
-  <p>Database deep dives, benchmarks, and engineering notes. One email a week.</p>
-  <div class="newsletter-form">
-    <input type="email" placeholder="you@company.com" aria-label="Email address" />
-    <button type="button">Subscribe</button>
-  </div>
+<section class="newsletter-strip" id="verse-letter" aria-label="The Verse Letter — newsletter waitlist">
+  <h2>The Verse Letter — launching soon</h2>
+  <p>Join the waitlist for database decisions, interview patterns and free-credit alerts. One useful email a week when we launch — no spam, ever. Meanwhile, the <a href="cheatsheets/sql.html">SQL cheat sheet</a> is free right now, no email needed.</p>
+  <div class="newsletter-form"><input type="email" placeholder="you@company.com" aria-label="Email address" /><button type="button">Join waitlist</button></div>
+  <p class="newsletter-note">Email delivery is not live yet — joining saves your spot in this browser, and we will announce the launch on the site.</p>
 </section>
 
 <footer class="site-footer" role="contentinfo">
-  <div class="footer-copy">&copy; 2025 <a href="index.html">DatabaseVerse</a> &mdash; built for engineers</div>
-  <ul class="footer-nav" role="list">
-    <li><a href="index.html">Databases</a></li>
-    <li><a href="playground.html">Playground</a></li>
-    <li><a href="tools.html">Tools</a></li>
-    <li><a href="learn.html">Learn</a></li>
-  </ul>
-  <div class="footer-social">
-    <a href="https://x.com/dhanushbangady" target="_blank" rel="noopener" aria-label="Twitter">X</a>
-    <a href="https://www.linkedin.com/in/dhanush-kumar-609387221/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-    <a href="https://github.com/DHANUSHKUMAR-19" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
-    <a href="https://medium.com/@dhanushkumar19" target="_blank" rel="noopener" aria-label="Medium">M</a>
+  <div class="footer-sitemap">
+    <div><a class="nav-logo" href="index.html"><span class="logo-icon">D</span><span class="logo-text-main">Database</span><span class="logo-text-dim">Verse</span></a>
+      <p style="color:var(--text-2);font-size:.9rem;margin-top:.8rem">The developer universe: databases at the core, AI, agents, architecture, careers and fresh signals orbiting around them. Free, no login.</p>
+      <div class="footer-social" style="margin-top:1rem">
+        <a href="https://x.com/dhanushbangady" target="_blank" rel="noopener" aria-label="Twitter / X">X</a>
+        <a href="https://www.linkedin.com/in/dhanush-kumar-609387221/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://github.com/DHANUSHKUMAR-19/Databaseverse" target="_blank" rel="noopener" aria-label="GitHub repository">GH</a>
+        <a href="https://medium.com/@dhanushkumar19" target="_blank" rel="noopener" aria-label="Medium">M</a>
+      </div></div>
+    <nav aria-label="Explore"><h3>Explore</h3><ul>
+      <li><a href="database/index.html#verse-map">Verse Map</a></li><li><a href="database/index.html#databases">Databases</a></li>
+      <li><a href="data-engineering.html">Data Engineering</a></li><li><a href="worlds.html">Developer Worlds</a></li><li><a href="index.html#trending">Trending in the Verse</a></li><li><a href="architecture.html">Architecture Builder</a></li>
+      <li><a href="database/index.html">All 23 databases</a></li><li><a href="compare/index.html">Comparisons</a></li><li><a href="best-database-for/index.html">Best database for…</a></li></ul></nav>
+    <nav aria-label="AI"><h3>AI</h3><ul>
+      <li><a href="ai.html">AI Verse</a></li><li><a href="agents.html#agent-builder">Build Your Agent</a></li><li><a href="agents.html">Agentic AI Lab</a></li>
+      <li><a href="radar.html">AI &amp; Market Radar</a></li><li><a href="radar.html#free-credits">Free tokens &amp; credits</a></li></ul></nav>
+    <nav aria-label="Build"><h3>Build</h3><ul>
+      <li><a href="playground.html">Playground</a></li><li><a href="tools.html">Developer Tools</a></li>
+      <li><a href="architecture.html#concept-labs">Concept Labs</a></li><li><a href="ai.html#rag-builder">RAG Builder</a></li></ul></nav>
+    <nav aria-label="Learn"><h3>Learn</h3><ul>
+      <li><a href="learn.html">Missions</a></li><li><a href="worlds.html#learning-paths">Learning Paths</a></li>
+      <li><a href="careers.html">Careers &amp; Jobs</a></li><li><a href="interview.html">Interview Prep</a></li>
+      <li><a href="cheatsheets/index.html">Cheat Sheets</a></li><li><a href="learn.html?tab=interview">Interview Quiz</a></li></ul></nav>
   </div>
+  <p class="footer-disclosure">How we make money, honestly: DatabaseVerse is free and rankings are never for sale. Some links may become affiliate links in future, and clearly labelled sponsor slots may appear — recommendations will never be bought. <a href="index.html#methodology">Our methodology</a>.</p>
+  <div class="footer-copy" style="text-align:center;padding:0 1.25rem 2rem">&copy; <span class="js-year">2026</span> <a href="index.html">DatabaseVerse</a> &mdash; built for engineers</div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite">
@@ -398,8 +473,14 @@ SELECT name FROM users WHERE id = 42;</textarea>
 <script type="module" src="./js/datalayer.js"></script>
 <script type="module">
   import { initNav, initNewsletter } from './js/nav.js';
+  import { initGlobalSearch } from './js/engage.js';
+  import { initMotion } from './js/motion.js';
+  import { initFlagship } from './js/flagship.js';
+  import { initIntelligence } from './js/intelligence.js';
+  import { initVerseAi } from './js/verse-ai.js';
   import { initToolNav, initSchemaDesigner, initConnBuilder, initRegexTester, initJsonPath, initDataTypes, initIndexAdvisor } from './js/tools.js';
   initNav();
+  initGlobalSearch();
   initNewsletter();
   initToolNav();
   initSchemaDesigner();
@@ -408,6 +489,10 @@ SELECT name FROM users WHERE id = 42;</textarea>
   initJsonPath();
   initDataTypes();
   initIndexAdvisor();
+  initIntelligence();
+  initVerseAi();
+  initMotion();
+  initFlagship();
 </script>
 </body>
 </html>

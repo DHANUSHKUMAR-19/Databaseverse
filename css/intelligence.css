@@ -1,0 +1,112 @@
+/* ═══════════════════════════════════════════════════════════════
+   DatabaseVerse — INTELLIGENCE LAYER (loaded after liquid.css)
+   Verse Guide · For You · verdicts · advice · match/relevance
+   Obsidian Liquid Light identity; reduced-motion safe.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Verse Guide ── */
+.guide-form{max-width:860px;margin:0 auto}
+.guide-label{display:block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--lime);margin-bottom:.7rem;text-align:center}
+.guide-input-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.guide-input-row input{flex:1 1 420px;min-height:54px;padding:.9rem 1.3rem;border-radius:999px;
+  background:linear-gradient(150deg,rgba(244,246,240,.09),rgba(244,246,240,.03));
+  border:1px solid var(--glass-border);color:var(--pearl);font-size:1rem;
+  box-shadow:var(--specular),0 18px 44px rgba(0,0,0,.4)}
+.guide-input-row input::placeholder{color:var(--text-3)}
+.guide-input-row input:focus{border-color:rgba(198,241,109,.6);outline:2px solid rgba(198,241,109,.35);outline-offset:2px}
+.guide-examples{justify-content:center;margin-top:.9rem}
+.guide-examples .chip{transition:transform .25s ease,border-color .25s ease,color .25s ease}
+.guide-examples .chip:hover{border-color:rgba(198,241,109,.55);color:var(--lime);transform:translateY(-1px)}
+#verseGuideResult{max-width:1080px;margin:1.6rem auto 0}
+.guide-signals{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-bottom:1.1rem}
+.chip-signal{background:rgba(198,241,109,.12);border-color:rgba(198,241,109,.4);color:var(--lime);font-weight:600}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.guide-card{padding:1.3rem;display:flex;flex-direction:column;gap:.55rem}
+.guide-card-top{border-color:rgba(198,241,109,.55);
+  background:linear-gradient(155deg,rgba(198,241,109,.14),rgba(244,246,240,.04) 55%,rgba(125,232,252,.06))}
+.guide-card-head{display:flex;justify-content:space-between;align-items:center}
+.guide-rank{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.guide-conf{font-family:var(--font-mono);font-size:.78rem;color:var(--ice);
+  border:1px solid rgba(125,232,252,.4);border-radius:999px;padding:.15rem .6rem}
+.guide-card h3{font-size:1.45rem;margin:0}
+.guide-meta{color:var(--text-3);font-size:.82rem;margin:0}
+.guide-reasons{margin:.2rem 0;padding-left:1.1rem;color:var(--text-2);font-size:.92rem;display:grid;gap:.35rem}
+.guide-tradeoff{color:var(--text-2);font-size:.88rem;margin:0}
+.guide-tradeoff b{color:var(--coral)}
+.guide-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.guide-stack{margin-top:1rem;padding:1.3rem}
+.guide-stack h3{margin:0 0 .7rem}
+.guide-stack p{margin:.35rem 0;color:var(--text-2)}
+
+/* ── For You ── */
+.foryou-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.foryou-empty{padding:1.4rem;max-width:860px;margin:0 auto;text-align:center}
+.foryou-empty p{color:var(--text-2);margin:0 0 1rem}
+.foryou-empty .chip-row{justify-content:center}
+.link-btn{background:none;border:none;color:var(--lime);cursor:pointer;font:inherit;
+  text-decoration:underline;text-underline-offset:3px;padding:0}
+.link-btn:hover{color:#dcff9e}
+
+/* ── Compare verdict + quiz runner-up ── */
+.compare-verdict{margin-top:1.4rem;padding:1.4rem}
+.compare-verdict h3{margin:0 0 .6rem}
+.verdict-summary{color:var(--text-2);margin:0 0 1rem}
+.verdict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.verdict-side{padding:1.1rem;border:1px solid var(--glass-border);border-radius:20px;
+  background:rgba(244,246,240,.04)}
+.verdict-side p{color:var(--text-2);margin:.4rem 0 0;font-size:.93rem}
+.verdict-dims{margin-top:1.1rem;display:grid;gap:.5rem}
+.verdict-dim{display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center;
+  font-size:.88rem;color:var(--text-2)}
+.verdict-dim b{color:var(--pearl);font-family:var(--font-mono);font-size:.8rem}
+.verdict-dim .dim-win{color:var(--lime)}
+.quiz-runnerup{margin-top:1rem;padding:1rem 1.2rem;border:1px dashed rgba(125,232,252,.45);
+  border-radius:18px;color:var(--text-2);font-size:.93rem;text-align:left}
+.quiz-runnerup b{color:var(--ice)}
+
+/* ── Builder advice ── */
+.advice-panel{margin-top:1.1rem;padding:1.1rem 1.2rem;border-radius:20px;
+  border:1px solid rgba(198,241,109,.35);
+  background:linear-gradient(155deg,rgba(198,241,109,.08),rgba(244,246,240,.03) 60%)}
+.advice-title{margin:0 0 .7rem;font-size:1rem;color:var(--lime)}
+.advice-item{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}
+.advice-item p{margin:0;color:var(--text-2);font-size:.92rem}
+.advice-icon{flex:0 0 auto;line-height:1.4}
+.advice-warn p{color:var(--pearl)}
+.advice-item .btn{margin-left:.4rem;vertical-align:middle}
+
+/* ── Careers match / radar relevance ── */
+.skill-picker{margin-bottom:1rem;padding:1.1rem 1.2rem}
+.skill-picker h3{margin:0 0 .4rem;font-size:1.05rem}
+.skill-picker .chip[aria-pressed="true"]{background:var(--lime);color:#10140a;border-color:transparent;font-weight:700}
+.match-badge{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);
+  font-size:.76rem;color:#10140a;background:var(--lime);border-radius:999px;padding:.18rem .65rem;font-weight:700}
+.match-badge.match-mid{background:var(--ice)}
+.match-badge.match-low{background:rgba(244,246,240,.25);color:var(--pearl)}
+.match-reasons{color:var(--text-2);font-size:.88rem;margin:.4rem 0 0}
+.skill-gaps{margin-top:.9rem;color:var(--text-2);font-size:.92rem}
+.skill-gaps b{color:var(--coral)}
+.relevance-badge{font-family:var(--font-mono);font-size:.74rem;color:var(--ice);
+  border:1px solid rgba(125,232,252,.45);border-radius:999px;padding:.12rem .55rem}
+.why-this{color:var(--text-3);font-size:.84rem;margin:.45rem 0 0}
+
+/* ── SQL explainer ── */
+.sql-explain{margin-top:1rem;padding:1.2rem}
+.sql-explain h3{margin:0 0 .5rem}
+.sql-explain .explain-summary{color:var(--pearl);margin:0 0 .9rem}
+.explain-clause{display:grid;grid-template-columns:150px 1fr;gap:.9rem;padding:.55rem 0;
+  border-top:1px solid rgba(244,246,240,.08)}
+.explain-clause b{font-family:var(--font-mono);font-size:.8rem;color:var(--lime);letter-spacing:.04em}
+.explain-clause span{color:var(--text-2);font-size:.93rem}
+.explain-tips{margin:.9rem 0 0;padding-left:1.1rem;color:var(--text-2);font-size:.92rem;display:grid;gap:.4rem}
+@media(max-width:640px){.explain-clause{grid-template-columns:1fr;gap:.2rem}}
+
+/* ── Cmd+K intelligence ── */
+.gs-item mark{background:rgba(198,241,109,.35);color:inherit;border-radius:3px;padding:0 1px}
+.gs-recent-note{color:var(--text-3);font-size:.8rem;padding:.4rem .8rem}
+
+@media (prefers-reduced-motion: reduce){
+  .guide-examples .chip,.btn-amber,.btn-ghost{transition:none}
+  .guide-examples .chip:hover,.btn-amber:hover,.btn-ghost:hover{transform:none}
+}

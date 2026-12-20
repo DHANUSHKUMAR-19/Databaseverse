@@ -1,0 +1,298 @@
+/* ═══════════════════════════════════════════════════════════════════
+   DatabaseVerse — FLAGSHIP layer (loaded LAST on every main page)
+   "Choose. Practice. Ship." — Obsidian Liquid Light, disciplined.
+   Neutrals dominate; chartreuse is a signal (5–10%), coral/ice <2%.
+   Glass only for nav / demo / controls. Hairlines over boxes.
+   Motion explains or responds — it never performs.
+   Replaces the Orbital Atlas (wow) layer, which is deleted.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root{
+  --flag-ink:#050607;
+  --flag-panel:#0b0e0c;
+  --flag-panel-2:#10140f;
+  --flag-line:rgba(244,246,240,.09);
+  --flag-line-2:rgba(244,246,240,.16);
+  --flag-pearl:#f4f6f0;
+  --flag-muted:#b9beb4;
+  --flag-faint:#9aa294;
+  --flag-signal:#c6f16d;
+  --flag-signal-ink:#10140a;
+  --flag-radius:18px;
+  --flag-radius-lg:26px;
+}
+
+/* ── Calm canvas: one quiet wash, no aurora theatre ── */
+body{background:
+  radial-gradient(900px 480px at 88% -10%,rgba(198,241,109,.055),transparent 62%),
+  var(--flag-ink)}
+::selection{background:var(--flag-signal);color:var(--flag-signal-ink)}
+:focus-visible{outline:2px solid var(--flag-signal);outline-offset:3px;border-radius:6px}
+
+/* ── Nav: the one permanent glass surface ── */
+.site-nav{background:rgba(5,6,7,.72);backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--flag-line)}
+.mega{background:rgba(11,14,12,.94);border:1px solid var(--flag-line-2);
+  border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.mega a{border-radius:10px}
+.mega a:hover,.mega a:focus-visible{background:rgba(244,246,240,.05)}
+.nav-pill{min-height:44px;display:inline-flex;align-items:center}
+.nav-menu-btn,.nav-links>li>a{min-height:44px}
+
+/* ── Buttons: solid signal, quiet ghost ── */
+.btn-amber{background:var(--flag-signal);color:var(--flag-signal-ink);border:1px solid var(--flag-signal);
+  box-shadow:none;font-weight:700}
+.btn-amber:hover{background:#d4f78a;border-color:#d4f78a;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--flag-line-2);color:var(--flag-pearl)}
+.btn-ghost:hover{border-color:rgba(198,241,109,.55);color:var(--flag-signal)}
+.btn{transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+
+/* ═══ HOMEPAGE HERO — clarity first, working demo right ═══ */
+.flag-hero{position:relative;padding:clamp(7.5rem,13vh,10rem) 0 clamp(3.5rem,7vh,5.5rem)}
+.flag-hero-grid{max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem);
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.flag-eyebrow{display:inline-flex;align-items:center;gap:.65rem;
+  font:600 .72rem var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--flag-signal)}
+.flag-eyebrow::before{content:"";width:26px;height:1px;background:var(--flag-signal);opacity:.85}
+.flag-hero h1{font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.02;font-weight:850;
+  letter-spacing:-.035em;color:var(--flag-pearl);margin:1.2rem 0 1.15rem;text-wrap:balance}
+.flag-hero h1 em{font-family:var(--font-serif);font-style:italic;font-weight:400;
+  letter-spacing:-.01em;color:var(--flag-signal);background:none;
+  -webkit-background-clip:initial;background-clip:initial}
+.flag-hero-sub{font-size:clamp(1.02rem,1.6vw,1.18rem);line-height:1.68;color:var(--flag-muted);max-width:560px}
+.flag-hero-sub b{color:var(--flag-pearl);font-weight:650}
+.flag-hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 1rem}
+.flag-hero-actions .btn{min-height:52px;display:inline-flex;align-items:center;padding:0 1.5rem;border-radius:999px}
+.flag-hero-note{font-size:.9rem;color:var(--flag-faint)}
+.flag-hero-note a{color:var(--flag-muted);text-decoration:none;border-bottom:1px solid rgba(198,241,109,.4);padding-bottom:1px}
+.flag-hero-note a:hover{color:var(--flag-signal)}
+/* keep legacy search reachable + quiet under the hero copy */
+.flag-hero .search-wrap{max-width:560px;margin-top:1.6rem}
+.flag-hero .cat-pills{margin-top:.9rem;justify-content:flex-start;flex-wrap:wrap}
+.cat-pill{min-height:44px}
+
+/* ── The demo panel: glass, because it is a control surface ── */
+.flag-demo{background:linear-gradient(180deg,rgba(244,246,240,.055),rgba(244,246,240,.028));
+  border:1px solid var(--flag-line-2);border-radius:var(--flag-radius-lg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.42);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:clamp(1.25rem,2.6vw,1.8rem)}
+.flag-demo-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.flag-demo-head b{font-size:.95rem;letter-spacing:-.01em;color:var(--flag-pearl)}
+.flag-demo-head span{font:500 .72rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--flag-faint)}
+.flag-demo-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.flag-chip{appearance:none;cursor:pointer;min-height:44px;padding:.55rem 1rem;border-radius:999px;
+  background:rgba(244,246,240,.04);border:1px solid var(--flag-line-2);
+  color:var(--flag-muted);font:600 .9rem var(--font-body);
+  transition:border-color .16s ease,color .16s ease,background .16s ease}
+.flag-chip:hover{color:var(--flag-pearl);border-color:rgba(198,241,109,.5)}
+.flag-chip[aria-pressed="true"]{background:var(--flag-signal);border-color:var(--flag-signal);color:var(--flag-signal-ink)}
+.flag-demo-card{background:rgba(5,6,7,.55);border:1px solid var(--flag-line);
+  border-radius:var(--flag-radius);padding:1.25rem 1.3rem}
+.flag-demo-kicker{font:600 .7rem var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--flag-signal)}
+.flag-demo-db{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;color:var(--flag-pearl);margin:.35rem 0 .5rem}
+.flag-demo-why{color:var(--flag-muted);line-height:1.62;font-size:.98rem}
+.flag-demo-trade{margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--flag-line);
+  color:var(--flag-faint);font-size:.92rem;line-height:1.55}
+.flag-demo-trade b{color:var(--flag-muted);font-weight:650}
+.flag-demo-links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.05rem}
+.flag-demo-links a{color:var(--flag-signal);text-decoration:none;font-weight:650;font-size:.93rem;
+  min-height:44px;display:inline-flex;align-items:center}
+.flag-demo-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.flag-demo-foot{margin-top:1rem;font-size:.82rem;color:var(--flag-faint);line-height:1.5}
+
+/* ── Proof strip: true facts only, hairline-separated ── */
+.flag-proof{border-top:1px solid var(--flag-line);border-bottom:1px solid var(--flag-line)}
+.flag-proof-inner{max-width:1200px;margin:0 auto;padding:1.4rem clamp(1.25rem,4vw,2rem);
+  display:flex;flex-wrap:wrap;gap:1rem 2.6rem;align-items:baseline}
+.flag-proof-item{display:flex;align-items:baseline;gap:.55rem;color:var(--flag-faint);font-size:.92rem}
+.flag-proof-item b{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--flag-pearl)}
+.flag-proof-item .flag-dot{width:7px;height:7px;border-radius:50%;background:var(--flag-signal);align-self:center}
+
+/* ── Persona paths ── */
+.flag-personas{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.flag-persona{display:block;text-decoration:none;background:var(--flag-panel);
+  border:1px solid var(--flag-line);border-radius:var(--flag-radius);
+  padding:1.5rem 1.4rem;transition:border-color .18s ease,transform .18s ease}
+.flag-persona:hover{border-color:rgba(198,241,109,.45);transform:translateY(-2px)}
+.flag-persona small{display:block;font:600 .7rem var(--font-mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--flag-signal);margin-bottom:.7rem}
+.flag-persona b{display:block;font-size:1.18rem;letter-spacing:-.02em;color:var(--flag-pearl);margin-bottom:.5rem}
+.flag-persona span{color:var(--flag-muted);line-height:1.6;font-size:.95rem}
+.flag-persona .flag-go{display:block;margin-top:1rem;color:var(--flag-signal);font-weight:650;font-size:.92rem}
+
+/* ── Decision surfaces strip (compare / best-for / database pages) ── */
+.flag-decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.flag-decision{background:var(--flag-panel);border:1px solid var(--flag-line);
+  border-radius:var(--flag-radius);padding:1.5rem 1.4rem}
+.flag-decision h3{font-size:1.12rem;letter-spacing:-.02em;color:var(--flag-pearl);margin-bottom:.55rem}
+.flag-decision p{color:var(--flag-muted);line-height:1.62;font-size:.95rem;margin-bottom:1rem}
+.flag-decision ul{list-style:none;margin:0;padding:0}
+.flag-decision li{border-top:1px solid var(--flag-line)}
+.flag-decision li a{display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  min-height:44px;padding:.45rem 0;color:var(--flag-muted);text-decoration:none;font-size:.95rem}
+.flag-decision li a:hover{color:var(--flag-signal)}
+.flag-decision li a::after{content:"→";color:var(--flag-faint)}
+.flag-decision li a:hover::after{color:var(--flag-signal)}
+
+/* ── Trust / methodology strip ── */
+.flag-trust{border:1px solid var(--flag-line);border-radius:var(--flag-radius-lg);
+  background:var(--flag-panel);padding:clamp(1.6rem,3.5vw,2.6rem);
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem}
+.flag-trust h2{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.03em;color:var(--flag-pearl);margin:.6rem 0 .7rem}
+.flag-trust p{color:var(--flag-muted);line-height:1.68}
+.flag-trust ul{list-style:none;margin:0;padding:0}
+.flag-trust li{padding:.95rem 0;border-top:1px solid var(--flag-line);color:var(--flag-muted);line-height:1.6;font-size:.96rem}
+.flag-trust li:first-child{border-top:0;padding-top:0}
+.flag-trust li b{color:var(--flag-pearl)}
+
+/* ── Sponsor slot: elegant, labelled, honest empty state ── */
+.flag-sponsor{border:1px dashed var(--flag-line-2);border-radius:var(--flag-radius-lg);
+  padding:clamp(1.6rem,3.5vw,2.4rem);text-align:center;background:rgba(244,246,240,.018)}
+.flag-sponsor small{font:600 .7rem var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--flag-faint)}
+.flag-sponsor h2{font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.03em;color:var(--flag-pearl);margin:.7rem 0 .6rem}
+.flag-sponsor p{color:var(--flag-muted);line-height:1.65;max-width:560px;margin:0 auto 1.3rem}
+.flag-sponsor .btn{min-height:48px;display:inline-flex;align-items:center;padding:0 1.4rem;border-radius:999px}
+
+/* ── Quiet cards sitewide: solid, hairline, no glass wash ── */
+.pv-card,.journey-card,.today-card{background:var(--flag-panel);border:1px solid var(--flag-line);
+  border-radius:var(--flag-radius);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.pv-card:hover,.journey-card:hover,.today-card:hover{border-color:rgba(198,241,109,.4)}
+.db-card{background:var(--flag-panel);border-color:var(--flag-line)}
+.db-card:hover{border-color:rgba(198,241,109,.4)}
+
+/* ── Page heroes: editorial, left-aligned, calmer ── */
+.page-hero{max-width:1200px;margin:0 auto;padding:clamp(7.5rem,13vh,9.5rem) clamp(1.25rem,4vw,2rem) clamp(2.5rem,6vh,4rem);
+  text-align:left}
+.page-hero::before{display:none}
+.page-hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.02;font-weight:850;letter-spacing:-.035em}
+.page-hero h1 em{color:var(--flag-signal);background:none;-webkit-background-clip:initial;background-clip:initial}
+.page-hero .lede{color:var(--flag-muted);line-height:1.68;max-width:640px}
+.hero-chips span{background:transparent;border:1px solid var(--flag-line-2);color:var(--flag-muted);min-height:36px;
+  display:inline-flex;align-items:center}
+
+/* ── Newsletter: honest waitlist ── */
+.newsletter-strip{border-top:1px solid var(--flag-line);background:var(--flag-panel)}
+.newsletter-form button{background:var(--flag-signal);color:var(--flag-signal-ink);font-weight:700;min-height:48px}
+.newsletter-form input{min-height:48px}
+.newsletter-note{font-size:.85rem;color:var(--flag-faint);margin-top:.8rem}
+
+/* ── Footer disclosure ── */
+.footer-disclosure{max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem) 1.2rem;
+  color:var(--flag-faint);font-size:.85rem;line-height:1.6;text-align:center}
+.footer-disclosure a{color:var(--flag-muted)}
+
+/* ── Reveal once, then leave it alone ── */
+.flag-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.flag-reveal.flag-in{opacity:1;transform:none}
+
+/* ═══ Generated SEO pages (database/ compare/ best-database-for/ cheatsheets/) ═══ */
+.gen-wrap{max-width:920px;margin:0 auto;padding:clamp(7rem,12vh,8.5rem) clamp(1.25rem,4vw,2rem) 4rem}
+.gen-crumb{font:500 .82rem var(--font-mono);color:var(--flag-faint);margin-bottom:1.4rem}
+.gen-crumb a{color:var(--flag-muted);text-decoration:none}
+.gen-crumb a:hover{color:var(--flag-signal)}
+.gen-wrap h1{font-size:clamp(2.3rem,4.8vw,3.6rem);line-height:1.04;font-weight:850;
+  letter-spacing:-.035em;color:var(--flag-pearl);margin:.8rem 0 1rem;text-wrap:balance}
+.gen-wrap h1 em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--flag-signal)}
+.gen-lede{font-size:1.1rem;line-height:1.7;color:var(--flag-muted);max-width:680px}
+.gen-verdict{margin:2rem 0;border:1px solid rgba(198,241,109,.35);border-radius:var(--flag-radius-lg);
+  background:linear-gradient(180deg,rgba(198,241,109,.07),rgba(198,241,109,.02));padding:1.6rem 1.7rem}
+.gen-verdict small{font:600 .7rem var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--flag-signal)}
+.gen-verdict p{font-size:1.12rem;line-height:1.65;color:var(--flag-pearl);margin-top:.6rem}
+.gen-section{margin:2.8rem 0}
+.gen-section>h2{font-size:1.55rem;letter-spacing:-.03em;color:var(--flag-pearl);margin-bottom:1rem}
+.gen-section p{color:var(--flag-muted);line-height:1.72;margin-bottom:.9rem;max-width:720px}
+.gen-section ul{color:var(--flag-muted);line-height:1.72;padding-left:1.2rem;max-width:720px}
+.gen-section li{margin-bottom:.45rem}
+.gen-section li b,.gen-section p b{color:var(--flag-pearl)}
+.gen-table{width:100%;border-collapse:collapse;border:1px solid var(--flag-line);
+  border-radius:var(--flag-radius);overflow:hidden;font-size:.96rem}
+.gen-table th,.gen-table td{padding:.85rem 1rem;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--flag-line);color:var(--flag-muted);line-height:1.55}
+.gen-table thead th{background:var(--flag-panel-2);color:var(--flag-pearl);font-weight:700}
+.gen-table tbody th{color:var(--flag-pearl);font-weight:650;width:26%;background:rgba(244,246,240,.02)}
+.gen-table tr:last-child th,.gen-table tr:last-child td{border-bottom:0}
+.gen-table-wrap{overflow-x:auto;border-radius:var(--flag-radius)}
+.gen-cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.gen-card{background:var(--flag-panel);border:1px solid var(--flag-line);
+  border-radius:var(--flag-radius);padding:1.4rem 1.5rem}
+.gen-card h3{font-size:1.05rem;letter-spacing:-.02em;color:var(--flag-pearl);margin-bottom:.7rem}
+.gen-card ul{padding-left:1.1rem;color:var(--flag-muted);line-height:1.65}
+.gen-card li{margin-bottom:.4rem}
+.gen-faq details{border-top:1px solid var(--flag-line);padding:1rem 0}
+.gen-faq summary{cursor:pointer;color:var(--flag-pearl);font-weight:650;min-height:44px;
+  display:flex;align-items:center}
+.gen-faq p{color:var(--flag-muted);line-height:1.7;margin-top:.5rem}
+.gen-links{display:flex;flex-wrap:wrap;gap:.6rem}
+.gen-links a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:999px;
+  border:1px solid var(--flag-line-2);color:var(--flag-muted);text-decoration:none;font-size:.93rem;font-weight:600}
+.gen-links a:hover{color:var(--flag-signal);border-color:rgba(198,241,109,.55)}
+.gen-meta{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--flag-line);
+  color:var(--flag-faint);font-size:.88rem;line-height:1.65}
+.gen-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0}
+.gen-cta .btn{min-height:50px;display:inline-flex;align-items:center;padding:0 1.4rem;border-radius:999px}
+.gen-index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.gen-index-card{display:block;text-decoration:none;background:var(--flag-panel);
+  border:1px solid var(--flag-line);border-radius:var(--flag-radius);padding:1.3rem 1.4rem;
+  transition:border-color .18s ease,transform .18s ease}
+.gen-index-card:hover{border-color:rgba(198,241,109,.45);transform:translateY(-2px)}
+.gen-index-card small{font:600 .68rem var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--flag-signal)}
+.gen-index-card b{display:block;font-size:1.12rem;color:var(--flag-pearl);letter-spacing:-.02em;margin:.45rem 0 .4rem}
+.gen-index-card span{color:var(--flag-muted);font-size:.93rem;line-height:1.55}
+
+/* ── Cheat sheets: dense, scannable, printable ── */
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sheet-block{background:var(--flag-panel);border:1px solid var(--flag-line);
+  border-radius:var(--flag-radius);padding:1.3rem 1.4rem}
+.sheet-block h2{font-size:1.02rem;letter-spacing:-.01em;color:var(--flag-pearl);margin-bottom:.8rem}
+.sheet-block pre{background:rgba(5,6,7,.65);border:1px solid var(--flag-line);border-radius:12px;
+  padding:.9rem 1rem;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);color:#e8ecdf;margin-bottom:.7rem}
+.sheet-block p{color:var(--flag-faint);font-size:.9rem;line-height:1.6}
+.sheet-block a{color:var(--flag-signal)}
+.sheet-print-btn{min-height:48px}
+
+/* ── Interview hub ── */
+.flag-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.flag-ladder{list-style:none;margin:0;padding:0;counter-reset:rung}
+.flag-ladder li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.1rem 0;
+  border-top:1px solid var(--flag-line);color:var(--flag-muted);line-height:1.65}
+.flag-ladder li::before{counter-increment:rung;content:counter(rung,decimal-leading-zero);
+  font:600 .85rem var(--font-mono);color:var(--flag-signal);padding-top:.15rem}
+.flag-ladder b{color:var(--flag-pearl)}
+
+/* ── Responsive ── */
+@media(max-width:1020px){
+  .flag-personas,.flag-plan{grid-template-columns:repeat(2,1fr)}
+  .flag-decisions{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .flag-hero-grid{grid-template-columns:1fr}
+  .flag-trust{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .flag-personas,.flag-plan,.gen-cols,.sheet-grid{grid-template-columns:1fr}
+  .flag-hero{padding-top:6.5rem}
+  .flag-proof-inner{gap:.8rem 1.6rem}
+  .gen-table tbody th{width:auto}
+}
+
+/* ── Reduced motion: stillness is a feature ── */
+@media (prefers-reduced-motion: reduce){
+  .flag-reveal{opacity:1;transform:none;transition:none}
+  .btn,.flag-chip,.flag-persona,.gen-index-card{transition:none}
+  .btn-amber:hover,.flag-persona:hover,.gen-index-card:hover{transform:none}
+}
+
+/* ── Print: cheat sheets become paper ── */
+@media print{
+  .site-nav,.newsletter-strip,.site-footer,.gen-cta,.sheet-print-btn,#toast{display:none!important}
+  body{background:#fff;color:#111}
+  .gen-wrap{padding:1rem 0;max-width:none}
+  .gen-wrap h1,.sheet-block h2,.gen-section>h2{color:#111}
+  .gen-lede,.sheet-block p,.gen-section p{color:#333}
+  .sheet-block{background:#fff;border-color:#ccc;break-inside:avoid}
+  .sheet-block pre{background:#f6f6f6;color:#111;border-color:#ddd}
+  .sheet-grid{grid-template-columns:1fr 1fr}
+  a{color:#111;text-decoration:none}
+}
