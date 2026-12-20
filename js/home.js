@@ -3,7 +3,10 @@
  */
 'use strict';
 import { DB_META, CATEGORIES, CAT_CSS_CLASS, DB_LOGOS, USE_CASES } from './db-data.js';
-import { copyText, showToast } from './nav.js';
+import { copyText, showToast, updateUrlParams, getUrlParam, shareLink } from './nav.js';
+import { GLOSSARY, IQA } from './learn.js';
+import { UNI_DAILY } from './universe.js';
+import { compareVerdict, quizExplanation, recordSignal } from './intelligence.js';
 
 const DB_NAMES = Object.keys(DB_META);
 
@@ -40,6 +43,7 @@ const SNIPPETS = {
    RENDER CARDS
 ══════════════════════════════════════ */
 export function initCards() {
+  initCounts();
   CATEGORIES.forEach(cat => {
     const cls  = CAT_CSS_CLASS[cat];
     const grid = document.getElementById(`grid-${cls}`);
@@ -47,6 +51,38 @@ export function initCards() {
     const dbs = DB_NAMES.filter(n => DB_META[n].cat === cat);
     grid.innerHTML = dbs.map(name => cardHTML(name)).join('');
   });
+}
+
+/* Counts are derived from DB_META so copy can never drift from the data. */
+function initCounts() {
+  const total = DB_NAMES.length;
+  document.querySelectorAll('[data-db-count]').forEach(el => { el.textContent = total; });
+  document.querySelectorAll('[data-cat-count]').forEach(el => {
+    const n = DB_NAMES.filter(name => DB_META[name].cat === el.dataset.catCount).length;
+    el.textContent = `${n} database${n !== 1 ? 's' : ''}`;
+  });
+  const allPill = document.querySelector('.cat-pill[data-cat="All"]');
+  if (allPill) allPill.textContent = `All (${total})`;
+}
+
+/* Deep link into the playground carrying this card's example query. */
+function tryQueryHref(name) {
+  const plain = (SNIPPETS[name] || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  let engine = 'sql';
+  let q = plain;
+  if (name === 'MongoDB') engine = 'mongo';
+  else if (name === 'Redis') engine = 'redis';
+  else if (!['SQL','NewSQL','Embedded','Time-Series'].includes(DB_META[name].cat) && name !== 'Couchbase') {
+    // No live engine for this query language yet — carry the example as a
+    // comment above a runnable query so the context isn't lost.
+    q = `-- ${name} (${DB_META[name].query}) example from its DatabaseVerse card:
+`
+      + plain.split('\n').map(l => `-- ${l}`).join('\n')
+      + `\n\n-- Try the live SQLite engine meanwhile:\nSELECT * FROM users LIMIT 5;`;
+  }
+  const params = new URLSearchParams({ engine, db: name, q });
+  const root = location.pathname.includes('/database/') ? '../' : '';
+  return `${root}playground.html?${params.toString()}`;
 }
 
 function cardHTML(name) {
@@ -72,7 +108,7 @@ function cardHTML(name) {
       </div>
     </div>
     <div class="db-pop">
-      <span class="db-pop-stars">${m.stars}</span>
+      <span class="db-pop-stars" role="img" aria-label="Popularity ${(m.stars.match(/\u2605/g) || []).length} out of 5 stars">${m.stars}</span>
       <span class="db-pop-rank">#${m.soRank} ${m.cat}</span>
     </div>
   </div>
@@ -87,7 +123,7 @@ function cardHTML(name) {
       <div class="code-pane-bar">
         <div class="code-pane-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
         <span class="code-pane-lang">${lang}</span>
-        <button class="code-pane-copy" onclick="window._copySnippet(this,'${encodeURIComponent(name)}')">copy</button>
+        <button class="code-pane-copy" aria-label="Copy ${name} example query" onclick="window._copySnippet(this,'${encodeURIComponent(name)}')">copy</button>
       </div>
       <div class="code-pane-body">${snippet}</div>
     </div>
@@ -98,7 +134,7 @@ function cardHTML(name) {
   </div>
   <div class="db-actions">
     <button class="btn btn-sm btn-ghost" onclick="window._addToCompare('${name}')">+ Compare</button>
-    <a href="playground.html" class="btn btn-sm btn-ghost">Try query</a>
+    <a href="${tryQueryHref(name)}" class="btn btn-sm btn-ghost" aria-label="Try the ${name} example query in the playground">Try query</a>
   </div>
 </div>`;
 }
@@ -142,6 +178,8 @@ export function initSearch() {
     if (countEl) countEl.textContent = (q || activeCat !== 'All') ? `${n} result${n !== 1 ? 's' : ''}` : '';
   }
 
+  const dbParam = getUrlParam('db');
+  if (dbParam && input) { input.value = dbParam; run(); }
   input?.addEventListener('input', run);
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -173,7 +211,9 @@ export function initComparator() {
   if (!selA || !selB) return;
   const opts = DB_NAMES.map(n => `<option>${n}</option>`).join('');
   selA.innerHTML = opts; selB.innerHTML = opts;
-  selA.value = 'PostgreSQL'; selB.value = 'MongoDB';
+  const aParam = getUrlParam('a'), bParam = getUrlParam('b');
+  selA.value = DB_NAMES.includes(aParam) ? aParam : 'PostgreSQL';
+  selB.value = DB_NAMES.includes(bParam) ? bParam : 'MongoDB';
   selA.addEventListener('change', renderComparison);
   selB.addEventListener('change', renderComparison);
   renderComparison();
@@ -195,6 +235,7 @@ function renderComparison() {
   const b = document.getElementById('compareB')?.value;
   const out = document.getElementById('compareResult');
   if (!out || !a || !b) return;
+  updateUrlParams({ a, b });
   if (a === b) { out.innerHTML = `<p style="color:var(--text-3);font-family:var(--font-mono);font-size:.8rem">Select two different databases.</p>`; return; }
   const mA = DB_META[a], mB = DB_META[b];
   out.innerHTML = `
@@ -202,7 +243,29 @@ function renderComparison() {
     <table class="compare-table">
       <thead><tr><th></th><th class="col-a">${a}</th><th class="col-b">${b}</th></tr></thead>
       <tbody>${ATTRS.map(at => `<tr><td>${at.label}</td><td>${mA[at.k]}</td><td>${mB[at.k]}</td></tr>`).join('')}</tbody>
-    </table></div>`;
+    </table></div>
+    <div class="share-row">
+      <button class="btn btn-sm btn-ghost" id="shareCompareBtn">Copy link to this comparison</button>
+    </div>`;
+  const verdict = compareVerdict(a, b);
+  if (verdict) {
+    out.insertAdjacentHTML('beforeend', `
+    <div class="compare-verdict glass" id="compareVerdict">
+      <h3>✦ Smart verdict</h3>
+      <p class="verdict-summary">${verdict.summary}</p>
+      <div class="verdict-grid">
+        <div class="verdict-side"><b>Choose ${a} if…</b><p>${verdict.chooseA.replace(`Choose ${a} if your workload looks like: `, 'Your workload looks like ')}</p></div>
+        <div class="verdict-side"><b>Choose ${b} if…</b><p>${verdict.chooseB.replace(`Choose ${b} if your workload looks like: `, 'Your workload looks like ')}</p></div>
+      </div>
+      <div class="verdict-dims" aria-label="Dimension scores out of 10">
+        ${verdict.dimensions.map(d => `<div class="verdict-dim"><span>${d.label}</span>
+          <b class="${d.winner === a ? 'dim-win' : ''}">${a} ${d.a}</b>
+          <b class="${d.winner === b ? 'dim-win' : ''}">${b} ${d.b}</b></div>`).join('')}
+      </div>
+    </div>`);
+  }
+  document.getElementById('shareCompareBtn')?.addEventListener('click', () =>
+    shareLink(`${a} vs ${b} — DatabaseVerse`, `Head-to-head: ${a} vs ${b}`));
 }
 window.renderComparison = renderComparison;
 
@@ -263,7 +326,16 @@ const FALLBACK = {
 
 const ans = {};
 
-export function initQuiz() { renderQ(0); }
+export function initQuiz() {
+  const saved = getUrlParam('quiz');
+  if (saved && saved !== 'start') {
+    const keys = saved.split('-');
+    const valid = keys.length === QUESTIONS.length
+      && keys.every((k, i) => QUESTIONS[i].opts.some(o => o.k === k));
+    if (valid) { keys.forEach((k, i) => { ans[i] = k; }); renderResult(); return; }
+  }
+  renderQ(0);
+}
 
 function renderQ(idx) {
   const body = document.getElementById('quizBody');
@@ -294,8 +366,11 @@ function renderQ(idx) {
 }
 
 function renderResult() {
-  const key = Object.values(ans).join('-');
+  const key = [0, 1, 2, 3].map(i => ans[i]).join('-');
+  updateUrlParams({ quiz: key });
   const rec = RECS[key] || { db: FALLBACK[ans[0]] || FALLBACK.default, why: 'Based on your answers, this is the most versatile choice for your use case.' };
+  const explanation = quizExplanation(rec.db, Object.values(ans).join(' '));
+  try { recordSignal('quiz', rec.db); } catch { /* profile is optional */ }
   const body = document.getElementById('quizBody');
   body.innerHTML = `
     <div class="quiz-card">
@@ -303,14 +378,23 @@ function renderResult() {
         <div class="quiz-result-label">We recommend</div>
         <div class="quiz-result-db">${rec.db}</div>
         <div class="quiz-result-why">${rec.why}</div>
+        ${explanation ? `<p class="quiz-result-why">${explanation.why}</p>` : ''}
+        ${explanation?.runnerUp ? `<div class="quiz-runnerup"><b>Runner-up to also consider: ${explanation.runnerUp.name}.</b> ${explanation.runnerUp.why}. <a class="pv-link" href="index.html?a=${encodeURIComponent(rec.db)}&b=${encodeURIComponent(explanation.runnerUp.name)}#comparator">Compare them head-to-head →</a></div>` : ''}
         <div class="quiz-result-actions">
-          <a href="playground.html" class="btn btn-md btn-amber">Try in Playground</a>
+          <a href="../playground.html" class="btn btn-md btn-amber">Try in Playground</a>
+          <button class="btn btn-md btn-ghost" id="shareQuizBtn">Share my result</button>
           <button class="btn btn-md btn-ghost" onclick="window._restartQuiz()">Retake quiz</button>
         </div>
       </div>
     </div>`;
+  document.getElementById('shareQuizBtn')?.addEventListener('click', () =>
+    shareLink(`DatabaseVerse recommends ${rec.db} for my project`, rec.why));
 }
-window._restartQuiz = () => { Object.keys(ans).forEach(k => delete ans[k]); renderQ(0); };
+window._restartQuiz = () => {
+  Object.keys(ans).forEach(k => delete ans[k]);
+  updateUrlParams({ quiz: null });
+  renderQ(0);
+};
 
 /* ══════════════════════════════════════
    USE CASES
@@ -320,10 +404,292 @@ export function initUseCases() {
   if (!grid) return;
   grid.innerHTML = USE_CASES.map(uc => `
     <div class="uc-card">
-      <span class="uc-icon">${uc.icon}</span>
+      <span class="uc-icon" aria-hidden="true">${uc.icon}</span>
       <div class="uc-name">${uc.name}</div>
       <div class="uc-desc">${uc.desc}</div>
       <div class="uc-recs">${uc.rec.map(r => `<span class="uc-rec">${r}</span>`).join('')}</div>
       <div class="uc-avoid">Avoid: <span>${uc.avoid}</span></div>
     </div>`).join('');
+}
+
+/* ══════════════════════════════════════
+   DAILY QUESTION (deterministic by date)
+══════════════════════════════════════ */
+export function initDaily() {
+  const wrap = document.getElementById('dailyQuestion');
+  if (!wrap) return;
+  const basePool = [
+    ...IQA.map(i => ({ kind: 'Interview question', q: i.q, a: i.a, href: 'learn.html?tab=interview' })),
+    ...GLOSSARY.map(g => ({ kind: 'Glossary term', q: `What does “${g.term}” mean?`, a: g.def, href: `learn.html?tab=glossary&q=${encodeURIComponent(g.term)}` })),
+  ];
+  /* Interleave broader developer challenges through the rotation */
+  const pool = [];
+  basePool.forEach((item, i) => {
+    pool.push(item);
+    if (i % 6 === 5) pool.push(UNI_DAILY[Math.floor(i / 6) % UNI_DAILY.length]);
+  });
+  const now = new Date();
+  const dayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const item = pool[((dayNum % pool.length) + pool.length) % pool.length];
+
+  let streak = 0;
+  try {
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem('dbv-daily') || '{}'); } catch {}
+    streak = saved.streak || 0;
+    var doneToday = saved.last === dayKey;
+    var lastDay = saved.lastDayNum;
+  } catch { var doneToday = false; }
+
+  wrap.innerHTML = `
+    <div class="daily-card">
+      <div>
+        <div class="daily-meta">
+          <span>Daily Developer Challenge</span><span aria-hidden="true">·</span>
+          <span>${item.kind}</span>
+          ${streak ? `<span class="daily-streak">${streak}-day streak</span>` : ''}
+        </div>
+        <div class="daily-q">${item.q}</div>
+        <div class="daily-a" id="dailyAnswer" hidden>${item.a}</div>
+        <div class="daily-actions">
+          <button class="btn btn-md btn-amber" id="dailyReveal">${doneToday ? 'Show answer again' : 'Reveal answer'}</button>
+          <a class="btn btn-md btn-ghost" href="${item.href}">Study more like this</a>
+          <button class="btn btn-md btn-ghost" id="dailyShare">Share</button>
+        </div>
+      </div>
+      <div class="daily-side" aria-label="Your daily streak">
+        <div class="daily-side-num" id="dailyStreakNum">${streak}</div>
+        <div class="daily-side-label">day streak</div>
+      </div>
+    </div>`;
+
+  document.getElementById('dailyReveal')?.addEventListener('click', () => {
+    document.getElementById('dailyAnswer').hidden = false;
+    if (!doneToday) {
+      streak = (lastDay === dayNum - 1) ? streak + 1 : 1;
+      doneToday = true;
+      try { localStorage.setItem('dbv-daily', JSON.stringify({ last: dayKey, lastDayNum: dayNum, streak })); } catch {}
+      document.getElementById('dailyStreakNum').textContent = streak;
+      showToast(`Nice — ${streak}-day streak. Come back tomorrow!`);
+    }
+  });
+  document.getElementById('dailyShare')?.addEventListener('click', () =>
+    shareLink('Daily Mission — DatabaseVerse', item.q));
+}
+
+/* ══════════════════════════════════════
+   VERSE MAP — galaxy explorer
+   Databases as planets, categories as systems.
+   Deterministic layout, SVG, keyboard accessible.
+   The card catalogue below remains the list fallback.
+══════════════════════════════════════ */
+const CAT_COLORS = {
+  'SQL': '#30d158', 'NoSQL': '#bf5af2', 'Graph': '#ff9f0a',
+  'Vector': '#0a84ff', 'Time-Series': '#ff453a',
+  'NewSQL': '#64d2ff', 'Embedded': '#ffd60a',
+};
+
+export function initGalaxy() {
+  const stage = document.getElementById('galaxyStage');
+  const detail = document.getElementById('galaxyDetail');
+  const filtersEl = document.getElementById('galaxyFilters');
+  const legendEl = document.getElementById('galaxyLegend');
+  if (!stage || !detail) return;
+
+  const W = 1200, H = 760, CX = W / 2, CY = H / 2;
+  // System centres on an ellipse around the core; angle spread by hand
+  // so big systems (SQL/NoSQL) get room and labels don't collide.
+  const systemPos = {
+    'SQL':         { x: 252, y: 178 },
+    'NoSQL':       { x: 948, y: 168 },
+    'Graph':       { x: 168, y: 472 },
+    'Vector':      { x: 1032, y: 458 },
+    'Time-Series': { x: 392, y: 612 },
+    'NewSQL':      { x: 808, y: 612 },
+    'Embedded':    { x: 600, y: 122 },
+  };
+  const starCount = name => (DB_META[name].stars.match(/★/g) || []).length;
+
+  const planets = [];
+  CATEGORIES.forEach(cat => {
+    const members = DB_NAMES.filter(n => DB_META[n].cat === cat);
+    const c = systemPos[cat];
+    members.forEach((name, i) => {
+      const angle = (i / Math.max(members.length, 1)) * Math.PI * 2 - Math.PI / 2;
+      const radius = members.length === 1 ? 0 : 70 + (i % 2) * 34;
+      planets.push({
+        name, cat,
+        x: Math.round(c.x + Math.cos(angle) * radius),
+        y: Math.round(c.y + Math.sin(angle) * radius * 0.82),
+        r: 16 + starCount(name) * 3.4,
+        color: CAT_COLORS[cat],
+      });
+    });
+  });
+
+  const orbits = CATEGORIES.map(cat => {
+    const c = systemPos[cat];
+    const members = DB_NAMES.filter(n => DB_META[n].cat === cat).length;
+    const rx = members === 1 ? 52 : 128, ry = members === 1 ? 40 : 100;
+    return `<ellipse class="galaxy-orbit" cx="${c.x}" cy="${c.y}" rx="${rx}" ry="${ry}"
+      stroke="${CAT_COLORS[cat]}" />
+      <text class="galaxy-system-label" x="${c.x}" y="${c.y - ry - 16}"
+        fill="${CAT_COLORS[cat]}">${cat.toUpperCase()} SYSTEM</text>
+      <line class="galaxy-spoke" x1="${CX}" y1="${CY}" x2="${c.x}" y2="${c.y}" />`;
+  }).join('');
+
+  const nodes = planets.map(p => `
+    <g class="galaxy-planet" data-name="${p.name}" data-cat="${p.cat}"
+       tabindex="0" role="button"
+       aria-label="${p.name}, ${p.cat} database, popularity ${starCount(p.name)} of 5. Activate for details.">
+      <title>${p.name} — ${p.cat} system</title>
+      <circle class="galaxy-planet-hit" cx="${p.x}" cy="${p.y}" r="${Math.max(36, p.r + 14)}" />
+      <circle class="galaxy-planet-ring" cx="${p.x}" cy="${p.y}" r="${p.r + 11}" />
+      <circle class="galaxy-planet-glow" cx="${p.x}" cy="${p.y}" r="${p.r + 15}" fill="${p.color}" />
+      <circle class="galaxy-planet-body" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.color}" />
+      <text class="galaxy-planet-label" x="${p.x}" y="${p.y + p.r + 24}">${p.name.replace('Apache ', '').replace('Amazon ', '').replace('Firebase ', '')}</text>
+    </g>`).join('');
+
+  stage.innerHTML = `
+    <svg class="galaxy-svg" viewBox="0 0 ${W} ${H}" role="group"
+         aria-label="Verse Map: ${DB_NAMES.length} databases grouped into ${CATEGORIES.length} systems">
+      ${orbits}
+      <circle class="galaxy-core-glow" cx="${CX}" cy="${CY}" r="86" />
+      <circle class="galaxy-core" cx="${CX}" cy="${CY}" r="48" />
+      <text class="galaxy-core-label" x="${CX}" y="${CY - 3}">DATABASE</text>
+      <text class="galaxy-core-label galaxy-core-label-2" x="${CX}" y="${CY + 20}">VERSE</text>
+      ${nodes}
+    </svg>`;
+
+  if (legendEl) {
+    legendEl.innerHTML = CATEGORIES.map(cat => {
+      const n = DB_NAMES.filter(name => DB_META[name].cat === cat).length;
+      return `<span class="galaxy-legend-item">
+        <span class="galaxy-legend-dot" style="background:${CAT_COLORS[cat]}"></span>
+        ${cat} · ${n}</span>`;
+    }).join('');
+  }
+
+  let activeFilter = 'All';
+  function applyFilter() {
+    stage.querySelectorAll('.galaxy-planet').forEach(node => {
+      const dim = activeFilter !== 'All' && node.dataset.cat !== activeFilter;
+      node.classList.toggle('dimmed', dim);
+      node.setAttribute('tabindex', dim ? '-1' : '0');
+    });
+  }
+  if (filtersEl) {
+    filtersEl.innerHTML = ['All', ...CATEGORIES].map(cat =>
+      `<button type="button" class="cat-pill${cat === 'All' ? ' active' : ''}"
+         data-galaxy-cat="${cat}" aria-pressed="${cat === 'All'}">${cat === 'All' ? 'Whole verse' : cat}</button>`
+    ).join('');
+    filtersEl.querySelectorAll('[data-galaxy-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.galaxyCat;
+        filtersEl.querySelectorAll('[data-galaxy-cat]').forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        applyFilter();
+      });
+    });
+  }
+
+  function selectPlanet(name, { focusDetail = false } = {}) {
+    const m = DB_META[name];
+    if (!m) return;
+    stage.querySelectorAll('.galaxy-planet').forEach(node =>
+      node.classList.toggle('selected', node.dataset.name === name));
+    const plain = (SNIPPETS[name] || '').replace(/<[^>]+>/g, '')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    detail.innerHTML = `
+      <div class="galaxy-detail-head">
+        <span class="galaxy-legend-dot" style="background:${CAT_COLORS[m.cat]}"></span>
+        <span class="galaxy-detail-system">${m.cat} system</span>
+        <span class="db-pop-stars" role="img" aria-label="Popularity ${starCount(name)} out of 5 stars">${m.stars}</span>
+      </div>
+      <h3 class="galaxy-detail-name">${name}</h3>
+      <p class="galaxy-detail-use">${m.useCase}</p>
+      <dl class="galaxy-detail-meta">
+        <div><dt>Scale</dt><dd>${m.scale}</dd></div>
+        <div><dt>Query</dt><dd>${m.query}</dd></div>
+        <div><dt>License</dt><dd>${m.license}</dd></div>
+        <div><dt>Hosted</dt><dd>${m.hosted}</dd></div>
+      </dl>
+      <p class="galaxy-detail-pro"><strong>Strength:</strong> ${m.pros}</p>
+      <p class="galaxy-detail-con"><strong>Watch out:</strong> ${m.cons}</p>
+      <pre class="galaxy-detail-code" aria-label="Example ${name} query">${plain.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>
+      <div class="galaxy-detail-actions">
+        <a class="btn btn-md btn-amber" href="${tryQueryHref(name)}">Try query live</a>
+        <button type="button" class="btn btn-md btn-ghost" id="galaxyCompareBtn">+ Compare</button>
+        <button type="button" class="btn btn-md btn-ghost" id="galaxyCardBtn">View card</button>
+      </div>`;
+    document.getElementById('galaxyCompareBtn')?.addEventListener('click', () =>
+      window._addToCompare(name));
+    document.getElementById('galaxyCardBtn')?.addEventListener('click', () => {
+      const input = document.getElementById('searchInput');
+      if (input) { input.value = name; input.dispatchEvent(new Event('input')); }
+      document.getElementById('databases')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    if (focusDetail) detail.querySelector('.galaxy-detail-name')?.setAttribute('tabindex', '-1');
+  }
+
+  stage.querySelectorAll('.galaxy-planet').forEach(node => {
+    const go = () => selectPlanet(node.dataset.name);
+    node.addEventListener('click', go);
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+    node.addEventListener('mouseenter', go);
+    node.addEventListener('focus', go);
+  });
+
+  selectPlanet('PostgreSQL');
+}
+
+/* ══════════════════════════════════════
+   XP / BADGES PROFILE (localStorage)
+══════════════════════════════════════ */
+export function initXpProfile() {
+  const host = document.getElementById('xpProfile');
+  if (!host) return;
+  let learned = 0, best = null, streak = 0, pathSteps = 0;
+  try {
+    const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch { return JSON.parse(d); } };
+    learned = lsGet('dbv-learned-glossary', '[]').length;
+    best = lsGet('dbv-iqa-best', 'null');
+    streak = lsGet('dbv-daily', '{}').streak || 0;
+    pathSteps = Object.values(lsGet('dv-path-progress', '{}'))
+      .reduce((n, arr) => n + (Array.isArray(arr) ? arr.length : 0), 0);
+  } catch {}
+  const xp = learned * 10 + (best ? best.score * 20 : 0) + streak * 15 + pathSteps * 25;
+  const level = xp >= 600 ? 'Verse Architect' : xp >= 350 ? 'Database Explorer'
+    : xp >= 150 ? 'Query Ranger' : xp > 0 ? 'Cadet' : 'New arrival';
+  const badges = [
+    ['First steps', xp > 0],
+    ['Glossary explorer', learned >= 10],
+    ['Glossary master', learned >= 33],
+    ['Quiz contender', !!best],
+    ['Interview-ready', !!best && best.score >= 12],
+    ['On a streak', streak >= 3],
+    ['Pathfinder', pathSteps >= 5],
+    ['Verse voyager', pathSteps >= 14],
+  ];
+  host.innerHTML = `
+    <div class="xp-card">
+      <div class="xp-main">
+        <div class="xp-level">${level}</div>
+        <div class="xp-meta">${xp} XP · ${learned}/33 terms learned${best ? ` · quiz best ${best.score}/${best.total}` : ''}${streak ? ` · ${streak}-day streak` : ''}${pathSteps ? ` · ${pathSteps} path steps` : ''}</div>
+        <div class="progress-track" role="progressbar" aria-label="XP progress to next level"
+             aria-valuemin="0" aria-valuemax="600" aria-valuenow="${Math.min(xp, 600)}">
+          <div class="progress-fill" style="width:${Math.min(100, (xp / 600) * 100)}%"></div>
+        </div>
+      </div>
+      <ul class="xp-badges" aria-label="Badges">
+        ${badges.map(([label, earned]) =>
+          `<li class="xp-badge${earned ? ' earned' : ''}">${earned ? '&#10003; ' : ''}${label}</li>`).join('')}
+      </ul>
+      ${xp === 0 ? `<a class="btn btn-md btn-amber" href="learn.html">Start your first mission</a>` : ''}
+    </div>`;
 }

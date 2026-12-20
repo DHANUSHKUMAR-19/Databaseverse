@@ -30,6 +30,7 @@ window.adobeDataLayer = window.adobeDataLayer || [];
     'playground.html': { name: 'DBV:Playground', section: 'Playground', module: 'query-playground',  subSection: 'sql-editor'      },
     'tools.html':      { name: 'DBV:Tools',       section: 'Tools',      module: 'developer-tools',   subSection: 'schema-designer' },
     'learn.html':      { name: 'DBV:Learn',       section: 'Learn',      module: 'learning-center',   subSection: 'glossary'        },
+    'data-engineering.html': { name: 'DBV:DataEngineering', section: 'Data Engineering', module: 'data-engineering', subSection: 'pipelines' },
     '404.html':        { name: 'DBV:404',         section: '404',        module: 'error-page',        subSection: ''                },
   };
   const p = MAP[file] ?? {

@@ -1,0 +1,10 @@
+# Netlify: static site + Verse AI function.
+# Set MODEL_API_KEY (and optionally MUSE_MODEL) in Site settings → Environment variables.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/verse-ai"
+  to = "/.netlify/functions/verse-ai"
+  status = 200

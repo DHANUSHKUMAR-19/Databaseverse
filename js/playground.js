@@ -5,7 +5,8 @@
  * Redis: full command interpreter with all 5 data structures
  */
 'use strict';
-import { showToast, copyText } from './nav.js';
+import { showToast, copyText, updateUrlParams, getUrlParam, shareLink } from './nav.js';
+import { explainSql } from './intelligence.js';
 
 /* ─── shared state ─── */
 let activeEngine = 'sql';
@@ -84,7 +85,8 @@ async function loadSql() {
 
 export async function runSQL() {
   const q = getVal('sql').trim();
-  if (!q) return;
+  if (!q) { emptyFeedback('sql', 'Write a SQL query first — or pick an example below.'); return; }
+  syncPlaygroundUrl();
   const db = await loadSql();
   if (!db) return;
   const t0 = performance.now();
@@ -159,7 +161,8 @@ export const MONGO_EG = {
 
 export function runMongo() {
   const q = getVal('mongo').trim();
-  if (!q) return;
+  if (!q) { emptyFeedback('mongo', 'Write a MongoDB query first — e.g. db.users.find({ role: "engineer" })'); return; }
+  syncPlaygroundUrl();
   const t0 = performance.now();
   try {
     const result = execMongo(q);
@@ -242,16 +245,34 @@ function mProject(doc, proj) {
   const o={...doc}; Object.keys(proj).forEach(k=>{if(proj[k]===0)delete o[k];}); return o;
 }
 
+function parseMongoLiteral(str) {
+  const t = String(str).trim();
+  if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+  const jsonish = t
+    .replace(/'([^']*)'/g, '"$1"')
+    .replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g, '$1"$2":');
+  return JSON.parse(jsonish);
+}
+
 function mPipeline(docs, raw) {
-  const re = /\{\s*\$(\w+)\s*:\s*([\s\S]+?)(?=\}\s*,\s*\{|\}\s*\]|$)/g;
-  let m;
-  while ((m = re.exec(raw+']')) !== null) {
-    const [, op, rv] = m;
-    try {
-      const clean = rv.trim().replace(/\}\s*$/, '}').replace(/(\w+)\s*:/g,'"$1":').replace(/"\$(\w+)":/g,'"$$$1":');
-      const val = JSON.parse(clean.endsWith('}')?clean:clean+'}');
-      docs = mStage(docs, op, val);
-    } catch {}
+  // Split the pipeline into top-level { $stage: ... } objects by brace
+  // depth, so nested $group accumulators survive parsing.
+  const stages = [];
+  let depth = 0, start = -1, inStr = false, quote = '';
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (inStr) { if (ch === quote && raw[i - 1] !== '\\') inStr = false; continue; }
+    if (ch === '"' || ch === "'") { inStr = true; quote = ch; continue; }
+    if (ch === '{') { if (depth === 0) start = i; depth++; }
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0 && start >= 0) { stages.push(raw.slice(start, i + 1)); start = -1; }
+    }
+  }
+  for (const stage of stages) {
+    const m = stage.match(/^\{\s*\$(\w+)\s*:\s*([\s\S]*)\}$/);
+    if (!m) continue;
+    try { docs = mStage(docs, m[1], parseMongoLiteral(m[2])); } catch { /* skip malformed stage */ }
   }
   return docs;
 }
@@ -324,7 +345,8 @@ export const REDIS_EG = {
 
 export function runRedis() {
   const raw = getVal('redis').trim();
-  if (!raw) return;
+  if (!raw) { emptyFeedback('redis', 'Type a Redis command first — e.g. GET site:name'); return; }
+  syncPlaygroundUrl();
   const t0 = performance.now();
   const lines = raw.split('\n').filter(l => l.trim() && !l.trim().startsWith('#') && !l.trim().startsWith('--'));
   const outs = [];
@@ -505,13 +527,76 @@ export function initPlayground() {
     });
   });
 
-  switchEngine('sql');
+  // Preload a runnable example in every editor so the first Run succeeds,
+  // unless a shared / deep-linked query was provided.
+  const defaults = { sql: SQL_EG.join, mongo: MONGO_EG.aggregate, redis: REDIS_EG.sorted };
+  Object.entries(defaults).forEach(([engine, query]) => {
+    const el = document.getElementById(`editor-${engine}`);
+    if (el && !el.value.trim()) el.value = query;
+  });
+
+  const engineParam = getUrlParam('engine');
+  const queryParam = getUrlParam('q');
+  const dbParam = getUrlParam('db');
+  const startEngine = ['sql', 'mongo', 'redis'].includes(engineParam) ? engineParam : 'sql';
+  if (queryParam) {
+    const el = document.getElementById(`editor-${startEngine}`);
+    if (el) el.value = queryParam;
+  }
+  if (dbParam) {
+    showToast(`${dbParam} example loaded — press Run`);
+  }
+
+  // Example pills (wired in playground.html) also update the shareable URL.
+  document.querySelectorAll('.eg-pill').forEach(pill => {
+    pill.addEventListener('click', () => setTimeout(syncPlaygroundUrl, 0));
+  });
+  ['sql', 'mongo', 'redis'].forEach(engine => {
+    document.getElementById(`editor-${engine}`)?.addEventListener('input', () => {
+      if (engine === activeEngine) syncPlaygroundUrl();
+    });
+  });
+  document.getElementById('sharePlaygroundBtn')?.addEventListener('click', () => {
+    syncPlaygroundUrl();
+    shareLink('DatabaseVerse Playground query', 'Run this query in your browser:');
+  });
+
+  document.getElementById('sqlExplainBtn')?.addEventListener('click', () => {
+    const out = document.getElementById('sqlExplainOut');
+    if (!out) return;
+    const ex = explainSql(getVal('sql'));
+    out.innerHTML = `<div class="sql-explain glass">
+      <h3>✦ Query explained</h3>
+      <p class="explain-summary">${esc(ex.summary)}</p>
+      ${ex.clauses.map(c => `<div class="explain-clause"><b>${esc(c.clause)}</b><span>${esc(c.meaning)}</span></div>`).join('')}
+      ${ex.tips.length ? `<ul class="explain-tips">${ex.tips.map(t => `<li>💡 ${esc(t)}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  });
+
+  switchEngine(startEngine, { updateUrl: false });
 }
 
-function switchEngine(eng) {
+function emptyFeedback(engine, msg) {
+  setOutput(engine, `<div class="result-err">&#9888; ${esc(msg)}</div>`);
+  showToast(msg);
+  document.getElementById(`editor-${engine}`)?.focus();
+}
+
+/* Reflect engine + current query in the URL so links are shareable. */
+function syncPlaygroundUrl() {
+  const q = getVal(activeEngine);
+  updateUrlParams({ engine: activeEngine, q: q.trim() ? q : null });
+}
+
+function switchEngine(eng, { updateUrl = true } = {}) {
   activeEngine = eng;
-  document.querySelectorAll('.eng-tab').forEach(t => t.classList.toggle('active', t.dataset.engine === eng));
+  document.querySelectorAll('.eng-tab').forEach(t => {
+    const on = t.dataset.engine === eng;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', String(on));
+  });
   document.querySelectorAll('[data-engine-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.enginePanel !== eng));
+  if (updateUrl) syncPlaygroundUrl();
   if (eng === 'sql' && !sqlDB) loadSql();
 }
 

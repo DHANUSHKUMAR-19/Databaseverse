@@ -1,0 +1,70 @@
+/* calm.css — declutter + direct navigation (loaded last)
+   One idea per section. Top nav items are real links; dropdowns are an
+   enhancement with a hover bridge, click toggle and keyboard support. */
+
+/* ── Navigation ── */
+.site-nav{gap:1rem}
+.nav-links{display:flex;align-items:center;gap:.15rem;overflow:visible}
+.nav-item{position:relative;display:flex;align-items:center;list-style:none}
+.nav-top{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .45rem .55rem .8rem;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--text-2);text-decoration:none;white-space:nowrap}
+.nav-top:hover,.nav-top:focus-visible{color:var(--pearl,#f4f6f0);background:rgba(244,246,240,.08)}
+.nav-top.active{color:#10140a;background:var(--lime,#c6f16d)}
+.nav-caret{display:inline-flex;align-items:center;justify-content:center;width:28px;height:44px;margin-left:-.35rem;padding:0;border:0;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;font-size:.62rem}
+.nav-caret:hover,.nav-caret:focus-visible,.nav-caret[aria-expanded="true"]{color:var(--pearl,#f4f6f0);background:rgba(244,246,240,.1)}
+.nav-caret .chev{transition:transform .2s}
+.nav-caret[aria-expanded="true"] .chev{transform:rotate(180deg)}
+/* hover bridge: the wrapper starts at the item's bottom edge and its
+   transparent top padding spans the visual gap, so moving from the
+   top link down into the panel never loses hover. */
+.subnav-wrap{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);padding-top:14px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:320}
+.nav-item:hover .subnav-wrap,.nav-item.open .subnav-wrap,.nav-item:focus-within .subnav-wrap{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.subnav{width:300px;padding:.55rem;border-radius:20px;background:rgba(10,13,10,.97);border:1px solid rgba(244,246,240,.12);box-shadow:0 36px 80px rgba(0,0,0,.55)}
+.subnav a{display:block;min-height:44px;padding:.65rem .8rem;border-radius:13px;text-decoration:none}
+.subnav a:hover,.subnav a:focus-visible{background:rgba(198,241,109,.09);outline:none}
+.subnav b{display:block;color:var(--pearl,#f4f6f0);font-size:.92rem;font-weight:650}
+.subnav span{display:block;color:var(--text-2);font-size:.78rem;line-height:1.45;margin-top:.12rem}
+.nav-right{display:flex;align-items:center;gap:.4rem}
+@media(max-width:1080px){.nav-pill{display:none}}
+@media(max-width:980px){
+  .nav-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px}
+  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:.15rem;max-height:min(78vh,640px);overflow-y:auto;padding:.7rem;border-radius:22px;background:rgba(8,10,8,.98);border:1px solid rgba(244,246,240,.12)}
+  .nav-links.open{display:flex}
+  .nav-item{display:grid;grid-template-columns:1fr 48px;width:100%}
+  .nav-top{min-height:48px;padding:.7rem .9rem;font-size:1rem}
+  .nav-caret{width:48px;height:48px;margin:0;font-size:.75rem}
+  .subnav-wrap{position:static;grid-column:1/-1;transform:none;padding:0 0 .4rem;opacity:1;pointer-events:auto;display:none;transition:none}
+  .nav-item.open .subnav-wrap{display:block}
+  .subnav{width:100%;padding:.3rem .3rem .3rem 1rem;border:0;background:none;box-shadow:none}
+  .subnav a{min-height:48px}
+}
+
+/* ── Calm homepage ── */
+.calm-home .flag-hero{padding:clamp(4.5rem,9vw,8rem) 0 clamp(3.5rem,7vw,6rem)}
+.calm-home .flag-hero-sub{max-width:34rem}
+.calm-section{padding:clamp(4rem,8vw,7rem) 0}
+.calm-section+.calm-section{border-top:1px solid rgba(244,246,240,.08)}
+.calm-head{max-width:44rem;margin-bottom:2.6rem}
+.calm-head h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:.6rem 0 .8rem}
+.calm-head p{color:var(--text-2);line-height:1.7;max-width:36rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pillar{display:flex;flex-direction:column;gap:.7rem;padding:2rem;border-radius:26px;border:1px solid rgba(244,246,240,.1);background:rgba(244,246,240,.025);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.pillar:hover,.pillar:focus-visible{border-color:rgba(198,241,109,.45);background:rgba(198,241,109,.04);transform:translateY(-3px)}
+.pillar small{font:600 .68rem var(--font-mono,monospace);letter-spacing:.18em;text-transform:uppercase;color:var(--lime,#c6f16d)}
+.pillar b{font-size:1.65rem;letter-spacing:-.01em;color:var(--pearl,#f4f6f0)}
+.pillar span{color:var(--text-2);line-height:1.65;flex:1}
+.pillar .go{color:var(--pearl,#f4f6f0);font-weight:650}
+.popular-list{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;list-style:none;margin:0;padding:0}
+.popular-list a{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;min-height:56px;padding:1rem .2rem;border-bottom:1px solid rgba(244,246,240,.09);text-decoration:none}
+.popular-list a:hover b,.popular-list a:focus-visible b{color:var(--lime,#c6f16d)}
+.popular-list b{color:var(--pearl,#f4f6f0);font-size:1.05rem;font-weight:600}
+.popular-list span{color:var(--text-2);font-size:.85rem;text-align:right;white-space:nowrap}
+.calm-today{padding:clamp(3rem,6vw,4.5rem) 0}
+.calm-today .today-grid{grid-template-columns:repeat(4,1fr)}
+.daily-line{margin-top:1.6rem;color:var(--text-2)}
+.daily-line a{color:var(--pearl,#f4f6f0);font-weight:600}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}.popular-list{grid-template-columns:1fr}.calm-today .today-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.calm-today .today-grid{grid-template-columns:1fr}.popular-list span{display:none}}
+
+/* light declutter elsewhere: calmer page heroes, roomier cards */
+.pv-hero,.page-hero{padding-top:clamp(3.5rem,7vw,5.5rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+@media(prefers-reduced-motion:reduce){.subnav-wrap,.pillar{transition:none}.pillar:hover{transform:none}}

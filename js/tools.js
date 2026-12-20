@@ -5,17 +5,28 @@
  * 5. Data Type Cheatsheet  6. Index Advisor
  */
 'use strict';
-import { copyText, showToast } from './nav.js';
+import { copyText, showToast, updateUrlParams, getUrlParam } from './nav.js';
 
 /* ── TOOL NAV ── */
 export function initToolNav() {
-  document.querySelectorAll('.tool-nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tool-nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tool));
+  const activate = (toolId, { updateUrl = true } = {}) => {
+    document.querySelectorAll('.tool-nav-btn').forEach(b => {
+      const on = b.dataset.tool === toolId;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
     });
+    document.querySelectorAll('.tool-panel').forEach(p =>
+      p.classList.toggle('active', p.id === toolId));
+    if (updateUrl) updateUrlParams({ tool: toolId.replace(/^tool-/, '') });
+  };
+  document.querySelectorAll('.tool-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => activate(btn.dataset.tool));
   });
+  const toolParam = getUrlParam('tool');
+  if (toolParam) {
+    const id = toolParam.startsWith('tool-') ? toolParam : `tool-${toolParam}`;
+    if (document.getElementById(id)) activate(id, { updateUrl: false });
+  }
 }
 
 /* ════════════════════════════════
@@ -62,7 +73,7 @@ function syncTs() {
 window.addField = () => { document.getElementById('schFields')?.insertAdjacentHTML('beforeend', fieldRow()); genDDL(); };
 window.removeField = btn => { if (document.querySelectorAll('.schema-row').length > 1) { btn.closest('.schema-row').remove(); genDDL(); } };
 
-window.genDDL = function genDDL() {
+function genDDL() {
   const tbl = (document.getElementById('schTable')?.value||'').trim() || 'my_table';
   const dlc = document.getElementById('schDialect')?.value || 'postgres';
   const ine = document.getElementById('schIne')?.checked;
@@ -75,14 +86,19 @@ window.genDDL = function genDDL() {
     if (dlc==='mysql')  { if(type==='SERIAL')type='INT AUTO_INCREMENT'; if(type==='BOOLEAN')type='TINYINT(1)'; if(type==='JSONB')type='JSON'; if(type==='TIMESTAMPTZ')type='TIMESTAMP'; if(type==='UUID')type='CHAR(36)'; }
     if (dlc==='sqlite') { if(type==='SERIAL')type='INTEGER'; if(type.startsWith('VARCHAR')||type.startsWith('CHAR'))type='TEXT'; if(type==='DECIMAL(10,2)'||type==='FLOAT')type='REAL'; if(type.includes('TIMESTAMP'))type='TEXT'; if(type==='JSONB'||type==='JSON')type='TEXT'; if(type==='UUID')type='TEXT'; if(type==='BYTEA')type='BLOB'; }
     let line = `  ${name.padEnd(22)}${type}`;
-    if (pk && rows.length > 1) pks.push(name); else if (pk) line += ' PRIMARY KEY';
+    if (pk) pks.push({ name, index: fields.length });
     if (nn) line += ' NOT NULL';
     if (uq) line += ' UNIQUE';
     if (name==='created_at'&&type.includes('TIMESTAMP')) line += dlc==='sqlite' ? ' DEFAULT CURRENT_TIMESTAMP' : ' DEFAULT NOW()';
     if (name==='id'&&type==='UUID'&&dlc==='postgres') line += ' DEFAULT gen_random_uuid()';
     fields.push(line);
   });
-  if (pks.length > 1) fields.push(`  PRIMARY KEY (${pks.join(', ')})`);
+  if (pks.length === 1) {
+    // Inline PRIMARY KEY on the column (required for MySQL AUTO_INCREMENT too)
+    fields[pks[0].index] += ' PRIMARY KEY';
+  } else if (pks.length > 1) {
+    fields.push(`  PRIMARY KEY (${pks.map(p => p.name).join(', ')})`);
+  }
   const kw=s=>`<span class="t-kw">${s}</span>`, fn=s=>`<span class="t-fn">${s}</span>`, cm=s=>`<span class="t-cm">${s}</span>`, st=s=>`<span class="t-str">${s}</span>`;
   let ddl = `${ine?kw('CREATE TABLE IF NOT EXISTS'):kw('CREATE TABLE')} ${tbl} (\n${fields.join(',\n')}\n);\n`;
   if (dlc==='postgres' && fields.some(f=>f.includes('updated_at'))) {
@@ -122,7 +138,7 @@ export function initConnBuilder() {
   buildConn(); updateSnippets();
 }
 
-window.buildConn = function buildConn() {
+function buildConn() {
   const db   = document.getElementById('connDB')?.value   || 'postgres';
   const host = document.getElementById('connHost')?.value || 'localhost';
   const port = document.getElementById('connPort')?.value || '5432';
@@ -169,7 +185,7 @@ export function initRegexTester() {
   [p,f,t].forEach(el => el?.addEventListener('input', testRegex));
 }
 
-window.testRegex = function testRegex() {
+function testRegex() {
   const pattern = document.getElementById('regexPattern')?.value||'';
   const flags   = (document.getElementById('regexFlags')?.value||'g').replace(/[^gimsuy]/g,'');
   const test    = document.getElementById('regexTest')?.value||'';
@@ -217,14 +233,14 @@ export function initJsonPath() {
   ji.value = DEFAULT_JSON; renderJsonHL(); ji.addEventListener('input', renderJsonHL); pi.addEventListener('input', evalPath);
 }
 
-window.renderJsonHL = function renderJsonHL() {
+function renderJsonHL() {
   const ji=document.getElementById('jsonInput'), jd=document.getElementById('jsonDisplay');
   if (!ji||!jd) return;
   try { jd.innerHTML = hlJSON(JSON.parse(ji.value)); } catch(e) { jd.innerHTML=`<span style="color:var(--red)">Invalid JSON: ${e.message}</span>`; }
   evalPath();
 };
 
-window.evalPath = function evalPath() {
+function evalPath() {
   const ji=document.getElementById('jsonInput'), pi=document.getElementById('jsonPath'), out=document.getElementById('jsonPathResult');
   if (!out||!pi.value.trim()) { if(out)out.innerHTML=''; return; }
   try {
@@ -365,7 +381,7 @@ export function initIndexAdvisor() {
   document.getElementById('advBtn')?.addEventListener('click', runAdvisor);
 }
 
-window.runAdvisor = function runAdvisor() {
+function runAdvisor() {
   const q=document.getElementById('advQuery')?.value.trim()||'', tbl=document.getElementById('advTable')?.value.trim()||'table', dlc=document.getElementById('advDialect')?.value||'postgres', out=document.getElementById('advResult');
   if (!out||!q) return;
   const recs=[], warns=[], infos=[];
@@ -383,3 +399,11 @@ window.runAdvisor = function runAdvisor() {
   const sec=(title,items,cls)=>items.length?`<div class="adv-section-title">${title}</div>${items.map(i=>`<div class="${cls}">${cls.includes('rec')?'&#10003;':cls.includes('warn')?'&#9888;':'&#8505;'} ${i.includes(';')?`<span class="adv-sql">${i}</span>`:i}</div>`).join('')}`:'';
   out.innerHTML = sec('Recommended Indexes',recs,'adv-rec') + sec('Warnings',warns,'adv-warn') + sec('Tips',infos,'adv-info') || '<div class="adv-info">Enter a SQL query to analyze.</div>';
 };
+
+/* Expose for inline onclick handlers in tools.html */
+window.genDDL = genDDL;
+window.buildConn = buildConn;
+window.testRegex = testRegex;
+window.renderJsonHL = renderJsonHL;
+window.evalPath = evalPath;
+window.runAdvisor = runAdvisor;

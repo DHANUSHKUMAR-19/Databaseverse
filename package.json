@@ -1,0 +1,1 @@
+{"description":"Explore the developer universe — databases, AI, agents, architecture, careers and market signals. Static site, no build step.","devDependencies":{"jsdom":"^31.3.0"},"name":"databaseverse","private":true,"scripts":{"test":"node tests/run.mjs"},"type":"module","version":"1.0.0"}

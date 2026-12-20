@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════════════════════
+   restore.css — loaded LAST. Restores planned surfaces to prominence:
+   Data Engineering, Trending in the Verse, Explore index, Build Your
+   Agent entry points, and the colour/theme changer (Obsidian · Ember ·
+   Lagoon · Pearl-light). Apple Glass discipline retained.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Theme accents (new ids; legacy solar/ocean/mono kept as aliases) ── */
+html[data-dv-theme="ember"],html[data-dv-theme="solar"]{--dv-signal:#ff9f0a;--lime:#ff9f0a;--amber:#ff9f0a;--amber-dim:#e8890c;--coral:#ff453a;--ice:#ffd60a}
+html[data-dv-theme="lagoon"],html[data-dv-theme="ocean"]{--dv-signal:#64d2ff;--lime:#64d2ff;--amber:#64d2ff;--amber-dim:#0a84ff;--coral:#5e5ce6;--ice:#64d2ff}
+html[data-dv-theme="ember"] .flag-hero h1 em,html[data-dv-theme="solar"] .flag-hero h1 em{background:linear-gradient(92deg,#ffd60a,#ff9f0a 45%,#ff453a);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-dv-theme="lagoon"] .flag-hero h1 em,html[data-dv-theme="ocean"] .flag-hero h1 em{background:linear-gradient(92deg,#64d2ff,#0a84ff 55%,#5e5ce6);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ── Pearl: a real light theme (Apple #f5f5f7 / #1d1d1f / #6e6e73) ── */
+html[data-dv-theme="pearl"],html[data-dv-theme="mono"]{
+  --bg:#f5f5f7;--bg-1:#fff;--bg-2:#fbfbfd;--bg-3:#ececf0;--bg-4:#e3e3e8;--bg-5:#d2d2d7;
+  --text:#1d1d1f;--text-2:#424245;--text-3:#6e6e73;--text-4:#86868b;
+  --border:rgba(0,0,0,.08);--border-2:rgba(0,0,0,.14);--border-amb:rgba(0,102,204,.35);
+  --amber:#0066cc;--amber-dim:#004499;--amber-pale:rgba(0,113,227,.10);--amber-glow:rgba(0,113,227,.16);
+  --dv-signal:#5a8f1d;--dv-signal-ink:#fff;--lime:#5a8f1d;--coral:#d70015;--ice:#0066cc;--pearl:#1d1d1f;
+  --glass-regular:rgba(251,251,253,.78);--glass-clear:rgba(255,255,255,.55);
+  --glass-edge:rgba(0,0,0,.10);--glass-spec:inset 0 1px 0 rgba(255,255,255,.8);
+  --glass-shadow:0 18px 50px rgba(0,0,0,.14);
+  color-scheme:light;
+}
+html[data-dv-theme="pearl"] body,html[data-dv-theme="mono"] body{background:#f5f5f7;color:#1d1d1f}
+html[data-dv-theme="pearl"] .site-nav,html[data-dv-theme="mono"] .site-nav{
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45)),rgba(251,251,253,.78);
+  border-color:rgba(0,0,0,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 14px 40px rgba(0,0,0,.12)}
+html[data-dv-theme="pearl"] .site-nav.glass-scrolled,html[data-dv-theme="mono"] .site-nav.glass-scrolled{background:rgba(251,251,253,.9)}
+html[data-dv-theme="pearl"] .nav-top,html[data-dv-theme="mono"] .nav-top{color:#1d1d1f}
+html[data-dv-theme="pearl"] .nav-top:hover,html[data-dv-theme="mono"] .nav-top:hover{background:rgba(0,0,0,.06);color:#000}
+html[data-dv-theme="pearl"] .nav-top.active,html[data-dv-theme="mono"] .nav-top.active{background:#1d1d1f;color:#f5f5f7}
+html[data-dv-theme="pearl"] .nav-caret,html[data-dv-theme="mono"] .nav-caret{color:#6e6e73}
+html[data-dv-theme="pearl"] .subnav,html[data-dv-theme="mono"] .subnav{
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6)),rgba(251,251,253,.88);
+  border-color:rgba(0,0,0,.10);box-shadow:0 30px 70px rgba(0,0,0,.18)}
+html[data-dv-theme="pearl"] .subnav b,html[data-dv-theme="mono"] .subnav b{color:#1d1d1f}
+html[data-dv-theme="pearl"] .subnav span,html[data-dv-theme="mono"] .subnav span{color:#6e6e73}
+html[data-dv-theme="pearl"] .subnav a:hover,html[data-dv-theme="mono"] .subnav a:hover{background:rgba(0,0,0,.05)}
+html[data-dv-theme="pearl"] .nav-search-btn,html[data-dv-theme="mono"] .nav-search-btn,
+html[data-dv-theme="pearl"] .dv-theme-btn,html[data-dv-theme="mono"] .dv-theme-btn,
+html[data-dv-theme="pearl"] .nav-toggle,html[data-dv-theme="mono"] .nav-toggle{
+  background:rgba(255,255,255,.65);border-color:rgba(0,0,0,.12);color:#1d1d1f}
+html[data-dv-theme="pearl"] .btn-ghost,html[data-dv-theme="mono"] .btn-ghost{
+  background:rgba(255,255,255,.6);border-color:rgba(0,102,204,.4);color:#0066cc}
+html[data-dv-theme="pearl"] .btn-ghost:hover,html[data-dv-theme="mono"] .btn-ghost:hover{color:#004499;background:rgba(0,113,227,.10)}
+html[data-dv-theme="pearl"] .flag-hero h1 em,html[data-dv-theme="mono"] .flag-hero h1 em{
+  background:linear-gradient(92deg,#0066cc,#5e5ce6);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-dv-theme="pearl"] .gen-wrap h1,html[data-dv-theme="mono"] .gen-wrap h1{color:#1d1d1f}
+html[data-dv-theme="pearl"] .gen-lede,html[data-dv-theme="mono"] .gen-lede{color:#6e6e73}
+html[data-dv-theme="pearl"] #toast,html[data-dv-theme="mono"] #toast{background:rgba(251,251,253,.92);color:#1d1d1f;border-color:rgba(0,0,0,.12)}
+@media(max-width:980px){
+  html[data-dv-theme="pearl"] .nav-links,html[data-dv-theme="mono"] .nav-links{background:rgba(251,251,253,.94);border-color:rgba(0,0,0,.10)}
+}
+
+/* ── Theme changer: glass pill + menu ── */
+.dv-theme-wrap{position:relative;display:inline-flex}
+.dv-theme-btn{display:inline-flex;align-items:center;gap:.45rem;padding:0 .85rem;cursor:pointer;font-family:inherit}
+.dv-theme-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(from 210deg,#c6f16d,#64d2ff,#0a84ff,#bf5af2,#ff9f0a,#c6f16d);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 1px 4px rgba(0,0,0,.35)}
+.dv-theme-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:216px;padding:8px;z-index:320;
+  border-radius:22px;border:1px solid var(--glass-edge);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(28,28,30,.86);
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--glass-spec),0 36px 90px rgba(0,0,0,.55)}
+.dv-theme-menu[hidden]{display:none}
+html[data-dv-theme="pearl"] .dv-theme-menu,html[data-dv-theme="mono"] .dv-theme-menu{
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.65)),rgba(251,251,253,.92);
+  border-color:rgba(0,0,0,.10);box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.dv-theme-menu p{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:.45rem .7rem .3rem}
+.dv-theme-opt{display:flex;align-items:center;gap:.65rem;width:100%;padding:.6rem .7rem;border:0;border-radius:14px;
+  background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left;min-height:44px}
+.dv-theme-opt small{display:block;font-size:12px;font-weight:500;color:var(--text-3)}
+.dv-theme-opt:hover,.dv-theme-opt:focus-visible{background:rgba(127,127,127,.16)}
+.dv-theme-opt[aria-checked="true"]{background:rgba(127,127,127,.14)}
+.dv-theme-opt .sw{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:1px solid rgba(127,127,127,.35)}
+.dv-theme-opt .tick{margin-left:auto;color:var(--dv-signal);font-weight:800}
+@media(max-width:640px){.dv-theme-name{display:none}.dv-theme-btn{padding:0 .65rem}}
+
+/* ── Trending in the Verse ── */
+.trending-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.trend-card{display:flex;flex-direction:column;gap:.45rem;padding:1.35rem;border-radius:24px;text-decoration:none;
+  border:1px solid var(--border-2);background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  color:var(--text);transition:transform .35s var(--spring,cubic-bezier(.32,1.4,.36,1)),border-color .25s}
+.trend-card:hover{transform:translateY(-4px);border-color:var(--border-amb)}
+.trend-kicker{display:flex;align-items:center;gap:.45rem;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.trend-kicker i{width:7px;height:7px;border-radius:50%;background:var(--dv-signal);box-shadow:0 0 10px var(--dv-signal);animation:trendPulse 2.2s ease-in-out infinite}
+@keyframes trendPulse{50%{opacity:.35}}
+.trend-card b{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em}
+.trend-card span{font-size:.94rem;line-height:1.55;color:var(--text-2)}
+.trend-more{margin-top:auto;padding-top:.5rem;font-size:.9rem;font-weight:700;color:var(--amber)}
+.trending-note{margin-top:1rem;font-size:.88rem;color:var(--text-3)}
+html[data-dv-theme="pearl"] .trend-card,html[data-dv-theme="mono"] .trend-card{background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+@media(max-width:900px){.trending-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.trending-grid{grid-template-columns:1fr}}
+
+/* ── Explore the Verse index tiles ── */
+.explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.explore-tile{display:flex;flex-direction:column;gap:.35rem;padding:1.3rem;border-radius:24px;text-decoration:none;
+  border:1px solid var(--border-2);color:var(--text);
+  background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  transition:transform .35s var(--spring,cubic-bezier(.32,1.4,.36,1)),border-color .25s}
+.explore-tile:hover{transform:translateY(-4px);border-color:var(--border-amb)}
+.explore-tile .glyph{font-size:1.5rem;line-height:1}
+.explore-tile b{font-size:1.05rem;letter-spacing:-.01em}
+.explore-tile span{font-size:.9rem;line-height:1.5;color:var(--text-2)}
+.explore-tile .go{margin-top:auto;padding-top:.45rem;font-size:.88rem;font-weight:700;color:var(--amber)}
+.explore-tile.featured{border-color:var(--border-amb);background:linear-gradient(165deg,rgba(198,241,109,.10),rgba(10,132,255,.06) 65%,rgba(255,255,255,.02))}
+html[data-dv-theme="pearl"] .explore-tile,html[data-dv-theme="mono"] .explore-tile{background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+@media(max-width:1020px){.explore-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.explore-grid{grid-template-columns:1fr}}
+
+/* ── Data Engineering page ── */
+.de-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.6rem;margin:1.2rem 0}
+.de-node{flex:1 1 130px;padding:1rem;border-radius:18px;border:1px solid var(--border-2);text-align:center;
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+.de-node b{display:block;font-size:.98rem}.de-node span{font-size:.82rem;color:var(--text-3);line-height:1.45}
+.de-arrow{align-self:center;color:var(--dv-signal);font-weight:800}
+.de-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.de-table th,.de-table td{padding:.8rem .9rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
+.de-table th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.de-chooser .chip-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:.6rem 0 1rem}
+.de-verdict{border-radius:22px;border:1px solid var(--border-amb);padding:1.4rem;margin-top:1rem;
+  background:linear-gradient(165deg,rgba(198,241,109,.09),rgba(10,132,255,.06) 60%,rgba(255,255,255,.02))}
+.de-verdict h3{margin-bottom:.4rem}
+.de-path{list-style:none;display:grid;gap:.6rem}
+.de-path li{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;border:1px solid var(--border-2);border-radius:16px}
+.de-path input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--ap-blue,#0071e3);flex-shrink:0}
+.de-path b{display:block}.de-path span{font-size:.9rem;color:var(--text-2);line-height:1.5}
+.de-xp{font-weight:700;color:var(--amber)}
+html[data-dv-theme="pearl"] .de-node,html[data-dv-theme="mono"] .de-node,
+html[data-dv-theme="pearl"] .de-path li,html[data-dv-theme="mono"] .de-path li{background:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  .trend-card,.explore-tile{transition:none}
+  .trend-card:hover,.explore-tile:hover{transform:none}
+  .trend-kicker i{animation:none}
+}
+
+/* ── Nav dropdowns: pure-CSS hover, bulletproof ──────────────────
+   Root cause of "hover won't show, only click works": the open rule
+   only matched .open (JS mouseenter, gated on matchMedia hover +
+   width) and :focus-within — there was NO :hover rule at all. Now
+   hover alone opens it, no JS dependency, with a generous invisible
+   bridge so moving down into the panel never loses hover. */
+.site-nav{z-index:400}
+@media(min-width:981px){
+  .nav-item .subnav-wrap{
+    top:100%;padding-top:22px; /* invisible hover bridge */
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translate(-50%,8px) scale(.98);
+    transition:opacity .18s ease,transform .22s ease,visibility 0s linear .25s;
+    z-index:410;
+  }
+  .nav-item:hover .subnav-wrap,
+  .nav-item:focus-within .subnav-wrap,
+  .nav-item.open .subnav-wrap{
+    opacity:1;visibility:visible;pointer-events:auto;
+    transform:translate(-50%,0) scale(1);
+    transition:opacity .16s ease,transform .22s ease,visibility 0s;
+  }
+  /* extra bridge wings so diagonal mouse travel stays inside */
+  .nav-item .subnav-wrap::before{
+    content:"";position:absolute;left:-24px;right:-24px;top:0;height:26px;
+  }
+  .nav-item:hover .nav-caret .chev,
+  .nav-item:focus-within .nav-caret .chev{transform:rotate(180deg)}
+}
+@media(max-width:980px){
+  .nav-item .subnav-wrap{visibility:visible}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-item .subnav-wrap{transition:none}
+}
+@media(max-width:980px){
+  .nav-item:hover .subnav-wrap,.nav-item:focus-within .subnav-wrap{transform:none}
+}
+
+/* ── Homepage Verse Map visual: glossy planets, live CSS animation ── */
+.vm-stage{position:relative;height:min(72vw,640px);min-height:440px;border-radius:36px;overflow:hidden;
+  border:1px solid var(--glass-edge);
+  background:radial-gradient(ellipse 70% 55% at 50% 45%,rgba(10,132,255,.16),transparent 65%),
+             radial-gradient(ellipse 45% 40% at 82% 12%,rgba(191,90,242,.14),transparent 70%),
+             linear-gradient(180deg,#07090f,#000 70%);
+  box-shadow:var(--glass-spec),0 40px 100px rgba(0,0,0,.5)}
+.vm-aurora{position:absolute;inset:-30%;pointer-events:none;opacity:.55;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(198,241,109,.10) 60deg,transparent 130deg,rgba(100,210,255,.12) 210deg,transparent 290deg,rgba(255,159,10,.08) 340deg,transparent 360deg);
+  animation:vmAurora 36s linear infinite}
+@keyframes vmAurora{to{transform:rotate(360deg)}}
+.vm-stars{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 68%,#cfe8ff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 14%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 82%,#ffe9c4 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 30%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 90% 62%,#cfe8ff 50%,transparent 51%),
+    radial-gradient(1px 1px at 6% 84%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 44%,#fff 50%,transparent 51%);
+  animation:vmTwinkle 3.6s ease-in-out infinite alternate}
+@keyframes vmTwinkle{from{opacity:.45}to{opacity:1}}
+.vm-ring{position:absolute;left:50%;top:50%;border:1px dashed rgba(255,255,255,.20);border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none}
+.vm-ring-1{width:34%;height:30%;animation:vmSpin 46s linear infinite}
+.vm-ring-2{width:62%;height:54%;border-color:rgba(100,210,255,.22);animation:vmSpinRev 72s linear infinite}
+.vm-ring-3{width:90%;height:80%;border-color:rgba(198,241,109,.18);animation:vmSpin 110s linear infinite}
+@keyframes vmSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes vmSpinRev{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0)}}
+.vm-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#10140a;
+  background:radial-gradient(circle at 32% 28%,#f4ffd6,#c6f16d 45%,#8fce3f 78%,#5a8f1d);
+  box-shadow:0 0 0 10px rgba(198,241,109,.10),0 0 70px rgba(198,241,109,.45),inset -14px -18px 34px rgba(0,0,0,.28);
+  animation:vmPulse 4.5s ease-in-out infinite}
+.vm-core b{font-size:2rem;line-height:1;letter-spacing:-.03em}
+.vm-core span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+@keyframes vmPulse{50%{box-shadow:0 0 0 16px rgba(198,241,109,.06),0 0 96px rgba(198,241,109,.6),inset -14px -18px 34px rgba(0,0,0,.28)}}
+.vm-planet{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  text-decoration:none;z-index:2;animation:vmFloat 5.5s ease-in-out infinite;animation-delay:var(--pd,0s)}
+.vm-ball{width:var(--ps,36px);height:var(--ps,36px);border-radius:50%;display:block;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--pc) 42%,rgba(0,0,0,.55) 105%);
+  box-shadow:0 0 22px color-mix(in srgb,var(--pc) 55%,transparent),inset -8px -10px 18px rgba(0,0,0,.4);
+  transition:transform .3s var(--spring,cubic-bezier(.32,1.4,.36,1)),box-shadow .3s}
+.vm-label{font-size:.72rem;font-weight:650;color:#e8e8ed;white-space:nowrap;text-shadow:0 1px 8px #000;
+  background:rgba(0,0,0,.42);padding:.12rem .5rem;border-radius:999px;backdrop-filter:blur(6px)}
+.vm-planet:hover .vm-ball,.vm-planet:focus-visible .vm-ball{transform:scale(1.28);
+  box-shadow:0 0 42px color-mix(in srgb,var(--pc) 80%,transparent),inset -8px -10px 18px rgba(0,0,0,.35)}
+.vm-planet:hover .vm-label,.vm-planet:focus-visible .vm-label{background:rgba(255,255,255,.92);color:#1d1d1f}
+@keyframes vmFloat{50%{transform:translate(-50%,calc(-50% - 7px))}}
+.vm-cta{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.6rem}
+html[data-dv-theme="pearl"] .vm-stage,html[data-dv-theme="mono"] .vm-stage{
+  background:radial-gradient(ellipse 70% 55% at 50% 45%,rgba(10,132,255,.14),transparent 65%),
+             linear-gradient(180deg,#101623,#05070d 75%)}
+@media(max-width:700px){
+  .vm-stage{min-height:520px}
+  .vm-label{font-size:.62rem;padding:.08rem .38rem}
+  .vm-core{width:82px;height:82px}.vm-core b{font-size:1.5rem}
+}
+
+/* ── Live motion sitewide (transform/opacity only) ── */
+body{transition:background-color .35s ease,color .35s ease}
+.flag-hero{position:relative}
+.flag-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse 55% 42% at 18% 8%,rgba(198,241,109,.13),transparent 65%),
+             radial-gradient(ellipse 50% 40% at 86% 16%,rgba(10,132,255,.15),transparent 65%);
+  animation:heroAurora 14s ease-in-out infinite alternate}
+@keyframes heroAurora{to{opacity:.85;transform:translateY(14px) scale(1.04)}}
+.trend-card,.explore-tile{position:relative;overflow:hidden}
+.trend-card::after,.explore-tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.14) 48%,transparent 62%);
+  transform:translateX(-70%);transition:opacity .3s,transform .7s ease}
+.trend-card:hover::after,.explore-tile:hover::after{opacity:1;transform:translateX(70%)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-120%);transition:transform .65s ease}
+.btn:hover::after{transform:translateX(120%)}
+.ticker{overflow:hidden;margin-top:1.4rem;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;gap:2.6rem;width:max-content;animation:tickerMove 30s linear infinite;
+  font-size:.86rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.live-rail a{transition:transform .3s var(--spring,cubic-bezier(.32,1.4,.36,1)),border-color .25s}
+.live-rail a:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){
+  .vm-aurora,.vm-stars,.vm-ring,.vm-core,.vm-planet,.flag-hero::before,.ticker-track{animation:none}
+  .trend-card::after,.explore-tile::after,.btn::after{display:none}
+  body{transition:none}
+}
+
+/* ── E2E fix: theme pill can never be clipped out of the nav ──────
+   Root cause of "colour change option is not there": nav contents
+   (logo + 6 links + Search + theme + Run Query) exceeded the pill
+   width at panel/desktop widths and overflow-x:clip cut the theme
+   pill off. Now: links shrink, search collapses to icon, Run Query
+   yields first, theme name stays visible at every width. */
+.site-nav{flex-wrap:nowrap;overflow:visible}
+.nav-logo{flex-shrink:1;min-width:0;white-space:nowrap}
+.nav-links{flex-shrink:1;min-width:0}
+.nav-right{flex-shrink:0}
+.dv-theme-wrap{flex-shrink:0}
+.dv-theme-btn{border:1px solid var(--border-amb);font-weight:700;color:var(--text);
+  background:linear-gradient(165deg,rgba(198,241,109,.16),rgba(100,210,255,.10))}
+.dv-theme-btn:hover{border-color:var(--dv-signal)}
+.dv-theme-name{display:inline!important}
+@media(max-width:1320px){
+  .nav-search-label,.nav-search-kbd{display:none}
+  .nav-search-btn{padding:0 .7rem}
+  .nav-top{padding:.5rem .2rem .5rem .55rem}
+}
+@media(max-width:1180px){.nav-pill{display:none}}
+@media(max-width:640px){
+  .dv-theme-btn{padding:0 .7rem}
+  .logo-text-main{display:none}
+  .site-nav{gap:.35rem;padding:0 8px 0 12px}
+}
+@media(max-width:400px){.nav-search-btn{display:none}}
+
+/* ── Pearl = true white mode across content surfaces ── */
+html[data-dv-theme="pearl"] .pv-card,html[data-dv-theme="mono"] .pv-card,
+html[data-dv-theme="pearl"] .de-verdict,html[data-dv-theme="mono"] .de-verdict{
+  background:#fff;color:#1d1d1f;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+html[data-dv-theme="pearl"] .page-hero,html[data-dv-theme="mono"] .page-hero,
+html[data-dv-theme="pearl"] .pv-section,html[data-dv-theme="mono"] .pv-section{color:#1d1d1f}
+html[data-dv-theme="pearl"] .calm-home .flag-hero,html[data-dv-theme="mono"] .calm-home .flag-hero{
+  background:radial-gradient(900px 520px at 18% -8%,rgba(0,113,227,.14),transparent 62%),
+    radial-gradient(820px 500px at 84% 2%,rgba(94,92,230,.12),transparent 62%),
+    linear-gradient(180deg,#fff,#f5f5f7 72%)}
+html[data-dv-theme="pearl"] .flag-hero h1,html[data-dv-theme="mono"] .flag-hero h1{color:#1d1d1f}
+html[data-dv-theme="pearl"] .site-footer,html[data-dv-theme="mono"] .site-footer{background:#f5f5f7;color:#424245}
+html[data-dv-theme="pearl"] input,html[data-dv-theme="pearl"] select,html[data-dv-theme="pearl"] textarea,
+html[data-dv-theme="mono"] input,html[data-dv-theme="mono"] select,html[data-dv-theme="mono"] textarea{
+  background:#fff;color:#1d1d1f;border-color:rgba(0,0,0,.16)}
+html[data-dv-theme="pearl"] .de-table th,html[data-dv-theme="pearl"] .de-table td{border-color:rgba(0,0,0,.08)}
+
+/* ── Attractive live motion: theme cross-fade + card entrance ── */
+.site-nav,.subnav,.pv-card,.trend-card,.explore-tile,.de-node,.de-path li,.dv-theme-btn{
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .35s var(--spring,cubic-bezier(.32,1.4,.36,1))}
+.de-node{animation:deNodeGlow 5s ease-in-out infinite}
+.de-flow .de-node:nth-child(3){animation-delay:1s}
+.de-flow .de-node:nth-child(5){animation-delay:2s}
+.de-flow .de-node:nth-child(7){animation-delay:3s}
+.de-flow .de-node:nth-child(9){animation-delay:4s}
+@keyframes deNodeGlow{50%{border-color:var(--border-amb);transform:translateY(-3px)}}
+.dv-theme-dot{animation:themeSpin 9s linear infinite}
+@keyframes themeSpin{to{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .de-node,.dv-theme-dot{animation:none}
+  .site-nav,.subnav,.pv-card,.dv-theme-btn{transition:none}
+}

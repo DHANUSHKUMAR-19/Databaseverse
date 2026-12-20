@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════════════════════════════
+   DatabaseVerse — WEBPAGE layer (after glass.css, before verse-ai.css)
+   Fix for "looks like PPT slides": pages read as webpages, not decks.
+   · Page heroes: left-aligned editorial, compact — not centered slides
+   · Generated pages: breadcrumbs + sticky in-page TOC + dense tables,
+     continuous scroll rhythm, readable measure, next-step footer
+   · Cheat sheets: article flow on screen (print layout retained)
+   Homepage hero keeps the apple.com centered product story (by design).
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Page heroes: webpage headers, not title slides ── */
+.page-hero,.pv-hero,.learn-hero{
+  text-align:left;max-width:1180px;margin:0 auto;
+  padding:clamp(7.5rem,11vh,9rem) clamp(1.25rem,4vw,2.5rem) 2.2rem}
+.page-hero h1,.pv-hero h1,.learn-hero h1{font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.08;max-width:20ch}
+.page-hero .lede,.pv-hero .lede,.learn-hero .lede{margin-inline:0;max-width:68ch;font-size:1.08rem;line-height:1.65}
+.page-hero .hero-actions,.pv-hero .hero-actions{justify-content:flex-start}
+.calm-head{text-align:left;margin:0 0 2rem;max-width:52rem}
+.verse-map-section>h2{text-align:left}
+.verse-map-section>.gen-lede{text-align:left;margin:0 0 2rem}
+
+/* ── Generated pages: article layout with TOC ── */
+.gen-wrap{max-width:1080px;padding-top:clamp(6.5rem,10vh,7.5rem)}
+.gen-wrap h1{font-size:clamp(2rem,3.8vw,3rem);max-width:24ch}
+.gen-lede{max-width:72ch}
+.gen-toc{position:sticky;top:76px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;
+  margin:1.6rem 0 0;padding:8px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),rgba(22,22,23,.72);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.gen-toc a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;
+  color:#e8e8ed;text-decoration:none;font-size:13px;font-weight:600}
+.gen-toc a:hover,.gen-toc a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+.gen-toc .gen-toc-label{display:inline-flex;align-items:center;padding:0 6px 0 10px;color:#86868b;
+  font:600 11px/1 var(--font-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
+.gen-section{margin:2.2rem 0;scroll-margin-top:150px}
+.gen-section>h2{font-size:1.4rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.55rem}
+.gen-table th,.gen-table td{padding:.7rem .9rem;font-size:.95rem;line-height:1.5}
+.gen-card{padding:1.25rem 1.35rem}
+.gen-next{margin-top:3rem;padding:1.6rem;border-radius:24px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04)}
+.gen-next h2{margin:0 0 .8rem;font-size:1.2rem}
+.gen-next p{color:#a1a1a6;line-height:1.65;max-width:72ch}
+
+/* ── Cheat sheets: article flow on screen ── */
+.sheet-grid{display:block;max-width:860px}
+.sheet-block{background:none;border:0;border-left:3px solid rgba(198,241,109,.4);border-radius:0;
+  padding:.4rem 0 1.4rem 1.4rem;margin:0 0 1.6rem;scroll-margin-top:150px}
+.sheet-block h2{font-size:1.25rem;margin-bottom:.6rem}
+.sheet-block pre{font-size:.92rem;line-height:1.65;padding:1rem 1.1rem}
+.sheet-block p{font-size:.97rem;max-width:72ch}
+
+/* ── Pillar tiles: webpage cards, not promo slides ── */
+.pillar{min-height:0}
+.pillar h3{font-size:1.5rem}
+
+/* ── Dense lists/tables on main pages ── */
+main section{scroll-margin-top:96px}
+
+@media(max-width:760px){
+  .gen-toc{top:70px;border-radius:24px}
+  .sheet-block{padding-left:1rem}
+}
+@media print{
+  .gen-toc,.vai{display:none!important}
+  .sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none}
+  .sheet-block{border:1px solid #ccc;border-left:1px solid #ccc;border-radius:8px;padding:.8rem;margin:0}
+}
