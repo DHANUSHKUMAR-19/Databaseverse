@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-21",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-21",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-20",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -23,12 +27,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-29444v1",
-    "date": "2026-12-17",
+    "id": "arxiv-2612-31345v1",
+    "date": "2026-12-18",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+    "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -37,16 +41,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.29444v1"
+      "url": "https://arxiv.org/abs/2612.31345v1"
     }
   },
   {
-    "id": "arxiv-2612-29437v1",
-    "date": "2026-12-17",
+    "id": "arxiv-2612-31328v1",
+    "date": "2026-12-18",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Joint Discrete Diffusion",
+    "title": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -55,16 +59,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.29437v1"
+      "url": "https://arxiv.org/abs/2612.31328v1"
     }
   },
   {
-    "id": "arxiv-2612-29424v1",
-    "date": "2026-12-17",
+    "id": "arxiv-2612-31313v1",
+    "date": "2026-12-18",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+    "title": "DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -73,16 +77,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.29424v1"
+      "url": "https://arxiv.org/abs/2612.31313v1"
     }
   },
   {
-    "id": "arxiv-2612-29421v1",
-    "date": "2026-12-17",
+    "id": "arxiv-2612-31309v1",
+    "date": "2026-12-18",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
+    "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -91,16 +95,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.29421v1"
+      "url": "https://arxiv.org/abs/2612.31309v1"
     }
   },
   {
-    "id": "arxiv-2612-29416v1",
-    "date": "2026-12-17",
+    "id": "arxiv-2612-31275v1",
+    "date": "2026-12-18",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Executable annotations of SAE features",
+    "title": "QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -109,7 +113,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.29416v1"
+      "url": "https://arxiv.org/abs/2612.31275v1"
     }
   },
   {
