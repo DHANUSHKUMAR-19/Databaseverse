@@ -374,6 +374,10 @@ function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bo
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:image" content="https://databaseverse.com/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://databaseverse.com/assets/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
