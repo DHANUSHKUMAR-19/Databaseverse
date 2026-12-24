@@ -110,8 +110,10 @@ export async function staticSuite(t) {
         .map(l => l.getAttribute('href'));
       t.ok(linked.some(h => h.includes('liquid.css')) || linked.length >= 3,
         `${p}: links site stylesheets`, linked.join(','));
-      t.ok(linked[linked.length - 1]?.includes('restore.css'),
-        `${p}: restore layer loads last (verse-ai+glass beneath)`, linked.join(','));
+      t.ok(linked[linked.length - 1]?.includes('verse3d.css'),
+        `${p}: verse3d motion layer loads last`, linked.join(','));
+      t.ok(linked[linked.length - 2]?.includes('restore.css'),
+        `${p}: restore layer beneath verse3d`, linked.join(','));
       t.ok(linked.some(h => h.includes('glass.css')), `${p}: glass layer retained`, linked.join(','));
       t.ok(linked.some(h => h.includes('calm.css')),
         `${p}: calm declutter layer retained under glass`, linked.join(','));

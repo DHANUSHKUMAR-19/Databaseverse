@@ -392,6 +392,7 @@ function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bo
   <link rel="stylesheet" href="../css/webpage.css" />
   <link rel="stylesheet" href="../css/verse-ai.css" />
   <link rel="stylesheet" href="../css/restore.css?v=20261224d" />
+  <link rel="stylesheet" href="../css/verse3d.css?v=20261224e" />
   <script>
     /* Adobe Tags — dev on localhost, prod on databaseverse.com
        To switch: update the hostname check below or swap src values */
@@ -504,6 +505,7 @@ ${withToc(body)}
   </div>
 </footer>
 <script type="module" src="../js/datalayer.js"></script>${bodyScripts}
+<script src="../js/verse3d.js?v=20261224e" defer></script>
 </body>
 </html>
 `;

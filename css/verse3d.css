@@ -1,0 +1,177 @@
+/* ═══════════════════════════════════════════════════════════════════
+   VERSE 3D (24 Dec 2026) — crazy-cool animated redesign layer.
+   Loaded last on every page. Pure CSS 3D + tiny JS enhancement:
+   orbiting database planets, aurora depth, kinetic headline,
+   3D card tilt/glare, scroll reveals, animated counters.
+   Static HTML stays crawlable; reduced-motion = calm & beautiful.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Hero stage ─────────────────────────────────────────────────── */
+.calm-home .flag-hero{isolation:isolate;overflow:hidden}
+.dv3d-scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  perspective:1100px;perspective-origin:50% 38%}
+.calm-home .flag-hero-grid{position:relative;z-index:2;transform-style:preserve-3d}
+.dv3d-aurora{position:absolute;inset:-25% -10%;opacity:.85;
+  background:
+    radial-gradient(42% 34% at 16% 18%,rgba(198,241,109,.20),transparent 70%),
+    radial-gradient(46% 38% at 84% 12%,rgba(10,132,255,.24),transparent 70%),
+    radial-gradient(40% 42% at 72% 88%,rgba(191,90,242,.18),transparent 72%),
+    radial-gradient(34% 30% at 24% 92%,rgba(255,100,130,.13),transparent 70%);
+  filter:blur(28px) saturate(140%);animation:dv3dAurora 16s ease-in-out infinite alternate}
+@keyframes dv3dAurora{to{transform:translate3d(2.5%,2%,0) scale(1.08) rotate(2deg);opacity:1}}
+.dv3d-stars{position:absolute;inset:0;opacity:.8;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 18%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 22% 72%,#cfe8ff 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 38% 10%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 57% 84%,#ffe9c4 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 71% 24%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 58%,#cfe8ff 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 94% 14%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 46% 48%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 64% 66%,#d8f7c4 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 14% 44%,#fff 50%,transparent 51%);
+  animation:dv3dTwinkle 4.2s ease-in-out infinite alternate}
+@keyframes dv3dTwinkle{from{opacity:.4}to{opacity:.95}}
+
+/* Orbit system: tilted rings, planets ride them in true 3D space */
+.dv3d-orbits{position:absolute;left:50%;top:46%;width:min(880px,120vw);aspect-ratio:1;
+  transform:translate(-50%,-50%) rotateX(64deg) rotateZ(-14deg);transform-style:preserve-3d}
+.dv3d-orbit{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 0 60px rgba(100,210,255,.05)}
+.dv3d-orbit.o2{inset:13%;border-color:rgba(198,241,109,.22);border-style:dashed}
+.dv3d-orbit.o3{inset:27%;border-color:rgba(191,90,242,.24)}
+.dv3d-planet{position:absolute;left:50%;top:50%;width:var(--ps,34px);height:var(--ps,34px);
+  margin:calc(var(--ps,34px)/-2);border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.98),var(--pc) 44%,rgba(0,0,0,.6) 108%);
+  box-shadow:0 0 26px color-mix(in srgb,var(--pc) 65%,transparent),
+             inset -7px -9px 16px rgba(0,0,0,.45);
+  animation:dv3dOrbit var(--dur,26s) linear infinite;animation-delay:var(--del,0s)}
+.dv3d-planet::after{content:attr(data-name);position:absolute;left:50%;top:calc(100% + 5px);
+  transform:translateX(-50%) rotateX(-64deg);font-size:.62rem;font-weight:700;letter-spacing:.05em;
+  color:rgba(245,245,247,.82);white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+@keyframes dv3dOrbit{
+  from{transform:rotate(0deg) translateX(var(--r,380px)) rotate(0deg)}
+  to{transform:rotate(360deg) translateX(var(--r,380px)) rotate(-360deg)}}
+.dv3d-core{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fbffe9,#c6f16d 42%,#7de8fc 82%,#0a84ff);
+  box-shadow:0 0 90px rgba(198,241,109,.55),0 0 160px rgba(125,232,252,.35),
+             inset -12px -16px 30px rgba(0,0,0,.3);
+  animation:dv3dCore 5s ease-in-out infinite}
+@keyframes dv3dCore{50%{transform:scale(1.09);box-shadow:0 0 120px rgba(198,241,109,.75),0 0 200px rgba(125,232,252,.45),inset -12px -16px 30px rgba(0,0,0,.3)}}
+
+/* Floating glass chips in empty corners (never over copy) */
+.dv3d-chip{position:absolute;z-index:1;display:flex;align-items:center;gap:.5rem;
+  padding:.55rem .95rem;border-radius:999px;font-size:.82rem;font-weight:700;color:#f5f5f7;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:dv3dFloat 6s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.dv3d-chip i{width:11px;height:11px;border-radius:50%;background:var(--pc);
+  box-shadow:0 0 14px var(--pc);flex:none}
+.dv3d-chip.c1{left:3.5%;top:9%;--pc:#64d2ff}
+.dv3d-chip.c2{right:3.5%;top:7%;--pc:#ff453a;animation-delay:1.2s}
+.dv3d-chip.c3{left:4.5%;bottom:8%;--pc:#bf5af2;animation-delay:2.1s}
+.dv3d-chip.c4{right:4.5%;bottom:11%;--pc:#30d158;animation-delay:.6s}
+@keyframes dv3dFloat{50%{transform:translateY(-13px) rotate(-1.2deg)}}
+
+/* Kinetic headline */
+.calm-home .flag-hero h1 .dv3d-word{display:inline-block;opacity:0;
+  animation:dv3dWordIn .9s cubic-bezier(.22,1.28,.36,1) forwards;animation-delay:var(--wd,0s)}
+@keyframes dv3dWordIn{from{opacity:0;transform:translateY(34px) rotateX(72deg);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:none}}
+.calm-home .flag-hero h1 em{background-size:220% 100%!important;
+  animation:dv3dGradient 5.5s ease-in-out infinite alternate}
+@keyframes dv3dGradient{to{background-position:100% 50%}}
+.hero-live-pill{animation:dv3dPillGlow 3.2s ease-in-out infinite}
+@keyframes dv3dPillGlow{50%{box-shadow:0 0 0 4px rgba(48,209,88,.10),0 10px 34px rgba(48,209,88,.16)}}
+
+/* Hero depth: copy/demo float at different Z, JS parallax tilts grid */
+.calm-home .flag-hero-copy{transform:translateZ(46px)}
+.hero-deck{transform:translateZ(24px)}
+.flag-demo{transform-style:preserve-3d;
+  box-shadow:0 44px 110px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07),
+             0 24px 70px rgba(10,132,255,.14)}
+.hero-stats{transform:translateZ(34px)}
+.hero-stat b{display:inline-block;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ── 3D tilt cards + glare (JS sets --rx/--ry/--mx/--my) ────────── */
+.dv3d-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))
+  translateY(var(--ty,0));transform-style:preserve-3d;will-change:transform;
+  transition:transform .45s cubic-bezier(.22,1.2,.36,1),border-color .25s,box-shadow .35s}
+.dv3d-tilt.dv3d-tilting{transition:transform .08s linear,border-color .25s,box-shadow .35s}
+.dv3d-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .3s;z-index:1;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),
+    rgba(255,255,255,.17),transparent 46%)}
+.dv3d-tilt:hover::before,.dv3d-tilt:focus-visible::before{opacity:1}
+.hero-pathway,.intern-pick,.pillar,.explore-tile,.trend-card,.today-card{position:relative}
+.hero-pathway:hover,.intern-pick:hover{--ty:-4px}
+.explore-tile:hover,.pillar:hover{--ty:-5px;
+  box-shadow:0 30px 70px rgba(0,0,0,.42),0 14px 44px rgba(125,232,252,.12)}
+
+/* Magnetic/animated buttons */
+.btn{transition:transform .3s cubic-bezier(.22,1.4,.36,1),box-shadow .3s}
+.btn:active{transform:scale(.965)}
+.btn-intern{position:relative;animation:dv3dInternPulse 2.8s ease-in-out infinite}
+@keyframes dv3dInternPulse{50%{box-shadow:0 16px 48px rgba(125,232,252,.5),0 0 0 5px rgba(198,241,109,.13)}}
+
+/* ── Scroll reveals (class added by JS only; no-JS = visible) ───── */
+.dv3d-reveal{opacity:0;transform:translateY(36px) rotateX(7deg);transform-origin:50% 100%}
+.dv3d-reveal.dv3d-in{opacity:1;transform:none;
+  transition:opacity .85s ease,transform .95s cubic-bezier(.22,1.18,.36,1);
+  transition-delay:var(--rd,0s)}
+
+/* ── Verse Map 3D upgrade ───────────────────────────────────────── */
+.vm-stage{perspective:1200px}
+.vm-ring{transform-style:preserve-3d}
+.vm-core{transform:translate(-50%,-50%) translateZ(60px)}
+.vm-planet{transform-style:preserve-3d}
+.vm-ball{box-shadow:0 0 30px color-mix(in srgb,var(--pc) 65%,transparent),
+  inset -9px -12px 20px rgba(0,0,0,.45),0 14px 28px rgba(0,0,0,.45)}
+.vm-stage::after{content:"";position:absolute;inset:auto -10% -34% -10%;height:55%;pointer-events:none;
+  background:radial-gradient(ellipse 60% 90% at 50% 100%,rgba(125,232,252,.20),transparent 70%);
+  filter:blur(18px)}
+
+/* Ticker + section heads get a living gradient rule */
+.section-label{position:relative}
+.calm-head h2 em{background:linear-gradient(92deg,#c6f16d,#7de8fc 55%,#bf5af2);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:dv3dGradient 6s ease-in-out infinite alternate}
+
+/* ── Themes ─────────────────────────────────────────────────────── */
+html[data-dv-theme="pearl"] .dv3d-chip,html[data-dv-theme="mono"] .dv3d-chip{
+  color:#1d1d1f;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
+  border-color:rgba(0,0,0,.1);box-shadow:0 18px 44px rgba(0,0,0,.12)}
+html[data-dv-theme="pearl"] .dv3d-stars,html[data-dv-theme="mono"] .dv3d-stars{opacity:.25}
+html[data-dv-theme="pearl"] .dv3d-orbit,html[data-dv-theme="mono"] .dv3d-orbit{border-color:rgba(0,0,0,.12)}
+html[data-dv-theme="pearl"] .dv3d-planet::after,html[data-dv-theme="mono"] .dv3d-planet::after{
+  color:rgba(29,29,31,.75);text-shadow:none}
+html[data-dv-theme="ember"] .dv3d-aurora{filter:blur(28px) saturate(150%) hue-rotate(-32deg)}
+html[data-dv-theme="lagoon"] .dv3d-aurora{filter:blur(28px) saturate(150%) hue-rotate(38deg)}
+
+/* ── Responsive: scene stays behind, chips never cover copy ─────── */
+@media(max-width:1180px){.dv3d-chip.c3,.dv3d-chip.c4{display:none}}
+@media(max-width:760px){
+  .dv3d-chip{display:none}
+  .dv3d-orbits{width:150vw;top:34%}
+  .dv3d-core{width:52px;height:52px;margin:-26px}
+  .calm-home .flag-hero-copy,.hero-deck,.hero-stats{transform:none}
+}
+@media(max-width:420px){.dv3d-chip.c2{display:none}}
+
+/* ── Reduced motion: static, still beautiful ────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  .dv3d-aurora,.dv3d-stars,.dv3d-planet,.dv3d-core,.dv3d-chip,.hero-live-pill,
+  .btn-intern,.calm-home .flag-hero h1 em,.calm-head h2 em{animation:none!important}
+  .calm-home .flag-hero h1 .dv3d-word{animation:none;opacity:1}
+  .dv3d-reveal{opacity:1;transform:none;transition:none}
+  .dv3d-tilt{transform:none;transition:none}
+  .dv3d-tilt::before{display:none}
+  .btn{transition:none}
+}
+/* JS pauses heavy loops when tab hidden / hero off-screen */
+.dv3d-paused .dv3d-planet,.dv3d-paused .dv3d-aurora,.dv3d-paused .dv3d-chip,
+.dv3d-paused .dv3d-core,.dv3d-paused .dv3d-stars{animation-play-state:paused}
