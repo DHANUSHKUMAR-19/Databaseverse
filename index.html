@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="css/verse-ai.css" />
   <link rel="stylesheet" href="css/internships.css" />
   <link rel="stylesheet" href="css/restore.css?v=20261224d" />
+  <link rel="stylesheet" href="css/verse3d.css?v=20261224e" />
   <script src="js/glass.js" defer></script>
   <meta name="theme-color" content="#050607" />
   <link rel="alternate" type="application/atom+xml" title="DatabaseVerse Internships & Jobs" href="https://databaseverse.com/feed.xml" />
@@ -138,10 +139,35 @@
 
   <!-- 1 · HERO — one promise, one working demo -->
   <section class="hero flag-hero" aria-label="DatabaseVerse — choose the right database">
+    <div class="dv3d-scene" aria-hidden="true">
+      <div class="dv3d-aurora"></div>
+      <div class="dv3d-stars"></div>
+      <div class="dv3d-orbits">
+        <div class="dv3d-orbit o1">
+          <span class="dv3d-planet" data-name="PostgreSQL" style="--pc:#64d2ff;--ps:40px;--r:min(432px,59vw);--dur:34s"></span>
+          <span class="dv3d-planet" data-name="MongoDB" style="--pc:#30d158;--ps:30px;--r:min(432px,59vw);--dur:34s;--del:-12s"></span>
+          <span class="dv3d-planet" data-name="DuckDB" style="--pc:#ffd60a;--ps:26px;--r:min(432px,59vw);--dur:34s;--del:-23s"></span>
+        </div>
+        <div class="dv3d-orbit o2">
+          <span class="dv3d-planet" data-name="Redis" style="--pc:#ff453a;--ps:34px;--r:min(320px,43.5vw);--dur:24s;animation-direction:reverse"></span>
+          <span class="dv3d-planet" data-name="Pinecone" style="--pc:#bf5af2;--ps:27px;--r:min(320px,43.5vw);--dur:24s;--del:-9s;animation-direction:reverse"></span>
+          <span class="dv3d-planet" data-name="MySQL" style="--pc:#ff9f0a;--ps:29px;--r:min(320px,43.5vw);--dur:24s;--del:-17s;animation-direction:reverse"></span>
+        </div>
+        <div class="dv3d-orbit o3">
+          <span class="dv3d-planet" data-name="Qdrant" style="--pc:#ff6482;--ps:28px;--r:min(198px,27vw);--dur:17s"></span>
+          <span class="dv3d-planet" data-name="Neo4j" style="--pc:#7de8fc;--ps:24px;--r:min(198px,27vw);--dur:17s;--del:-8s"></span>
+        </div>
+        <div class="dv3d-core"></div>
+      </div>
+    </div>
+    <span class="dv3d-chip c1" aria-hidden="true"><i></i>PostgreSQL · SQL</span>
+    <span class="dv3d-chip c2" aria-hidden="true"><i></i>Redis · Cache</span>
+    <span class="dv3d-chip c3" aria-hidden="true"><i></i>Pinecone · Vector</span>
+    <span class="dv3d-chip c4" aria-hidden="true"><i></i>Neo4j · Graph</span>
     <div class="flag-hero-grid">
       <div class="flag-hero-copy">
         <p class="hero-live-pill"><i aria-hidden="true"></i>Live now · <b>14 internships</b> Jan–Feb 2027 · <b>36 jobs</b> · free, no signup</p>
-        <h1>Choose the right database. Prove it. <em>Land the role.</em></h1>
+        <h1><span class="dv3d-word" style="--wd:0s">Choose</span> <span class="dv3d-word" style="--wd:.08s">the</span> <span class="dv3d-word" style="--wd:.16s">right</span> <span class="dv3d-word" style="--wd:.24s">database.</span> <span class="dv3d-word" style="--wd:.38s">Prove</span> <span class="dv3d-word" style="--wd:.46s">it.</span> <em><span class="dv3d-word" style="--wd:.6s">Land</span> <span class="dv3d-word" style="--wd:.7s">the</span> <span class="dv3d-word" style="--wd:.8s">role.</span></em></h1>
         <p class="flag-hero-sub">Pick from <b>23 databases</b> with verdict-first comparisons, run live queries, prepare for interviews — then apply for <b>student internships</b> and remote data &amp; AI jobs. <b>Data, alive.</b></p>
         <div class="hero-actions flag-hero-actions">
           <a href="internships.html" class="btn btn-lg btn-intern">🎓 Internships Jan–Feb 2027</a>
@@ -421,5 +447,6 @@
   initFlagship();
   initVerseAi();
 </script>
+<script src="js/verse3d.js?v=20261224e" defer></script>
 </body>
 </html>
