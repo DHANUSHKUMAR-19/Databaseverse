@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-21",
-  "fetchedAt": "2026-12-21T09:37:39.927Z",
+  "lastUpdated": "2026-12-24",
+  "fetchedAt": "2026-12-24T03:46:11.687Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,87 +21,431 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-engineering-lead-ts-react-nextjs-ai-100-remote-berlin-105216",
-    "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
-    "company": "notara GmbH",
-    "location": "Berlin",
+    "id": "arbeitnow-remote-staff-ai-software-engineer-318607",
+    "title": "Staff AI Software Engineer",
+    "company": "Matchmatch",
+    "location": "Remote",
     "workType": "Remote",
     "level": "Senior+",
     "category": "AI/ML",
     "tags": [
-      "Remote",
       "Software Development"
     ],
-    "posted": "2026-12-21",
+    "posted": "2026-12-24",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/notara-gmbh/engineering-lead-ts-react-nextjs-ai-100-remote-berlin-105216"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/matchmatch/remote-staff-ai-software-engineer-318607"
   },
   {
-    "id": "arbeitnow-junior-product-engineer-ts-react-nextjs-ai-100-remote-berlin-423653",
-    "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
-    "company": "notara GmbH",
+    "id": "arbeitnow-remote-staff-product-designer-ai-models-304375",
+    "title": "Staff Product Designer, AI Models",
+    "company": "gitlab",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "Product Design"
+    ],
+    "posted": "2026-12-24",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-product-designer-ai-models-304375"
+  },
+  {
+    "id": "arbeitnow-remote-staff-product-designer-ai-automations-and-events-190417",
+    "title": "Staff Product Designer, AI Automations and Events",
+    "company": "gitlab",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "Product Design"
+    ],
+    "posted": "2026-12-24",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-product-designer-ai-automations-and-events-190417"
+  },
+  {
+    "id": "arbeitnow-remote-staff-backend-engineer-go-async-137904",
+    "title": "Staff Backend Engineer (Go), Async",
+    "company": "gitlab",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "Architecture Engineering"
+    ],
+    "posted": "2026-12-24",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-backend-engineer-go-async-137904"
+  },
+  {
+    "id": "arbeitnow-remote-engineering-manager-trigger-and-catalogue-284809",
+    "title": "Engineering Manager, Trigger and Catalogue",
+    "company": "gitlab",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "Architecture Engineering"
+    ],
+    "posted": "2026-12-24",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-engineering-manager-trigger-and-catalogue-284809"
+  },
+  {
+    "id": "remoteok-1139447",
+    "title": "Senior Staff Software Engineer (R14418)",
+    "company": "Oportun",
+    "location": "Asia",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-23",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-staff-software-engineer-r14418-oportun-1139447"
+  },
+  {
+    "id": "arbeitnow-senior-solutions-consultant-value-engineering-berlin-60870",
+    "title": "Senior Solutions Consultant (Value Engineering) (m/w/d)",
+    "company": "SPREAD GmbH",
     "location": "Berlin",
     "workType": "Remote",
-    "level": "Entry",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "Remote",
+      "Consulting",
+      "Engineering"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/spread-gmbh/senior-solutions-consultant-value-engineering-berlin-60870"
+  },
+  {
+    "id": "arbeitnow-remote-ai-engineer-berlin-184216",
+    "title": "AI Engineer (m/w/d)",
+    "company": "Natuvion GmbH",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "AI/ML",
+    "tags": [
+      "Product Development",
+      "Remote"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/natuvion-gmbh/remote-ai-engineer-berlin-184216"
+  },
+  {
+    "id": "arbeitnow-senior-product-engineer-ai-remote-berlin-59075",
+    "title": "(Senior) Product Engineer – AI (m/f/d) – Remote",
+    "company": "MAIA",
+    "location": "Berlin",
+    "workType": "Remote",
+    "level": "Senior",
     "category": "AI/ML",
     "tags": [
       "Remote",
       "Software Development"
     ],
-    "posted": "2026-12-21",
+    "posted": "2026-12-23",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/notara-gmbh/junior-product-engineer-ts-react-nextjs-ai-100-remote-berlin-423653"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/maia/senior-product-engineer-ai-remote-berlin-59075"
   },
   {
-    "id": "arbeitnow-ai-engineer-berlin-87342",
-    "title": "AI Engineer (m/w/d)",
-    "company": "Presales Unleashed GmbH",
+    "id": "arbeitnow-senior-software-engineer-ai-remote-berlin-3009",
+    "title": "(Senior) Software Engineer – AI (m/f/d) – Remote",
+    "company": "MAIA",
     "location": "Berlin",
     "workType": "Remote",
-    "level": "Mid",
+    "level": "Senior",
+    "category": "AI/ML",
+    "tags": [
+      "Remote",
+      "Software Development"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/maia/senior-software-engineer-ai-remote-berlin-3009"
+  },
+  {
+    "id": "arbeitnow-senior-ai-engineer-remote-berlin-29246",
+    "title": "(Senior) AI Engineer (m/f/d) – Remote",
+    "company": "MAIA",
+    "location": "Berlin",
+    "workType": "Remote",
+    "level": "Senior",
     "category": "AI/ML",
     "tags": [
       "Remote",
       "Data Scientist"
     ],
-    "posted": "2026-12-20",
+    "posted": "2026-12-23",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/presales-unleashed-gmbh/ai-engineer-berlin-87342"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/maia/senior-ai-engineer-remote-berlin-29246"
   },
   {
-    "id": "arbeitnow-remote-staff-security-engineer-agentic-16398",
-    "title": "Staff Security Engineer, Agentic",
-    "company": "Duck Duck Go",
-    "location": "Remote",
+    "id": "arbeitnow-remote-ai-translation-quality-reviewer-french-italian-independent-contractor-ger",
+    "title": "AI Translation Quality Reviewer - French & Italian (Independent Contractor)",
+    "company": "Cloudfactory",
+    "location": "Germany",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "AI/ML",
+    "tags": [
+      "Information Technology and Services",
+      "Operations",
+      "Remote"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/cloudfactory/remote-ai-translation-quality-reviewer-french-italian-independent-contractor-germany-351736"
+  },
+  {
+    "id": "arbeitnow-data-annotation-contributor-eea-based-berlin-204071",
+    "title": "Data Annotation Contributor - EEA Based",
+    "company": "Lightly AG",
+    "location": "Berlin",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Data",
+    "tags": [
+      "Remote",
+      "Data Processing",
+      "Data Engineer"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/lightly-ag/data-annotation-contributor-eea-based-berlin-204071"
+  },
+  {
+    "id": "arbeitnow-remote-ai-cad-cam-iot-engineer-tinkerer-cnc-junior-mid-senior-zurich-481963",
+    "title": "AI CAD CAM IoT Engineer / Tinkerer CNC - Junior/Mid/Senior",
+    "company": "Imnoo AG",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Entry",
+    "category": "AI/ML",
+    "tags": [
+      "Software Department",
+      "Remote"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/imnoo-ag/remote-ai-cad-cam-iot-engineer-tinkerer-cnc-junior-mid-senior-zurich-481963"
+  },
+  {
+    "id": "arbeitnow-machine-learning-computer-graphics-engineer-remote-part-full-time-junior-mid-sen",
+    "title": "Machine Learning / Computer Graphics Engineer (remote part/full time) - Junior/Mid/Senior",
+    "company": "Imnoo AG",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Entry",
+    "category": "AI/ML",
+    "tags": [
+      "Software Department",
+      "Remote"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/imnoo-ag/machine-learning-computer-graphics-engineer-remote-part-full-time-junior-mid-senior-zurich-425299"
+  },
+  {
+    "id": "arbeitnow-data-engineer-azure-databricks-data-lakehouse-zurich-448388",
+    "title": "Data Engineer – Azure Databricks / Data Lakehouse",
+    "company": "Coopers Group AG",
+    "location": "Zürich",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Data",
+    "tags": [
+      "Remote",
+      "Data Processing",
+      "Data Engineer"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/coopers-group-ag/data-engineer-azure-databricks-data-lakehouse-zurich-448388"
+  },
+  {
+    "id": "arbeitnow-remote-data-privacy-compliance-specialist-amsterdam-rotterdam-394144",
+    "title": "Data Privacy Compliance Specialist",
+    "company": "DeepHealth",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "Quality",
+      "Regulatory",
+      "and Compliance",
+      "Remote"
+    ],
+    "posted": "2026-12-23",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.nl/jobs/companies/deephealth/remote-data-privacy-compliance-specialist-amsterdam-rotterdam-394144"
+  },
+  {
+    "id": "remoteok-1139450",
+    "title": "Principal Software Engineer Cloud Networking",
+    "company": "Vultr",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "DevOps",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-23",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-software-engineer-cloud-networking-vultr-1139450"
+  },
+  {
+    "id": "remoteok-1139441",
+    "title": "Staff Software Engineer - Backend",
+    "company": "agiloft",
+    "location": "US Only",
     "workType": "Remote",
     "level": "Senior+",
     "category": "Backend",
     "tags": [
-      "Engineering"
+      "product"
     ],
-    "posted": "2026-12-20",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/duck-duck-go/remote-staff-security-engineer-agentic-16398"
+    "posted": "2026-12-23",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-backend-agiloft-1139441"
   },
   {
-    "id": "arbeitnow-remote-staff-security-engineer-appsec-5477",
-    "title": "Staff Security Engineer, AppSec",
-    "company": "Duck Duck Go",
-    "location": "Remote",
+    "id": "remoteok-1139439",
+    "title": "Senior Data Scientist, Marketing Analytics (copy)",
+    "company": "TTEC Digital",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "AI/ML",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-23",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-data-scientist-marketing-analytics-copy-ttec-digital-1139439"
+  },
+  {
+    "id": "remoteok-1139438",
+    "title": "Solutions Engineer Management (India, Bangalore, Remote)",
+    "company": "Broadcom",
+    "location": "Asia",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-engineer-management-india-bangalore-remote-broadcom-1139438"
+  },
+  {
+    "id": "remoteok-1139431",
+    "title": "Audit/Accounting AI Solutions Specialist",
+    "company": "Thomson Reuters",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "AI/ML",
+    "tags": [
+      "finance"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431"
+  },
+  {
+    "id": "remoteok-1139430",
+    "title": "Monitoring Engineer",
+    "company": "Unisys",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-monitoring-engineer-unisys-1139430"
+  },
+  {
+    "id": "remoteok-1139424",
+    "title": "Senior Data Scientist, Go-To-Market Strategy & Transformation",
+    "company": "Red Hat",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "AI/ML",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-data-scientist-go-to-market-strategy-transformation-red-hat-1139424"
+  },
+  {
+    "id": "remoteok-1139421",
+    "title": "Manager, AI Implementation (Firm Library & Integrations)",
+    "company": "Thomson Reuters",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-manager-ai-implementation-firm-library-integrations-thomson-reuters-1139421"
+  },
+  {
+    "id": "remoteok-1139416",
+    "title": "Paid Search Associate Planner",
+    "company": "EVERSANA",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Entry",
+    "category": "Backend",
+    "tags": [
+      "marketing"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-paid-search-associate-planner-eversana-1139416"
+  },
+  {
+    "id": "remoteok-1139413",
+    "title": "Solutions Architect - Israel",
+    "company": "ClickHouse",
+    "location": "EMEA",
     "workType": "Remote",
     "level": "Senior+",
     "category": "Backend",
     "tags": [
-      "Engineering"
+      "customer support"
     ],
-    "posted": "2026-12-20",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/duck-duck-go/remote-staff-security-engineer-appsec-5477"
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-architect-israel-clickhouse-1139413"
   },
   {
-    "id": "remoteok-1139321",
-    "title": "Procurement Excellence and AI Lead",
-    "company": "Zoom",
+    "id": "remoteok-1139401",
+    "title": "Principal Product Manager, AI Systems (Remote)",
+    "company": "CrowdStrike",
     "location": "US Only",
     "workType": "Remote",
     "level": "Senior+",
@@ -109,99 +453,69 @@ export const JOBS = [
     "tags": [
       "product"
     ],
-    "posted": "2026-12-20",
+    "posted": "2026-12-22",
     "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-procurement-excellence-and-ai-lead-zoom-1139321"
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-product-manager-ai-systems-remote-crowdstrike-1139401"
   },
   {
-    "id": "remoteok-1139306",
-    "title": "Senior Full-Stack Software Engineer, Storage Management Platform - DGX Cloud",
-    "company": "NVIDIA",
+    "id": "remoteok-1139400",
+    "title": "Sr. Data Scientist II, Applied AI/ML (Remote)",
+    "company": "CrowdStrike",
     "location": "US Only",
     "workType": "Remote",
     "level": "Senior",
-    "category": "DevOps",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-20",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-software-engineer-storage-management-platform-dgx-cloud-nvidia-1139306"
-  },
-  {
-    "id": "remoteok-1139305",
-    "title": "Senior Technical Project Manager, Datacenter",
-    "company": "NVIDIA",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-20",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-technical-project-manager-datacenter-nvidia-1139305"
-  },
-  {
-    "id": "remoteok-1139298",
-    "title": "Backend Engineer III, User Safety",
-    "company": "Reddit",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-20",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-backend-engineer-iii-user-safety-reddit-1139298"
-  },
-  {
-    "id": "remoteok-1139297",
-    "title": "Engineering Manager - Performance & Reliability",
-    "company": "Feedzai",
-    "location": "UK Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-20",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-engineering-manager-performance-reliability-feedzai-1139297"
-  },
-  {
-    "id": "remoteok-1139295",
-    "title": "Senior Engineering Manager, GitLab Delivery",
-    "company": "GitLab",
-    "location": "North America",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-20",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-engineering-manager-gitlab-delivery-gitlab-1139295"
-  },
-  {
-    "id": "remoteok-1139294",
-    "title": "Staff Backend Engineer (Python), AI Platform: Evaluations",
-    "company": "GitLab",
-    "location": "North America",
-    "workType": "Remote",
-    "level": "Senior+",
     "category": "AI/ML",
     "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-sr-data-scientist-ii-applied-ai-ml-remote-crowdstrike-1139400"
+  },
+  {
+    "id": "remoteok-1139346",
+    "title": "Manager/Senior Manager, Forward Deployed Engineering",
+    "company": "Databricks",
+    "location": "Asia",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
       "programming"
+    ],
+    "posted": "2026-12-21",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-manager-senior-manager-forward-deployed-engineering-databricks-1139346"
+  },
+  {
+    "id": "remoteok-1139343",
+    "title": "Senior Manager, Software Engineering",
+    "company": "Freenome",
+    "location": "Worldwide",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-21",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-manager-software-engineering-freenome-1139343"
+  },
+  {
+    "id": "remoteok-1139337",
+    "title": "Customer Engineering Manager",
+    "company": "BrowserStack",
+    "location": "Asia",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "DevOps",
+    "tags": [
+      "devops"
     ],
     "posted": "2026-12-20",
     "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-backend-engineer-python-ai-platform-evaluations-gitlab-1139294"
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-customer-engineering-manager-browserstack-1139337"
   },
   {
     "id": "remoteok-1139280",
@@ -217,111 +531,6 @@ export const JOBS = [
     "posted": "2026-12-19",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-azure-cloud-engineer-i-rackspace-1139280"
-  },
-  {
-    "id": "remoteok-1139291",
-    "title": "Senior Retail and CPG Account Manager",
-    "company": "NVIDIA",
-    "location": "UK Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "sales"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-retail-and-cpg-account-manager-nvidia-1139291"
-  },
-  {
-    "id": "remoteok-1139284",
-    "title": "Pre-Sales Legal Engineer - GLLF",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-pre-sales-legal-engineer-gllf-thomson-reuters-1139284"
-  },
-  {
-    "id": "remoteok-1139278",
-    "title": "Principal Security Engineer â Threat Detection & Response",
-    "company": "CDW",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-security-engineer-threat-detection-response-cdw-1139278"
-  },
-  {
-    "id": "remoteok-1139277",
-    "title": "Onboarding Engineer - MEXICO",
-    "company": "CDW",
-    "location": "North America",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-onboarding-engineer-mexico-cdw-1139277"
-  },
-  {
-    "id": "remoteok-1139276",
-    "title": "Software Engineer III - AI SDLC Engineer (Remote)",
-    "company": "CrowdStrike",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-software-engineer-iii-ai-sdlc-engineer-remote-crowdstrike-1139276"
-  },
-  {
-    "id": "remoteok-1139269",
-    "title": "AI Solutions Specialist Editor",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-ai-solutions-specialist-editor-thomson-reuters-1139269"
-  },
-  {
-    "id": "remoteok-1139255",
-    "title": "Senior Business Engineer - Ads",
-    "company": "Reddit",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-19",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-business-engineer-ads-reddit-1139255"
   },
   {
     "id": "remotive-2091138",
@@ -342,206 +551,6 @@ export const JOBS = [
     "posted": "2026-12-18",
     "source": "Remotive",
     "applyUrl": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138"
-  },
-  {
-    "id": "remoteok-1139234",
-    "title": "SDE - Customer Engineering | Automation Testing - Selenium | Pre-sales & Post-sales",
-    "company": "BrowserStack",
-    "location": "Asia",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-sde-customer-engineering-automation-testing-selenium-pre-sales-post-sales-browserstack-1139234"
-  },
-  {
-    "id": "remoteok-1139237",
-    "title": "Full Stack Engineer III - Infrastructure team (Remote)",
-    "company": "CrowdStrike",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-full-stack-engineer-iii-infrastructure-team-remote-crowdstrike-1139237"
-  },
-  {
-    "id": "remoteok-1139236",
-    "title": "Senior Full Stack Software Engineer (C#/.NET and Angular)",
-    "company": "Motorola Solutions",
-    "location": "Latin America",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Full-stack",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-software-engineer-c-net-and-angular-motorola-solutions-1139236"
-  },
-  {
-    "id": "remoteok-1139233",
-    "title": "Developer Relations Manager - WDK",
-    "company": "Tether Operations Limited",
-    "location": "UK Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-developer-relations-manager-wdk-tether-operations-limited-1139233"
-  },
-  {
-    "id": "remoteok-1139232",
-    "title": "Senior Engineer - Managed Services - Mainframe z/OS ISV",
-    "company": "CDW",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-engineer-managed-services-mainframe-z-os-isv-cdw-1139232"
-  },
-  {
-    "id": "remoteok-1139220",
-    "title": "Associate Sales Specialist - MLF Growth Team",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Entry",
-    "category": "Backend",
-    "tags": [
-      "sales"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-associate-sales-specialist-mlf-growth-team-thomson-reuters-1139220"
-  },
-  {
-    "id": "remoteok-1139217",
-    "title": "Senior Engineering Manager",
-    "company": "Nectar",
-    "location": "Palo Alto",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "DevOps",
-    "tags": [
-      "exec",
-      "design",
-      "saas",
-      "react",
-      "sys admin",
-      "technical"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-engineering-manager-nectar-1139217"
-  },
-  {
-    "id": "remoteok-1139215",
-    "title": "Director of AI Operations",
-    "company": "AppGate Cybersecurity, Inc.",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-director-of-ai-operations-appgate-cybersecurity-inc-1139215"
-  },
-  {
-    "id": "remoteok-1139157",
-    "title": "Senior Manager, AI-Enabled Operations",
-    "company": "Tilt",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "AI/ML",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-manager-ai-enabled-operations-tilt-1139157"
-  },
-  {
-    "id": "remoteok-1139156",
-    "title": "Solutions Architect - United Kingdom",
-    "company": "ClickHouse",
-    "location": "UK Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "customer support"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-architect-united-kingdom-clickhouse-1139156"
-  },
-  {
-    "id": "remoteok-1139144",
-    "title": "Commercial Solutions Architect - United Kingdom",
-    "company": "ClickHouse",
-    "location": "UK Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "customer support"
-    ],
-    "posted": "2026-12-18",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-commercial-solutions-architect-united-kingdom-clickhouse-1139144"
-  },
-  {
-    "id": "remoteok-1139082",
-    "title": "Senior Software Engineer (UI/UX)",
-    "company": "FinStrat Management",
-    "location": "Asia",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "design"
-    ],
-    "posted": "2026-12-17",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-ui-ux-finstrat-management-1139082"
-  },
-  {
-    "id": "remoteok-1139062",
-    "title": "Principal Technical Support Engineer",
-    "company": "Red Hat",
-    "location": "Asia",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "customer support"
-    ],
-    "posted": "2026-12-16",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-technical-support-engineer-red-hat-1139062"
   },
   {
     "id": "remotive-2091045",

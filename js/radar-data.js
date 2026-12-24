@@ -9,9 +9,21 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-24",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-24",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
+    {
+      "date": "2026-12-23",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-21",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -27,12 +39,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-31345v1",
-    "date": "2026-12-18",
+    "id": "arxiv-2612-38306v1",
+    "date": "2026-12-23",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+    "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -41,16 +53,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.31345v1"
+      "url": "https://arxiv.org/abs/2612.38306v1"
     }
   },
   {
-    "id": "arxiv-2612-31328v1",
-    "date": "2026-12-18",
+    "id": "arxiv-2612-38297v1",
+    "date": "2026-12-23",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
+    "title": "Beyond Uniform Fisher Non-Degeneracy: Exploratory Compatible Regression for Policy Optimization",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -59,16 +71,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.31328v1"
+      "url": "https://arxiv.org/abs/2612.38297v1"
     }
   },
   {
-    "id": "arxiv-2612-31313v1",
-    "date": "2026-12-18",
+    "id": "arxiv-2612-38286v1",
+    "date": "2026-12-23",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints",
+    "title": "Towards Optimal Rule-Compliant Legal Decisions: Pairing Large Language Models with Numerical Solvers",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -77,16 +89,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.31313v1"
+      "url": "https://arxiv.org/abs/2612.38286v1"
     }
   },
   {
-    "id": "arxiv-2612-31309v1",
-    "date": "2026-12-18",
+    "id": "arxiv-2612-38256v1",
+    "date": "2026-12-23",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
+    "title": "Agreeing on Allocation: Shared-Prefix Selective Adaptation for Frozen Speech Codecs",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -95,16 +107,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.31309v1"
+      "url": "https://arxiv.org/abs/2612.38256v1"
     }
   },
   {
-    "id": "arxiv-2612-31275v1",
-    "date": "2026-12-18",
+    "id": "arxiv-2612-38239v1",
+    "date": "2026-12-23",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding",
+    "title": "When Should LLM Reasoning Consult Another Model? Uncertainty-Guided Cross-Source Response Acquisition",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -113,7 +125,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.31275v1"
+      "url": "https://arxiv.org/abs/2612.38239v1"
     }
   },
   {
