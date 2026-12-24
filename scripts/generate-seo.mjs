@@ -459,6 +459,15 @@ ${jsonLd ? `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</scri
           <a href="../worlds.html#learning-paths"><b>Learning Paths</b><span>Backend, Data, AI, System Design</span></a>
       </div></div>
     </li>
+    <li class="nav-item" data-nav="internships">
+      <a class="nav-top" href="../internships.html">Internships</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Internships submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="../internships.html"><b>Internships 2027</b><span>Jan–Feb starts, checked open</span></a>
+          <a href="../internships.html#internships-bengaluru"><b>Bengaluru</b><span>Amazon, Airbus, Nasdaq, Labcorp</span></a>
+          <a href="../internships.html#internships-chennai"><b>Chennai</b><span>AI/ML internships</span></a>
+          <a href="../internships.html#internships-remote"><b>Remote India</b><span>Data &amp; AI, stipends listed</span></a>
+      </div></div>
+    </li>
     <li class="nav-item" data-nav="tools">
       <a class="nav-top" href="../tools.html">Tools</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Tools submenu"><span class="chev" aria-hidden="true">▾</span></button>
       <div class="subnav-wrap"><div class="subnav">
@@ -489,7 +498,7 @@ ${withToc(body)}
     <a href="../cheatsheets/index.html">Cheat sheets</a> · <a href="../interview.html">Interview prep</a> ·
     <a href="../data-engineering.html">Data Engineering</a> ·
     <a href="../agents.html#agent-builder">Build Your Agent</a> ·
-    <a href="../careers.html">Jobs</a> · <a href="../index.html#trending">Trending</a>
+    <a href="../careers.html">Jobs</a> · <a href="../internships.html">Internships</a> · <a href="../index.html#trending">Trending</a>
   </div>
 </footer>
 <script type="module" src="../js/datalayer.js"></script>${bodyScripts}
@@ -840,7 +849,7 @@ export function generate() {
   const main = [
     ['/', 'weekly', '1.0'], ['/interview', 'weekly', '0.9'], ['/learn', 'weekly', '0.9'],
     ['/ai', 'weekly', '0.9'], ['/agents', 'weekly', '0.9'], ['/radar', 'daily', '0.9'],
-    ['/careers', 'daily', '0.9'], ['/worlds', 'weekly', '0.8'],
+    ['/careers', 'daily', '0.9'], ['/internships', 'daily', '0.9'], ['/worlds', 'weekly', '0.8'],
     ['/data-engineering', 'weekly', '0.9'],
     ['/architecture', 'weekly', '0.8'], ['/playground', 'monthly', '0.8'],
     ['/tools', 'monthly', '0.8'],

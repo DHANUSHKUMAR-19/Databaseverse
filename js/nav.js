@@ -74,10 +74,10 @@ export function initNav() {
   const dir = location.pathname.split('/').filter(Boolean).slice(-2, -1)[0] || '';
   const section = { database: 'databases', compare: 'compare', 'best-database-for': 'databases',
     cheatsheets: 'practice', playground: 'practice', interview: 'practice', learn: 'practice',
-    ai: 'ai', agents: 'ai', radar: 'ai', careers: 'jobs', tools: 'tools',
+    ai: 'ai', agents: 'ai', radar: 'ai', careers: 'jobs', internships: 'internships', tools: 'tools',
     architecture: 'tools', worlds: 'tools', 'data-engineering': 'ai' }[dir] ||
     { playground: 'practice', interview: 'practice', learn: 'practice', ai: 'ai', agents: 'ai',
-      radar: 'ai', careers: 'jobs', tools: 'tools', architecture: 'tools', worlds: 'tools', 'data-engineering': 'ai' }[seg];
+      radar: 'ai', careers: 'jobs', internships: 'internships', tools: 'tools', architecture: 'tools', worlds: 'tools', 'data-engineering': 'ai' }[seg];
   if (section) links.querySelector(`[data-nav="${section}"] .nav-top`)?.classList.add('active');
 }
 

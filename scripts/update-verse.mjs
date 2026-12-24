@@ -230,6 +230,29 @@ async function main() {
   await writeFile(path.join(ROOT, 'js/jobs-data.js'), jobsFile(jobs));
   await writeFile(path.join(ROOT, 'js/radar-data.js'), radarFile(newMeta, categories, entries));
   console.log('Wrote js/jobs-data.js and js/radar-data.js');
+
+  // Internships: prune listings past their apply-by date (curated data in
+  // data/internships.json — never invented here), then re-render the static
+  // cards/structured data so expired roles disappear from the page and
+  // search results. A failure here must not lose the jobs/radar refresh.
+  try {
+    const internPath = path.join(ROOT, 'data/internships.json');
+    const data = JSON.parse(await readFile(internPath, 'utf8'));
+    if (Array.isArray(data.listings)) {
+      const open = data.listings.filter(l => !l.applyBy || l.applyBy >= TODAY);
+      if (open.length !== data.listings.length) {
+        await writeFile(internPath, JSON.stringify({ ...data, listings: open }, null, 2) + '\n');
+        console.log(`Internships: pruned ${data.listings.length - open.length} expired, ${open.length} open remain`);
+      } else {
+        console.log(`Internships: ${open.length} open, none expired`);
+      }
+    }
+    const { buildInternships } = await import(pathToFileURL(path.join(ROOT, 'scripts/build-internships.mjs')).href);
+    const { count } = await buildInternships();
+    console.log(`Internships: re-rendered ${count} listings + jobs structured data`);
+  } catch (e) {
+    console.warn('WARN internships refresh skipped:', e.message);
+  }
 }
 
 main().catch(e => { console.error('ERROR', e.message, '— existing data untouched.'); process.exit(1); });

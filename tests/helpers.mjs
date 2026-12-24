@@ -19,7 +19,7 @@ import { createRequire } from 'node:module';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PAGES = ['index', 'ai', 'agents', 'radar', 'careers', 'worlds',
-  'architecture', 'playground', 'tools', 'learn', 'interview', 'data-engineering'];
+  'architecture', 'playground', 'tools', 'learn', 'interview', 'data-engineering', 'internships'];
 
 /* ── jsdom resolution: repo node_modules first, dev fallback second ── */
 async function loadJsdom() {
