@@ -4,8 +4,71 @@
  */
 'use strict';
 
+/* ── Flash announcement: Internships & Jobs, impossible to miss ──
+   Static on home/internships/careers for instant paint; injected
+   site-wide here on every other page. Rotates two messages,
+   dismissible for the rest of the day, reduced-motion safe. */
+export const DV_FLASH_MESSAGES = [
+  { html: '<strong>🎓 Internships starting Jan–Feb 2027 are open</strong><span class="dv-flash-sub"> — Bengaluru · Chennai · Remote</span>', label: 'internships-jan-feb-2027' },
+  { html: '<strong>💼 36 remote data &amp; AI jobs hiring now</strong><span class="dv-flash-sub"> — refreshed daily, apply at the source</span>', label: 'remote-data-ai-jobs' },
+];
+export function initFlashBar() {
+  const today = new Date().toISOString().slice(0, 10);
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('dv-flash-dismissed') === today; } catch { /* private mode */ }
+  let bar = document.querySelector('.dv-flash');
+  if (dismissed) { bar?.remove(); document.body.classList.remove('dv-flash-on'); return null; }
+  if (!bar) {
+    const logo = document.querySelector('.nav-logo');
+    const base = (logo?.getAttribute('href') || 'index.html').replace(/index\.html$/, '');
+    bar = document.createElement('div');
+    bar.className = 'dv-flash';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Internships and jobs announcement');
+    bar.innerHTML = `<span class="dv-flash-dot" aria-hidden="true"></span><p class="dv-flash-msg">${DV_FLASH_MESSAGES[0].html}</p><span class="dv-flash-links"><a href="${base}internships.html">Apply for Internships →</a><a href="${base}careers.html">Jobs</a></span><button type="button" class="dv-flash-close" aria-label="Dismiss announcement">✕</button>`;
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  document.body.classList.add('dv-flash-on');
+  bar.querySelector('.dv-flash-close')?.addEventListener('click', () => {
+    try { localStorage.setItem('dv-flash-dismissed', today); } catch { /* private mode */ }
+    bar.remove(); document.body.classList.remove('dv-flash-on');
+  });
+  bar.querySelectorAll('.dv-flash-links a').forEach(a => a.addEventListener('click', () => {
+    try {
+      window.adobeDataLayer = window.adobeDataLayer || [];
+      window.adobeDataLayer.push({ event: 'linkClicked', web: { webInteraction: { name: `flash-bar|${a.textContent.trim()}`, region: 'flash-bar', URL: a.href, type: 'other', linkClicks: { value: 1 } } } });
+    } catch { /* analytics must never break navigation */ }
+  }));
+  const msg = bar.querySelector('.dv-flash-msg');
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (msg && !reduced) {
+    let i = 0, timer = null;
+    const rotate = () => {
+      i = (i + 1) % DV_FLASH_MESSAGES.length;
+      msg.classList.add('dv-flash-fade');
+      setTimeout(() => { msg.innerHTML = DV_FLASH_MESSAGES[i].html; msg.classList.remove('dv-flash-fade'); }, 360);
+    };
+    const start = () => { timer = setInterval(rotate, 5200); };
+    const stop = () => clearInterval(timer);
+    start();
+    bar.addEventListener('mouseenter', stop);
+    bar.addEventListener('mouseleave', start);
+    bar.addEventListener('focusin', stop);
+    bar.addEventListener('focusout', start);
+  }
+  // Make the Internships nav tab pop with a NEW badge.
+  const internTop = document.querySelector('[data-nav="internships"] .nav-top');
+  if (internTop && !internTop.querySelector('.nav-new')) {
+    const badge = document.createElement('span');
+    badge.className = 'nav-new'; badge.setAttribute('aria-hidden', 'true');
+    internTop.appendChild(badge);
+  }
+  return bar;
+}
+
 export function initNav() {
   initTheme();
+  initFlashBar();
   document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });
   const toggle = document.getElementById('navToggle');
   const links  = document.getElementById('navLinks');

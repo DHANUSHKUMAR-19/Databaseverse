@@ -809,7 +809,7 @@ export function generate() {
   }
   write('database/index.html', hubPage({
     dir: 'database', canonicalPath: 'database/',
-    title: 'All 23 databases — when to use each, trade-offs & verdicts | DatabaseVerse',
+    title: 'Which Database Should You Use? All 23 Compared | DatabaseVerse',
     desc: 'Every DatabaseVerse database in one place: 23 systems across SQL, NoSQL, graph, vector, time-series, NewSQL and embedded — each with a verdict, trade-offs and live playground links.',
     eyebrow: 'Databases', h1: 'All 23 databases, <em>with verdicts</em>',
     lede: 'Grouped by the job they do. Open any database for when to use it, when to avoid it, and the honest trade-off.',
@@ -864,7 +864,7 @@ export function generate() {
   ];
   const urls = [...main, ...gen];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map(([u, f, pr]) => `  <url><loc>${SITE}${u}</loc><changefreq>${f}</changefreq><priority>${pr}</priority></url>`)
+    .map(([u, f, pr]) => `  <url><loc>${SITE}${u}</loc>${main.some(m => m[0] === u) ? '<lastmod>2026-12-24</lastmod>' : ''}<changefreq>${f}</changefreq><priority>${pr}</priority></url>`)
     .join('\n')}\n</urlset>\n`;
   write('sitemap.xml', sitemap);
   return { written, urlCount: urls.length };

@@ -110,5 +110,52 @@ export async function internshipsSuite(t) {
       'internships: February filter shows only Feb starts', `${feb.length} shown`);
     t.ok(!!d.querySelector('.nav-item[data-nav="internships"] .subnav a'),
       'internships: nav dropdown present');
+
+    /* Flash announcement bar: static on key pages, injected site-wide */
+    for (const [name, page] of [['home', index], ['internships', html], ['careers', careers]]) {
+      t.includes(page, 'class="dv-flash"', `${name}: static flash bar in HTML`);
+      t.includes(page, 'Internships starting Jan–Feb 2027 are open', `${name}: flash copy`);
+      t.includes(page, 'Apply for Internships', `${name}: flash internships CTA`);
+      t.ok(page.indexOf('dv-flash') < page.indexOf('site-nav'), `${name}: flash bar above nav`);
+    }
+    const navJs = read('js/nav.js');
+    const baseCssEarly = read('css/base.css');
+    t.includes(navJs, 'initFlashBar', 'flash: shared injector in nav.js');
+    t.includes(navJs, 'dv-flash-dismissed', 'flash: dismiss remembered');
+    t.includes(navJs, 'prefers-reduced-motion', 'flash: reduced-motion safe');
+    t.includes(baseCssEarly, "content:'NEW'", 'flash: NEW badge on Internships tab');
+    const baseCss = read('css/base.css');
+    t.includes(baseCss, '.dv-flash{position:fixed;top:0', 'flash: fixed at very top');
+    t.includes(baseCss, 'body.dv-flash-on .page-wrap', 'flash: content pushed below bar');
+    /* Booted page: bar wired, badge present, dismiss works */
+    const bar = d.querySelector('.dv-flash');
+    t.ok(!!bar, 'flash: present after boot');
+    t.eq(bar.querySelectorAll('.dv-flash-links a').length, 2, 'flash: internships + jobs links');
+    t.ok(!!d.querySelector('[data-nav="internships"] .nav-new'), 'flash: NEW badge rendered');
+    bar.querySelector('.dv-flash-close').click();
+    t.ok(!d.querySelector('.dv-flash'), 'flash: dismiss removes bar');
+    t.ok(!d.body.classList.contains('dv-flash-on'), 'flash: dismiss restores layout');
+
+    /* SEO keyword strengthening */
+    t.includes(careers, 'Remote data, AI &amp; <em>database jobs</em>', 'careers: keyword H1');
+    t.includes(careers, 'data engineering jobs, AI jobs, SQL jobs and database jobs in India',
+      'careers: meta targets job searches');
+    t.includes(html, 'data engineering internship and remote internships in India',
+      'internships: meta targets DE + remote internship searches');
+    t.includes(index, 'apply for internships starting Jan–Feb 2027 and remote data & AI jobs',
+      'home: meta mentions internships + jobs');
+    t.includes(read('ai.html'), 'RAG, LLM & AI Agents Guide', 'ai: keyword title');
+    t.includes(read('agents.html'), 'Build AI Agents', 'agents: keyword title');
+    t.includes(read('data-engineering.html'), 'Data Engineering Roadmap', 'DE: roadmap title');
+    t.includes(read('interview.html'), 'SQL &amp; DBMS Interview Questions', 'interview: questions title');
+    t.includes(read('database/index.html'), 'Which Database Should You Use?', 'databases: which-database title');
+    const keyPages = ['index.html','internships.html','careers.html','ai.html','agents.html',
+      'data-engineering.html','interview.html','database/index.html','cheatsheets/index.html','compare/index.html'];
+    const titles = keyPages.map(f => (read(f).match(/<title>(.*?)<\/title>/s) || [])[1]);
+    t.eq(new Set(titles).size, titles.length, 'seo: key page titles unique');
+    const metas = keyPages.map(f => (read(f).match(/name="description" content="(.*?)"/s) || [])[1]);
+    t.eq(new Set(metas).size, metas.length, 'seo: key page meta descriptions unique');
+    t.includes(read('sitemap.xml'), '<loc>https://databaseverse.com/internships</loc><lastmod>2026-12-24</lastmod>',
+      'sitemap: internships lastmod updated');
   });
 }
