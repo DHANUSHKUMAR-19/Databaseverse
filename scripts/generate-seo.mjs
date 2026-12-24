@@ -383,7 +383,7 @@ function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bo
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/base.css?v=20261224c" />
+  <link rel="stylesheet" href="../css/base.css?v=20261224d" />
   <link rel="stylesheet" href="../css/liquid.css" />
   <link rel="stylesheet" href="../css/superb.css" />
   <link rel="stylesheet" href="../css/flagship.css" />
@@ -391,7 +391,7 @@ function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bo
   <link rel="stylesheet" href="../css/glass.css" />
   <link rel="stylesheet" href="../css/webpage.css" />
   <link rel="stylesheet" href="../css/verse-ai.css" />
-  <link rel="stylesheet" href="../css/restore.css" />
+  <link rel="stylesheet" href="../css/restore.css?v=20261224d" />
   <script>
     /* Adobe Tags — dev on localhost, prod on databaseverse.com
        To switch: update the hostname check below or swap src values */

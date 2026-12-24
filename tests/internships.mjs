@@ -168,7 +168,7 @@ export async function internshipsSuite(t) {
     const realPages = htmlFiles.filter(f => !/(head|nav|footer)\.html$/.test(f));
     t.ok(realPages.every(f => read(f).includes('class="dv-flash"')),
       'flash: static bar in every page HTML', `${realPages.length} pages`);
-    t.ok(realPages.every(f => read(f).includes('base.css?v=20261224c')),
+    t.ok(realPages.every(f => read(f).includes('base.css?v=20261224d')),
       'flash: base.css cache-busted everywhere');
     t.includes(baseCss, 'body.dv-flash-on .site-nav{top:calc(var(--flash-h) + 10px)',
       'flash: nav offset beats floating-nav CSS');

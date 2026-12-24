@@ -328,3 +328,199 @@ html[data-dv-theme="pearl"] .de-table th,html[data-dv-theme="pearl"] .de-table t
   .de-node,.dv-theme-dot{animation:none}
   .site-nav,.subnav,.pv-card,.dv-theme-btn{transition:none}
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   OVERLAP FIXES + HOME V2 (24 Dec 2026, Dhanush: button/text overlap
+   + "reconsider changing the home page design, something new")
+   Root causes fixed: nowrap buttons, nav crowding at 981–1180px,
+   flash-bar crowding at 360px, Verse Map label collisions on
+   mobile, Verse AI launcher/toast covering footer text, subnav
+   spilling off the right edge, grid cards refusing to shrink.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Buttons/labels may wrap instead of bursting their container */
+.btn{white-space:normal;text-align:center;min-width:0;overflow-wrap:break-word}
+.btn-lg{line-height:1.25}
+.intern-pick,.trend-card,.explore-tile,.today-card,.pillar,.popular-list li,
+.flag-demo,.flag-hero-copy,.intern-promo-cta>*{min-width:0}
+.intern-pick span,.intern-pick b,.trend-card b,.explore-tile b,.today-card b,
+.popular-list b{overflow-wrap:break-word}
+.newsletter-form input{min-width:0}
+.newsletter-form button{white-space:normal}
+
+/* Nav: collapse to hamburger before items can overlap the theme pill */
+@media(max-width:1180px){
+  .nav-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0}
+  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:.15rem;max-height:min(78vh,640px);overflow-y:auto;padding:.7rem;border-radius:22px;background:rgba(8,10,8,.98);border:1px solid rgba(244,246,240,.12)}
+  .nav-links.open{display:flex}
+  .nav-item{display:grid;grid-template-columns:minmax(0,1fr) 48px;width:100%}
+  .nav-top{min-height:48px;padding:.7rem .9rem;font-size:1rem}
+  .nav-caret{width:48px;height:48px;margin:0;font-size:.75rem}
+  .nav-item .subnav-wrap{position:static;grid-column:1/-1;transform:none;padding:0 0 .4rem;opacity:1;visibility:visible;pointer-events:auto;display:none;transition:none}
+  .nav-item.open .subnav-wrap{display:block}
+  .subnav{width:100%;padding:.3rem .3rem .3rem 1rem;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .subnav a{min-height:48px}
+  html[data-dv-theme="pearl"] .nav-links,html[data-dv-theme="mono"] .nav-links{background:rgba(251,251,253,.97)}
+}
+/* Right-edge dropdowns stay on-screen */
+@media(min-width:1181px){
+  .nav-item:last-child .subnav-wrap,.nav-item:nth-last-child(2) .subnav-wrap{left:auto;right:-12px;transform:translate(0,8px) scale(.98)}
+  .nav-item:last-child:hover .subnav-wrap,.nav-item:last-child:focus-within .subnav-wrap,.nav-item:last-child.open .subnav-wrap,
+  .nav-item:nth-last-child(2):hover .subnav-wrap,.nav-item:nth-last-child(2):focus-within .subnav-wrap,.nav-item:nth-last-child(2).open .subnav-wrap{transform:translate(0,0) scale(1)}
+  .nav-item:first-child .subnav-wrap{left:-12px;transform:translate(0,8px) scale(.98)}
+  .nav-item:first-child:hover .subnav-wrap,.nav-item:first-child:focus-within .subnav-wrap,.nav-item:first-child.open .subnav-wrap{transform:translate(0,0) scale(1)}
+}
+
+/* Flash bar at 360px: message shrinks, buttons + close never collide */
+.dv-flash-msg{min-width:0;flex:1 1 auto}
+@media(max-width:640px){
+  .dv-flash{gap:.45rem;padding:0 2.5rem 0 .7rem}
+  .dv-flash-dot{display:none}
+  .dv-flash-msg{font-size:.8rem}
+  .dv-flash-links{gap:.35rem}
+  .dv-flash-links a{padding:.3rem .62rem;font-size:.8rem}
+  .dv-flash-close{right:.35rem;padding:.5rem}
+}
+
+/* Verse AI launcher + toast never cover footer/newsletter text */
+.site-footer{padding-bottom:104px}
+#toast{bottom:96px;right:16px;max-width:calc(100vw - 32px)}
+@media(max-width:640px){.vai{right:12px;bottom:12px}.vai-launcher{min-height:52px;padding:0 18px 0 12px}}
+
+/* Verse Map mobile: smaller planets, only major labels, no collisions */
+@media(max-width:700px){
+  .vm-ball{width:calc(var(--ps,36px)*.68);height:calc(var(--ps,36px)*.68)}
+  .vm-planet .vm-label{display:none}
+  .vm-planet:nth-child(-n+14) .vm-label{display:block}
+  .vm-planet:hover .vm-label,.vm-planet:focus-visible .vm-label{display:block;position:relative;z-index:5}
+}
+
+/* ── HOME V2: Verse Command Deck ──────────────────────────────────
+   Asymmetric glass deck: promise + student pathways left, living
+   demo panel right with orbit rings, live-count strip beneath.
+   Same soul (Obsidian + chartreuse signal + Apple glass), new shape. */
+.calm-home .flag-hero{padding:clamp(3.2rem,7vh,5rem) 0 clamp(3rem,6vh,4.5rem);text-align:left}
+.calm-home .flag-hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  align-items:center;gap:clamp(2rem,4.5vw,4rem);max-width:1240px;margin:0 auto;
+  padding:0 clamp(1.25rem,4vw,2rem)}
+.calm-home .flag-hero-copy{align-items:flex-start;min-width:0}
+.hero-live-pill{display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+  padding:.5rem 1rem;border-radius:999px;font-size:.85rem;font-weight:650;color:#e8e8ed;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+.hero-live-pill i{width:8px;height:8px;border-radius:50%;background:#30d158;
+  box-shadow:0 0 12px #30d158;flex:none;animation:dv-flash-pulse 1.8s ease-in-out infinite}
+.hero-live-pill b{color:var(--dv-signal,#c6f16d)}
+.calm-home .flag-hero h1{max-width:12.5ch;margin:1.35rem 0 1.1rem}
+.calm-home .flag-hero-sub{max-width:36rem}
+.calm-home .flag-hero-actions{justify-content:flex-start;margin:1.8rem 0 .8rem}
+.calm-home .flag-hero-actions .btn{flex:0 1 auto}
+.btn-intern{background:linear-gradient(100deg,#c6f16d,#7de8fc);color:#101408!important;
+  border:1px solid transparent;font-weight:800;box-shadow:0 12px 34px rgba(125,232,252,.28)}
+.btn-intern:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(125,232,252,.38)}
+.hero-pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;
+  margin-top:1.6rem;width:100%;max-width:38rem}
+.hero-pathway{display:flex;flex-direction:column;gap:.22rem;padding:1rem 1.05rem;border-radius:20px;
+  text-decoration:none;color:#f5f5f7;min-width:0;
+  background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  transition:transform .3s var(--spring,cubic-bezier(.32,1.4,.36,1)),border-color .25s}
+.hero-pathway:hover,.hero-pathway:focus-visible{transform:translateY(-3px);border-color:rgba(198,241,109,.6)}
+.hero-pathway .hp-icon{font-size:1.25rem;line-height:1}
+.hero-pathway b{font-size:.98rem;letter-spacing:-.01em;overflow-wrap:break-word}
+.hero-pathway span{font-size:.83rem;line-height:1.45;color:#a1a1a6;overflow-wrap:break-word}
+.hero-pathway .hp-go{margin-top:auto;padding-top:.45rem;font-size:.85rem;font-weight:700;color:var(--dv-signal,#c6f16d)}
+.hero-deck{position:relative;min-width:0}
+.hero-deck::before,.hero-deck::after{content:"";position:absolute;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.14);pointer-events:none}
+.hero-deck::before{inset:-9% -6%;animation:heroRingSpin 70s linear infinite}
+.hero-deck::after{inset:-20% -14%;border-color:rgba(100,210,255,.12);animation:heroRingSpinRev 110s linear infinite}
+@keyframes heroRingSpin{to{transform:rotate(360deg)}}
+@keyframes heroRingSpinRev{to{transform:rotate(-360deg)}}
+.calm-home .flag-demo{position:relative;z-index:1;width:100%;margin-top:0}
+.hero-stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.9rem 2.4rem;align-items:center;
+  padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.hero-stat{display:flex;align-items:baseline;gap:.5rem;color:#a1a1a6;font-size:.92rem;min-width:0}
+.hero-stat b{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:#f5f5f7}
+.hero-stat a{color:inherit;text-decoration:none;display:flex;align-items:baseline;gap:.5rem}
+.hero-stat a:hover b{color:var(--dv-signal,#c6f16d)}
+html[data-dv-theme="pearl"] .hero-live-pill,html[data-dv-theme="mono"] .hero-live-pill{
+  color:#1d1d1f;background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.1)}
+html[data-dv-theme="pearl"] .calm-home .flag-hero-sub,html[data-dv-theme="mono"] .calm-home .flag-hero-sub{color:#6e6e73}
+html[data-dv-theme="pearl"] .calm-home .flag-hero-sub b,html[data-dv-theme="mono"] .calm-home .flag-hero-sub b{color:#1d1d1f}
+html[data-dv-theme="pearl"] .hero-pathway,html[data-dv-theme="mono"] .hero-pathway{
+  color:#1d1d1f;background:rgba(255,255,255,.78);border-color:rgba(0,0,0,.08);
+  box-shadow:0 10px 30px rgba(0,0,0,.07)}
+html[data-dv-theme="pearl"] .hero-pathway span,html[data-dv-theme="mono"] .hero-pathway span{color:#6e6e73}
+html[data-dv-theme="pearl"] .hero-stats,html[data-dv-theme="mono"] .hero-stats{border-top-color:rgba(0,0,0,.1)}
+html[data-dv-theme="pearl"] .hero-stat b,html[data-dv-theme="mono"] .hero-stat b{color:#1d1d1f}
+html[data-dv-theme="pearl"] .hero-deck::before,html[data-dv-theme="mono"] .hero-deck::before{border-color:rgba(0,0,0,.12)}
+@media(max-width:1020px){
+  .calm-home .flag-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-deck{max-width:720px;width:100%}
+  .hero-pathways{max-width:none}
+}
+@media(max-width:640px){
+  .calm-home .flag-hero{padding-top:2.2rem}
+  .calm-home .flag-hero h1{font-size:clamp(2.45rem,11.5vw,3.2rem);max-width:11ch}
+  .calm-home .flag-hero-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  .calm-home .flag-hero-actions .btn{width:100%;min-height:54px}
+  .hero-pathways{grid-template-columns:minmax(0,1fr)}
+  .hero-pathway{flex-direction:row;align-items:center;gap:.85rem;padding:.95rem 1.05rem}
+  .hero-pathway .hp-text{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+  .hero-pathway .hp-go{margin-top:0;padding-top:0;flex:none}
+  .hero-stats{gap:.8rem 1.6rem}
+  .hero-stat b{font-size:1.25rem}
+  .flag-demo{padding:1.25rem}
+  .flag-demo-card{padding:1.15rem}
+  .flag-demo-links{gap:.2rem 1.1rem}
+  .intern-promo-cta{display:grid;grid-template-columns:minmax(0,1fr)}
+  .intern-promo-cta .btn{width:100%}
+  .vm-cta{display:grid;grid-template-columns:minmax(0,1fr)}
+  .vm-cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-deck::before,.hero-deck::after,.hero-live-pill i{animation:none}
+  .hero-pathway,.btn-intern{transition:none}
+  .hero-pathway:hover,.btn-intern:hover{transform:none}
+}
+
+/* ── OVERLAP FIXES v2 (from screenshot audit 24 Dec) ── */
+/* Floating glass chips were landing on hero headline/demo: on home v2
+   keep only two, parked in the empty top corners. */
+.flag-hero .dv-float-chip{display:none}
+.flag-hero .dv-float-chip:nth-of-type(1){display:inline-flex;left:2%!important;top:14px!important}
+.flag-hero .dv-float-chip:nth-of-type(3){display:inline-flex;left:auto!important;right:2%;top:14px!important}
+@media(max-width:1100px){.flag-hero .dv-float-chip{display:none!important}}
+/* Nav crowding 1181–1550px: Tools sat under the Search button.
+   Compact links, icon-only search, drop Run Query pill earlier. */
+@media(max-width:1560px){
+  .nav-pill{display:none}
+  .nav-search-label,.nav-search-kbd{display:none}
+  .nav-search-btn{padding:0 .7rem}
+  .nav-top{padding:.55rem .5rem;font-size:.94rem}
+  .nav-caret{width:18px}
+  .nav-logo{font-size:1.02rem}
+}
+/* Mobile brand: show full DatabaseVerse, compact theme pill */
+@media(max-width:640px){
+  .logo-text-main{display:inline}
+  .nav-logo{font-size:.98rem;gap:.4rem}
+  .theme-pill{padding:.42rem .6rem;font-size:.85rem}
+}
+/* Verse AI launcher smaller on mobile so it covers less content */
+@media(max-width:640px){
+  .vai-launcher{width:52px;height:52px;right:14px;bottom:14px}
+}
+@media(max-width:520px){
+  .dv-theme-name{display:none!important}
+  .dv-theme-btn{padding:.45rem .6rem}
+  .nav-logo{flex:0 1 auto;min-width:0;white-space:nowrap}
+}
+.hero-pathway{border-radius:22px!important}
+.hp-text b{display:block;margin-bottom:.15rem}
+.hp-text{display:block}
+html[data-dv-theme="pearl"] .dv-float-chip,html[data-dv-theme="mono"] .dv-float-chip{background:rgba(255,255,255,.85)!important}
+html[data-dv-theme="pearl"] .dv-float-chip span,html[data-dv-theme="mono"] .dv-float-chip span{color:#1d1d1f!important}
+html[data-dv-theme="pearl"] .dv-flash-links a:last-child,html[data-dv-theme="mono"] .dv-flash-links a:last-child{color:#fff!important}
