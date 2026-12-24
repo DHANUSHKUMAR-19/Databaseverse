@@ -7,6 +7,7 @@
   <url><loc>https://databaseverse.com/agents</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://databaseverse.com/radar</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://databaseverse.com/careers</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://databaseverse.com/internships</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://databaseverse.com/worlds</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://databaseverse.com/data-engineering</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://databaseverse.com/architecture</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

@@ -1,0 +1,114 @@
+/**
+ * tests/internships.mjs — Internships 2027 tab, home promotion, SEO.
+ * Static crawlable listings, accurate structured data, no expired or
+ * removed listings, filters work, nav/sitemap/internal links resolve.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, bootPage } from './helpers.mjs';
+const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+export async function internshipsSuite(t) {
+  await t.section('internships', async () => {
+    const data = JSON.parse(read('data/internships.json'));
+    const today = new Date().toISOString().slice(0, 10);
+    const open = data.listings.filter(l => !l.applyBy || l.applyBy >= today);
+    const html = read('internships.html');
+    const index = read('index.html');
+    const careers = read('careers.html');
+
+    t.eq(open.length, 14, 'internships: 14 open listings in data');
+    const byCity = c => open.filter(l => l.city === c).length;
+    t.eq(byCity('Bengaluru'), 4, 'internships: 4 Bengaluru');
+    t.eq(byCity('Chennai'), 4, 'internships: 4 Chennai');
+    t.eq(byCity('Pune'), 1, 'internships: 1 Pune');
+    t.eq(byCity('Remote'), 5, 'internships: 5 Remote');
+
+    /* Static, crawlable cards (not JS-only) */
+    t.eq((html.match(/class="pv-card glass intern-card"/g) || []).length, 14,
+      'internships: 14 static cards in HTML');
+    for (const l of open) {
+      t.includes(html, l.company, `internships: card for ${l.company}`);
+      t.includes(html, `href="${l.applyUrl}" target="_blank" rel="noopener"`,
+        `internships: safe apply link for ${l.company}`);
+    }
+    for (const banned of ['Rolls-Royce', 'ClearTax', 'Lokal', 'PATH —']) {
+      t.ok(!html.includes(banned), `internships: removed listing absent (${banned})`);
+    }
+    t.includes(html, 'Checked <b>24 December 2026</b>', 'internships: checked date shown');
+    t.includes(html, 'never charges registration', 'internships: never-pay-a-fee note');
+    t.includes(html, 'href="careers.html"', 'internships: links to Jobs');
+    t.includes(html, 'href="interview.html"', 'internships: links to Interview Prep');
+    t.includes(html, 'href="data-engineering.html', 'internships: links to Data Engineering');
+
+    /* SEO head */
+    t.includes(html, '<title>Internships 2027 — Bengaluru, Chennai, Pune & Remote India | DatabaseVerse</title>',
+      'internships: SEO title');
+    t.includes(html, 'rel="canonical" href="https://databaseverse.com/internships"',
+      'internships: canonical');
+    t.includes(html, 'property="og:image" content="https://databaseverse.com/assets/og-preview.png"',
+      'internships: og image');
+    t.includes(html, 'adobedtm.com', 'internships: Adobe Tags present');
+    t.includes(html, 'data science internship in Bengaluru', 'internships: meta targets Bengaluru');
+    t.includes(html, 'AI internship in Chennai', 'internships: meta targets Chennai');
+
+    /* Structured data: valid, accurate-only fields */
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => JSON.parse(m[1]));
+    t.eq(ld.length, 1, 'internships: one JSON-LD block');
+    const graph = ld[0]['@graph'];
+    const itemList = graph.find(g => g['@type'] === 'ItemList');
+    t.eq(itemList.numberOfItems, 14, 'internships: ItemList has 14 JobPostings');
+    const postings = itemList.itemListElement.map(e => e.item);
+    t.ok(postings.every(p => p['@type'] === 'JobPosting' && p.employmentType === 'INTERN'),
+      'internships: all postings are INTERN JobPostings');
+    const amazon = postings.find(p => p.hiringOrganization.name === 'Amazon');
+    t.ok(amazon && !('baseSalary' in amazon) && !('validThrough' in amazon),
+      'internships: no invented salary/deadline for Amazon');
+    const tish = postings.find(p => p.hiringOrganization.name === 'TISH Labs');
+    t.eq(tish.baseSalary.value.minValue, 40000, 'internships: stated stipend in schema');
+    t.includes(tish.validThrough, '2027-01-31', 'internships: real deadline in schema');
+    t.ok(graph.some(g => g['@type'] === 'BreadcrumbList'), 'internships: breadcrumb schema');
+    t.ok(graph.some(g => g['@type'] === 'FAQPage'), 'internships: FAQ schema');
+
+    /* Careers structured data + cross-link */
+    const careersLd = [...careers.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => JSON.parse(m[1]));
+    t.eq(careersLd.length, 1, 'careers: one JSON-LD block');
+    const jobsList = careersLd[0]['@graph'].find(g => g['@type'] === 'ItemList');
+    t.ok(jobsList.numberOfItems >= 30, 'careers: JobPosting ItemList populated',
+      `${jobsList.numberOfItems} jobs`);
+    t.includes(careers, 'href="internships.html"', 'careers: cross-links to Internships');
+    t.includes(careers, 'Remote Data, AI & Backend Jobs in India', 'careers: SEO title');
+
+    /* Nav tab everywhere + sitemap + home promotion */
+    const navFiles = ['index.html', 'careers.html', 'internships.html', 'nav.html',
+      'database/postgresql.html', 'compare/index.html'];
+    for (const f of navFiles) {
+      t.includes(read(f), 'data-nav="internships"', `${f}: Internships nav tab`);
+    }
+    t.includes(read('sitemap.xml'), '<loc>https://databaseverse.com/internships</loc>',
+      'sitemap: internships URL');
+    t.includes(index, 'id="internships"', 'home: internships promotion section');
+    t.includes(index, 'Internships starting <em>January &amp; February 2027</em>',
+      'home: promotion headline');
+    t.eq((index.match(/class="intern-pick glass"/g) || []).length, 4,
+      'home: 4 top picks rendered');
+    t.includes(index, 'href="internships.html"', 'home: links to internships page');
+
+    /* Filters work in jsdom */
+    const { document: d, $, $$ } = await bootPage('internships');
+    t.eq($$('.intern-card').filter(c => !c.hidden).length, 14,
+      'internships: all cards visible initially');
+    $('[data-filter-city="Chennai"]').click();
+    t.eq($$('.intern-card').filter(c => !c.hidden).length, 4,
+      'internships: Chennai filter shows 4');
+    $('[data-filter-city="all"]').click();
+    $('[data-filter-start="2027-02"]').click();
+    const feb = $$('.intern-card').filter(c => !c.hidden);
+    t.ok(feb.length > 0 && feb.every(c => c.dataset.start === '2027-02'),
+      'internships: February filter shows only Feb starts', `${feb.length} shown`);
+    t.ok(!!d.querySelector('.nav-item[data-nav="internships"] .subnav a'),
+      'internships: nav dropdown present');
+  });
+}

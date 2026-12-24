@@ -136,13 +136,13 @@ export async function staticSuite(t) {
     t.ok(!!idx.querySelector('#flagDemoCard'), 'index: demo recommendation card present');
     t.eq(idx.querySelectorAll('.pillar').length, 3, 'index: three pillars Choose/Practice/Ship');
     t.ok(idx.querySelectorAll('.popular-list a').length >= 6, 'index: popular list present');
-    t.ok(idx.querySelectorAll('main section').length <= 7, 'index: homepage calm (hero/pillars/map/popular/trending/today/explore)', String(idx.querySelectorAll('main section').length));
+    t.ok(idx.querySelectorAll('main section').length <= 8, 'index: homepage calm (hero/internships/pillars/map/popular/trending/today/explore)', String(idx.querySelectorAll('main section').length));
     t.ok(!idx.querySelector('#verse-map,#databases,#comparator,#quiz,#verse-guide'), 'index: depth moved off homepage to Databases hub');
     t.ok(!!idx.querySelector('#methodology'), 'index: methodology/trust section present');
     const calmCss = fs.readFileSync(path.join(ROOT, 'css/calm.css'), 'utf8');
     t.includes(calmCss, '.subnav-wrap', 'calm: subnav hover bridge present');
     t.includes(calmCss, 'padding-top:14px', 'calm: hover bridge spans the gap');
-    t.eq(idx.querySelectorAll('.nav-top').length, 6, 'nav: six direct top-level links');
+    t.eq(idx.querySelectorAll('.nav-top').length, 7, 'nav: seven direct top-level links');
 
     /* Apple glass layer */
     const glassCss = fs.readFileSync(path.join(ROOT, 'css/glass.css'), 'utf8');

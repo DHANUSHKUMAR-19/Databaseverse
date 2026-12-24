@@ -22,6 +22,7 @@ import { verseAiSuite } from './verse-ai.mjs';
 import { bundleSuite } from './bundle.mjs';
 import { restoreSuite } from './restore.mjs';
 import { e2eSuite } from './e2e.mjs';
+import { internshipsSuite } from './internships.mjs';
 
 const started = Date.now();
 const t = createRunner();
@@ -44,6 +45,7 @@ await flagshipSuite(t);
 await verseAiSuite(t);
 await restoreSuite(t);
 await bundleSuite(t);
+await internshipsSuite(t);
 await e2eSuite(t);
 
 const { fail } = t.summary();

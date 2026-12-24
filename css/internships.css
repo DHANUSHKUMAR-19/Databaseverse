@@ -1,0 +1,66 @@
+/* internships.css — Internships 2027 page + home promotion (glass, theme-aware) */
+.intern-filter-wrap { padding-top: .5rem; }
+.intern-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; }
+.intern-chip {
+  appearance: none; cursor: pointer; border-radius: 999px; padding: .5rem 1rem;
+  border: 1px solid var(--border, rgba(255,255,255,.18));
+  background: var(--glass, rgba(255,255,255,.06)); color: var(--text-1, inherit);
+  font: inherit; font-size: .92rem; font-weight: 600;
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.intern-chip:hover { transform: translateY(-1px); }
+.intern-chip.is-active {
+  background: linear-gradient(135deg, rgba(255,183,71,.92), rgba(255,122,89,.92));
+  color: #1a1206; border-color: transparent;
+}
+.intern-count { color: var(--text-2); margin: .6rem 0 0; font-size: .95rem; }
+.intern-safety {
+  margin-top: .8rem; padding: .9rem 1.1rem; border-radius: 16px;
+  border: 1px solid rgba(255,183,71,.35); background: rgba(255,183,71,.08);
+  color: var(--text-1, inherit);
+}
+.intern-grid { align-items: stretch; }
+.intern-card { display: flex; flex-direction: column; gap: .35rem; }
+.intern-card[hidden], .intern-city[hidden] { display: none !important; }
+.intern-kicker {
+  text-transform: uppercase; letter-spacing: .08em; font-size: .78rem;
+  font-weight: 700; color: var(--accent, #ffb747); margin: 0;
+}
+.intern-card h3 { margin: .15rem 0; }
+.intern-meta { color: var(--text-2); margin: 0; }
+.intern-stipend, .intern-deadline { margin: 0; }
+.intern-skills { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0; }
+.intern-skills span {
+  font-size: .8rem; padding: .22rem .6rem; border-radius: 999px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  background: rgba(255,255,255,.05);
+}
+.intern-apply { margin-top: auto; padding-top: .7rem; display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.intern-source { color: var(--text-2); font-size: .85rem; }
+.intern-next { margin-top: 1.2rem; color: var(--text-2); }
+
+/* Home promotion */
+.intern-promo { position: relative; }
+.intern-picks {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem; margin-top: 1.4rem;
+}
+.intern-pick {
+  display: flex; flex-direction: column; gap: .3rem; padding: 1.15rem 1.2rem;
+  border-radius: 20px; text-decoration: none; color: inherit;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  background: var(--glass, rgba(255,255,255,.06));
+  backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.intern-pick:hover { transform: translateY(-3px); border-color: rgba(255,183,71,.55); }
+.intern-pick small {
+  text-transform: uppercase; letter-spacing: .08em; font-size: .75rem;
+  font-weight: 700; color: var(--accent, #ffb747);
+}
+.intern-pick b { font-size: 1.15rem; }
+.intern-pick span { color: var(--text-2); }
+.intern-pick .go { color: var(--accent, #ffb747); font-weight: 700; margin-top: auto; padding-top: .5rem; }
+.intern-promo-cta { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.intern-promo-note { color: var(--text-2); font-size: .92rem; }
