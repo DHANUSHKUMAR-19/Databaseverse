@@ -66,14 +66,14 @@ export async function restoreSuite(t) {
     /* Theme changer */
     const btn = d.querySelector('.dv-theme-btn');
     t.ok(btn, 'theme button in nav');
-    t.eq(d.documentElement.getAttribute('data-dv-theme'), 'obsidian', 'default theme Obsidian');
+    t.eq(d.documentElement.getAttribute('data-dv-theme'), 'nebula', 'default theme Nebula Live');
     fire(btn, 'click', w);
     const menu = d.querySelector('.dv-theme-menu');
     t.eq(menu.hidden, false, 'theme menu opens on click');
-    t.eq(d.querySelectorAll('.dv-theme-opt').length, 4, 'four themes offered');
+    t.eq(d.querySelectorAll('.dv-theme-opt').length, 5, 'five themes offered (Nebula Live first)');
     fire(d.querySelector('[data-theme="pearl"]'), 'click', w);
     t.eq(d.documentElement.getAttribute('data-dv-theme'), 'pearl', 'Pearl light theme applies');
-    t.eq(w.localStorage.getItem('dv-theme'), 'pearl', 'theme persists to localStorage');
+    t.eq(w.localStorage.getItem('dv-theme-v2'), 'pearl', 'theme persists to versioned localStorage key');
     t.includes(btn.textContent, 'Pearl', 'button label shows current theme');
     key(btn, 'ArrowDown', w);
     t.eq(menu.hidden, false, 'ArrowDown opens theme menu (keyboard)');
@@ -90,7 +90,7 @@ export async function restoreSuite(t) {
   });
 
   await t.section('restore-theme-seed', async () => {
-    const { document: d } = await bootPage('index', { seed: { 'dv-theme': 'ocean' } });
+    const { document: d } = await bootPage('index', { seed: { 'dv-theme-v2': 'ocean' } });
     t.eq(d.documentElement.getAttribute('data-dv-theme'), 'lagoon', 'legacy ocean migrates to Lagoon');
   });
 

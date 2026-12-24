@@ -233,32 +233,37 @@ export async function copyShareText(text) {
 }
 
 /* ── Colour / theme changer ──────────────────────────────────────
-   Obsidian (Apple black, default) · Ember · Lagoon · Pearl (light).
-   Persisted in localStorage (guarded); first visit follows the OS
-   colour scheme. Legacy ids nebula/solar/ocean/mono migrate. Lives
-   in initNav so EVERY page gets it — main, hub and generated alike. */
+   Nebula Live (fancy animated cosmos, default since 24 Dec 2026) ·
+   Obsidian · Ember · Lagoon · Pearl (light). Persisted under the
+   versioned key dv-theme-v2 so a pre-Nebula saved Obsidian choice
+   does not hide the new default; the switcher can still go back.
+   Legacy ids solar/ocean/mono migrate. Lives in initNav so EVERY
+   page gets it — main, hub and generated alike. */
 export const DV_THEMES = [
+  { id: 'nebula',   name: 'Nebula Live', sub: 'Animated cosmos · fancy & alive', sw: 'conic-gradient(from 210deg,#c6f16d,#22d3ee,#8b5cf6,#ff4ecd,#c6f16d)' },
   { id: 'obsidian', name: 'Obsidian', sub: 'Apple black · chartreuse', sw: 'linear-gradient(145deg,#2c2c2e,#000 60%)' },
   { id: 'ember',    name: 'Ember',    sub: 'Warm orange & coral',      sw: 'linear-gradient(145deg,#ffd60a,#ff9f0a 55%,#ff453a)' },
   { id: 'lagoon',   name: 'Lagoon',   sub: 'Deep blue & cyan',         sw: 'linear-gradient(145deg,#64d2ff,#0a84ff 55%,#5e5ce6)' },
   { id: 'pearl',    name: 'Pearl',    sub: 'Light · Apple fog',        sw: 'linear-gradient(145deg,#fff,#e8e8ed)' },
 ];
-const THEME_ALIAS = { nebula: 'obsidian', solar: 'ember', ocean: 'lagoon', mono: 'pearl' };
+const THEME_ALIAS = { solar: 'ember', ocean: 'lagoon', mono: 'pearl' };
+export const DV_THEME_KEY = 'dv-theme-v2';
 export function currentTheme() {
   let saved = null;
-  try { saved = localStorage.getItem('dv-theme'); } catch { /* private mode */ }
+  try { saved = localStorage.getItem(DV_THEME_KEY); } catch { /* private mode */ }
   saved = THEME_ALIAS[saved] || saved;
   if (DV_THEMES.some(t => t.id === saved)) return saved;
-  /* Dark by default (Obsidian) — Pearl white mode is opt-in via the
-     theme pill, never a surprise from the OS scheme. */
-  return 'obsidian';
+  /* Nebula Live by default. The old unversioned 'dv-theme' key is
+     deliberately ignored once, so everyone actually sees the new
+     fancy theme; choosing any theme in the pill saves to v2. */
+  return 'nebula';
 }
 export function applyTheme(id) {
   const theme = DV_THEMES.find(t => t.id === (THEME_ALIAS[id] || id)) || DV_THEMES[0];
   document.documentElement.setAttribute('data-dv-theme', theme.id);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme.id === 'pearl' ? '#f5f5f7' : '#050607');
-  try { localStorage.setItem('dv-theme', theme.id); } catch { /* private mode */ }
+  if (meta) meta.setAttribute('content', theme.id === 'pearl' ? '#f5f5f7' : theme.id === 'nebula' ? '#150a38' : '#050607');
+  try { localStorage.setItem(DV_THEME_KEY, theme.id); localStorage.setItem('dv-theme', theme.id); } catch { /* private mode */ }
   document.querySelectorAll('.dv-theme-btn').forEach(btn => {
     const name = btn.querySelector('.dv-theme-name');
     if (name) name.textContent = theme.name;
@@ -282,7 +287,7 @@ export function initTheme() {
     wrap.className = 'dv-theme-wrap';
     wrap.innerHTML = `
     <button type="button" class="dv-theme-btn" aria-haspopup="menu" aria-expanded="false">
-      <span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Obsidian</span><span aria-hidden="true">▾</span>
+      <span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Nebula Live</span><span aria-hidden="true">▾</span>
     </button>`;
     navRight.insertBefore(wrap, navRight.firstChild);
   }
