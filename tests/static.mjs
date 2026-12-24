@@ -78,7 +78,7 @@ export async function staticSuite(t) {
       const missingAssets = [...d.querySelectorAll('link[rel="stylesheet"][href], script[src]')]
         .map(el => el.getAttribute('href') || el.getAttribute('src'))
         .filter(h => h && !/^https?:/.test(h))
-        .filter(h => !fs.existsSync(path.join(ROOT, h.replace(/^\.\//, ''))));
+        .filter(h => !fs.existsSync(path.join(ROOT, h.split('?')[0].replace(/^\.\//, ''))));
       t.eq(missingAssets.length, 0, `${p}: local CSS/JS assets exist`, missingAssets.join(','));
     }
 

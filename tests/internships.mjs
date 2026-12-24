@@ -114,8 +114,8 @@ export async function internshipsSuite(t) {
     /* Flash announcement bar: static on key pages, injected site-wide */
     for (const [name, page] of [['home', index], ['internships', html], ['careers', careers]]) {
       t.includes(page, 'class="dv-flash"', `${name}: static flash bar in HTML`);
-      t.includes(page, 'Internships starting Jan–Feb 2027 are open', `${name}: flash copy`);
-      t.includes(page, 'Apply for Internships', `${name}: flash internships CTA`);
+      t.includes(page, 'Internships Jan–Feb 2027 open', `${name}: flash copy`);
+      t.includes(page, 'Apply →', `${name}: flash internships CTA`);
       t.ok(page.indexOf('dv-flash') < page.indexOf('site-nav'), `${name}: flash bar above nav`);
     }
     const navJs = read('js/nav.js');
@@ -157,5 +157,32 @@ export async function internshipsSuite(t) {
     t.eq(new Set(metas).size, metas.length, 'seo: key page meta descriptions unique');
     t.includes(read('sitemap.xml'), '<loc>https://databaseverse.com/internships</loc><lastmod>2026-12-24</lastmod>',
       'sitemap: internships lastmod updated');
+    /* Flash bar v2: static everywhere, solid, cache-busted, nav offset wins */
+    const { readdirSync } = await import('node:fs');
+    const htmlFiles = [];
+    const walk = (dir) => { for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules') continue;
+      const fp = dir + '/' + e.name;
+      if (e.isDirectory()) walk(fp); else if (e.name.endsWith('.html')) htmlFiles.push(fp); } };
+    walk('.');
+    const realPages = htmlFiles.filter(f => !/(head|nav|footer)\.html$/.test(f));
+    t.ok(realPages.every(f => read(f).includes('class="dv-flash"')),
+      'flash: static bar in every page HTML', `${realPages.length} pages`);
+    t.ok(realPages.every(f => read(f).includes('base.css?v=20261224c')),
+      'flash: base.css cache-busted everywhere');
+    t.includes(baseCss, 'body.dv-flash-on .site-nav{top:calc(var(--flash-h) + 10px)',
+      'flash: nav offset beats floating-nav CSS');
+    t.includes(baseCss, 'background:linear-gradient(100deg,#c6f16d',
+      'flash: solid high-contrast background');
+    t.includes(navJs, 'dv-flash-dismissed-v2', 'flash: dismiss key versioned');
+    /* Indexing: no noindex on key pages, robots, IndexNow, feed */
+    for (const f of keyPages) t.ok(!read(f).includes('noindex'), `seo: no noindex on ${f}`);
+    t.includes(read('robots.txt'), 'Sitemap: https://databaseverse.com/sitemap.xml', 'robots: sitemap declared');
+    t.ok(!/^Disallow:\s*\/$/m.test(read('robots.txt')), 'robots: site not disallowed');
+    const keyFiles = readdirSync('.').filter(f => /^[a-f0-9]{32}\.txt$/.test(f));
+    t.eq(keyFiles.length, 1, 'indexnow: key file at root');
+    t.eq(read(keyFiles[0]).trim(), keyFiles[0].replace('.txt',''), 'indexnow: key file content matches');
+    t.includes(read('feed.xml'), 'DatabaseVerse — Internships', 'feed: atom feed present');
+    t.includes(index, 'application/atom+xml', 'feed: discovery link on home');
   });
 }
