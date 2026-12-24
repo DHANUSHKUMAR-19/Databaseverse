@@ -322,3 +322,27 @@ body::before {
   .site-footer { flex-direction:column; align-items:flex-start; }
   .stats-strip { gap:var(--s-8); }
 }
+
+/* ── Flash announcement bar (Internships & Jobs) ── */
+:root{--flash-h:0px}
+body.dv-flash-on{--flash-h:44px}
+.site-nav{top:var(--flash-h);transition:top .25s ease}
+body.dv-flash-on .page-wrap{padding-top:calc(var(--nav-h) + var(--flash-h) + 26px)}
+.dv-flash{position:fixed;top:0;left:0;right:0;height:44px;z-index:210;display:flex;align-items:center;justify-content:center;gap:.7rem;padding:0 2.6rem 0 1rem;font-size:.86rem;color:var(--text);background:linear-gradient(100deg,rgba(198,241,109,.20),rgba(125,232,252,.16),rgba(255,179,199,.14),rgba(198,241,109,.20));background-size:220% 100%;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--border-amb);animation:dv-flash-shimmer 7s linear infinite}
+@keyframes dv-flash-shimmer{to{background-position:220% 0}}
+.dv-flash-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;animation:dv-flash-pulse 1.8s ease-in-out infinite}
+@keyframes dv-flash-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+.dv-flash-msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease}
+.dv-flash-msg.dv-flash-fade{opacity:0}
+.dv-flash-links{display:flex;gap:.45rem;flex-shrink:0}
+.dv-flash-links a{color:var(--bg);background:var(--amber);font-weight:800;text-decoration:none;padding:.28rem .8rem;border-radius:999px;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease}
+.dv-flash-links a:last-child{background:transparent;color:var(--text);border:1px solid var(--border-2)}
+.dv-flash-links a:hover{transform:translateY(-1px);box-shadow:var(--shadow-amb)}
+.dv-flash-close{position:absolute;right:.55rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-2);font-size:.85rem;cursor:pointer;padding:.35rem;line-height:1}
+.dv-flash-close:hover{color:var(--text)}
+.nav-top .nav-new::after{content:'NEW'}.nav-top .nav-new{display:inline-block;margin-left:.35rem;padding:.05rem .42rem;border-radius:999px;background:var(--amber);color:var(--bg);font-size:.58rem;font-weight:900;letter-spacing:.06em;vertical-align:2px}
+@media(max-width:640px){body.dv-flash-on{--flash-h:44px}.dv-flash{font-size:.78rem;gap:.45rem;padding-left:.6rem}.dv-flash-sub{display:none}.dv-flash-links a{padding:.24rem .6rem}}
+@media(prefers-reduced-motion:reduce){.dv-flash,.dv-flash-dot{animation:none}.dv-flash-msg{transition:none}}
+html[data-dv-theme="pearl"] .dv-flash,html[data-dv-theme="mono"] .dv-flash{color:#1d1d1f;background:linear-gradient(100deg,rgba(198,241,109,.45),rgba(125,232,252,.35),rgba(255,179,199,.30),rgba(198,241,109,.45));background-size:220% 100%}
+html[data-dv-theme="pearl"] .dv-flash-links a:last-child,html[data-dv-theme="mono"] .dv-flash-links a:last-child{color:#1d1d1f;border-color:rgba(0,0,0,.18)}
+html[data-dv-theme="pearl"] .dv-flash-close,html[data-dv-theme="mono"] .dv-flash-close{color:#515154}
