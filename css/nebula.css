@@ -1,0 +1,345 @@
+/* ═══════════════════════════════════════════════════════════════════
+   NEBULA LIVE (24 Dec 2026) — the fancy, alive default theme.
+   Loaded LAST on every page, scoped to html[data-dv-theme="nebula"]
+   so Obsidian / Ember / Lagoon / Pearl keep their exact old look.
+   Deep indigo-violet cosmos (never flat black), aurora mesh flowing
+   behind EVERY page, gradient-bordered glass, vivid accent system,
+   shimmering dividers, pulsing live dots. Pure CSS, GPU-friendly
+   (transform/opacity/background-position only), reduced-motion safe.
+   ═══════════════════════════════════════════════════════════════════ */
+
+html[data-dv-theme="nebula"]{
+  /* ── Cosmic base + vivid accent system ── */
+  --bg:#0d0621; --bg-1:#140a33; --bg-2:#1b0f42; --bg-3:#241457; --bg-4:#2e1a6b; --bg-5:#3a2384;
+  --neb-violet:#8b5cf6; --neb-magenta:#ff4ecd; --neb-cyan:#22d3ee; --neb-lime:#c6f16d; --neb-amber:#ffb340;
+  --neb-grad:linear-gradient(100deg,#c6f16d,#22d3ee 34%,#8b5cf6 68%,#ff4ecd);
+  --neb-grad-soft:linear-gradient(140deg,rgba(198,241,109,.16),rgba(34,211,238,.12) 38%,rgba(139,92,246,.18) 72%,rgba(255,78,205,.14));
+  --amber:#c6f16d; --amber-dim:#a8d94e; --amber-pale:rgba(198,241,109,.16); --amber-glow:rgba(198,241,109,.28);
+  --teal:#22d3ee; --teal-dim:#38bdf8; --teal-pale:rgba(34,211,238,.14);
+  --lime:#c6f16d; --coral:#ff6b9d; --ice:#7de8fc; --pearl:#f6f3ff;
+  --purple:#c084fc; --purple-pale:rgba(192,132,252,.16);
+  --blue:#7dd3fc; --blue-pale:rgba(125,211,252,.14);
+  --pink:#ff8fd6; --pink-pale:rgba(255,143,214,.14);
+  --cat-sql:#c6f16d; --cat-nosql:#ff6b9d; --cat-graph:#ffd166; --cat-vector:#22d3ee;
+  --cat-timeseries:#ff8a5c; --cat-newsql:#5eead4; --cat-embedded:#ffb340;
+  --text:#f6f3ff; --text-2:#d6cdf5; --text-3:#b3a6e3; --text-4:#7c6fb8;
+  --border:rgba(167,139,250,.18); --border-2:rgba(167,139,250,.30); --border-amb:rgba(198,241,109,.42);
+  --dv-signal:#c6f16d; --dv-signal-ink:#14102b;
+  --glass-regular:rgba(30,16,74,.66); --glass-clear:rgba(139,92,246,.14);
+  --glass-edge:rgba(196,181,253,.34);
+  --glass-spec:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,78,205,.10);
+  --glass-shadow:0 22px 60px rgba(5,0,30,.62),0 0 44px rgba(139,92,246,.20);
+  --shadow-sm:0 2px 10px rgba(5,0,30,.5); --shadow-md:0 10px 34px rgba(5,0,30,.58);
+  --shadow-lg:0 18px 54px rgba(5,0,30,.66); --shadow-amb:0 0 40px rgba(198,241,109,.22);
+  --ap-black:#0d0621; --ap-gray-dark:#c4b5fd;
+  scrollbar-color:#6d4bd8 #140a33;
+}
+html[data-dv-theme="nebula"] ::selection{background:#8b5cf6;color:#fff}
+html[data-dv-theme="nebula"] :focus-visible{outline-color:#22d3ee}
+
+/* ── The living cosmos behind every page ────────────────────────── */
+html[data-dv-theme="nebula"] body{
+  background:
+    radial-gradient(1100px 640px at 12% -6%,rgba(139,92,246,.34),transparent 62%),
+    radial-gradient(950px 600px at 92% 4%,rgba(34,211,238,.20),transparent 60%),
+    radial-gradient(900px 700px at 78% 96%,rgba(255,78,205,.16),transparent 62%),
+    radial-gradient(760px 560px at 6% 88%,rgba(198,241,109,.10),transparent 60%),
+    linear-gradient(180deg,#150a38 0%,#0d0621 34%,#100830 68%,#0a0520 100%);
+  color:var(--text);position:relative;isolation:isolate;
+}
+/* Flowing aurora mesh — fixed, slow, GPU transform only */
+html[data-dv-theme="nebula"] body::before{
+  content:"";position:fixed;inset:-22% -12%;z-index:-2;pointer-events:none;display:block;
+  background:
+    radial-gradient(38% 30% at 18% 22%,rgba(198,241,109,.20),transparent 70%),
+    radial-gradient(42% 34% at 82% 16%,rgba(34,211,238,.26),transparent 70%),
+    radial-gradient(44% 38% at 70% 82%,rgba(255,78,205,.22),transparent 72%),
+    radial-gradient(40% 34% at 26% 86%,rgba(139,92,246,.30),transparent 72%);
+  filter:blur(46px) saturate(165%);
+  animation:nebAurora 22s ease-in-out infinite alternate;
+}
+@keyframes nebAurora{
+  0%{transform:translate3d(-2%,-1%,0) scale(1) rotate(0deg);opacity:.82}
+  50%{transform:translate3d(2%,2.4%,0) scale(1.09) rotate(2.4deg);opacity:1}
+  100%{transform:translate3d(-1%,3%,0) scale(1.05) rotate(-2deg);opacity:.9}
+}
+/* Twinkling starfield + fine grain */
+html[data-dv-theme="nebula"] body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.85;
+  background-image:
+    radial-gradient(1.6px 1.6px at 6% 14%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 18% 62%,#c4b5fd 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 31% 8%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 44% 78%,#a5f3fc 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 57% 26%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 68% 88%,#fbcfe8 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 79% 12%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 52%,#d9f99d 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 95% 34%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 12% 90%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 50% 46%,#e9d5ff 50%,transparent 51%),
+    radial-gradient(1.1px 1.1px at 36% 38%,#fff 50%,transparent 51%);
+  animation:nebTwinkle 5.2s ease-in-out infinite alternate;
+}
+@keyframes nebTwinkle{from{opacity:.42}to{opacity:.95}}
+/* Pause the cosmos when verse3d JS reports hidden tab / off-screen */
+html[data-dv-theme="nebula"].dv3d-paused body::before,
+html[data-dv-theme="nebula"].dv3d-paused body::after{animation-play-state:paused}
+
+/* ── Flash bar: same unmissable energy, Nebula palette ──────────── */
+html[data-dv-theme="nebula"] .dv-flash{
+  background:linear-gradient(100deg,#c6f16d,#22d3ee 32%,#8b5cf6 66%,#ff4ecd);
+  background-size:240% 100%;color:#150a38;border-bottom:1px solid rgba(255,255,255,.35);
+  box-shadow:0 8px 34px rgba(139,92,246,.45);
+}
+html[data-dv-theme="nebula"] .dv-flash-dot{background:#150a38;box-shadow:0 0 0 4px rgba(21,10,56,.18)}
+html[data-dv-theme="nebula"] .dv-flash-links a{background:#150a38;color:#eaffc9;box-shadow:0 6px 20px rgba(21,10,56,.4)}
+html[data-dv-theme="nebula"] .dv-flash-links a:last-child{background:rgba(255,255,255,.92);color:#3b1470;border-color:rgba(255,255,255,.6)}
+html[data-dv-theme="nebula"] .dv-flash-close{color:#150a38}
+html[data-dv-theme="nebula"] .nav-top .nav-new{background:var(--neb-grad);background-size:200% 100%;
+  color:#150a38;animation:nebSlide 4s linear infinite}
+@keyframes nebSlide{to{background-position:200% 0}}
+
+/* ── Nav: glowing gradient-rimmed glass capsule ─────────────────── */
+html[data-dv-theme="nebula"] .site-nav{
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(139,92,246,.06)),rgba(26,13,66,.72);
+  border:1px solid rgba(196,181,253,.38);
+  box-shadow:var(--glass-spec),0 22px 60px rgba(5,0,30,.6),0 0 34px rgba(139,92,246,.34),0 0 14px rgba(34,211,238,.16);
+}
+html[data-dv-theme="nebula"] .site-nav.glass-scrolled{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(139,92,246,.05)),rgba(20,10,54,.86)}
+html[data-dv-theme="nebula"] .logo-icon{
+  background:conic-gradient(from 210deg,#c6f16d,#22d3ee,#8b5cf6,#ff4ecd,#c6f16d);
+  color:#150a38;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 20px rgba(139,92,246,.65),0 4px 16px rgba(34,211,238,.35);
+}
+html[data-dv-theme="nebula"] .logo-text-main{color:#fff}
+html[data-dv-theme="nebula"] .logo-text-dim{
+  background:var(--neb-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:nebSlide 6s linear infinite}
+html[data-dv-theme="nebula"] .nav-top{color:#ece7ff}
+html[data-dv-theme="nebula"] .nav-top:hover,html[data-dv-theme="nebula"] .nav-top:focus-visible{
+  background:rgba(167,139,250,.20);color:#fff;box-shadow:inset 0 0 0 1px rgba(196,181,253,.28)}
+html[data-dv-theme="nebula"] .nav-top.active{
+  background:var(--neb-grad);background-size:220% 100%;color:#150a38;font-weight:700;
+  animation:nebSlide 6s linear infinite;box-shadow:0 6px 22px rgba(139,92,246,.5)}
+html[data-dv-theme="nebula"] .nav-caret{color:#c4b5fd}
+html[data-dv-theme="nebula"] .subnav{
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(139,92,246,.07)),rgba(24,12,62,.92);
+  border:1px solid rgba(196,181,253,.36);
+  box-shadow:var(--glass-spec),0 40px 100px rgba(5,0,30,.68),0 0 40px rgba(139,92,246,.30)}
+html[data-dv-theme="nebula"] .subnav b{color:#fff}
+html[data-dv-theme="nebula"] .subnav span{color:#c9bdf2}
+html[data-dv-theme="nebula"] .subnav a:hover,html[data-dv-theme="nebula"] .subnav a:focus-visible{
+  background:linear-gradient(120deg,rgba(198,241,109,.14),rgba(34,211,238,.12),rgba(255,78,205,.12))}
+html[data-dv-theme="nebula"] .nav-pill{
+  background:var(--neb-grad);background-size:220% 100%;color:#150a38;font-weight:800;
+  animation:nebSlide 5s linear infinite;box-shadow:0 8px 28px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-dv-theme="nebula"] .nav-search-btn,html[data-dv-theme="nebula"] .dv-theme-btn,
+html[data-dv-theme="nebula"] .nav-toggle{
+  background:rgba(139,92,246,.18);border-color:rgba(196,181,253,.4);color:#f3efff}
+html[data-dv-theme="nebula"] .dv-theme-dot{
+  background:conic-gradient(from 210deg,#c6f16d,#22d3ee,#8b5cf6,#ff4ecd,#c6f16d);
+  box-shadow:0 0 14px rgba(255,78,205,.7)}
+html[data-dv-theme="nebula"] .dv-theme-menu{
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(139,92,246,.08)),rgba(24,12,62,.95);
+  border-color:rgba(196,181,253,.38);box-shadow:var(--glass-spec),0 40px 100px rgba(5,0,30,.7),0 0 36px rgba(139,92,246,.3)}
+@media(max-width:1180px){
+  html[data-dv-theme="nebula"] .nav-links{
+    background:linear-gradient(180deg,rgba(139,92,246,.16),rgba(20,10,54,.06)),rgba(18,9,48,.97);
+    border-color:rgba(196,181,253,.36)}
+  html[data-dv-theme="nebula"] .subnav{background:none;border:0;box-shadow:none}
+}
+
+/* ── Headlines, eyebrows, gradient accents ──────────────────────── */
+html[data-dv-theme="nebula"] h1,html[data-dv-theme="nebula"] h2,
+html[data-dv-theme="nebula"] h3{color:#fbf9ff}
+html[data-dv-theme="nebula"] .flag-hero h1 em,html[data-dv-theme="nebula"] .calm-head h2 em,
+html[data-dv-theme="nebula"] .page-hero h1 em,html[data-dv-theme="nebula"] .gen-wrap h1 em{
+  background:var(--neb-grad);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:nebSlide 5.5s linear infinite;
+  filter:drop-shadow(0 0 22px rgba(139,92,246,.35))}
+html[data-dv-theme="nebula"] .section-label,html[data-dv-theme="nebula"] .flag-eyebrow,
+html[data-dv-theme="nebula"] .pv-kicker,html[data-dv-theme="nebula"] .intern-kicker,
+html[data-dv-theme="nebula"] .trend-kicker,html[data-dv-theme="nebula"] .crumb{
+  color:#a5f3fc;text-shadow:0 0 16px rgba(34,211,238,.45)}
+html[data-dv-theme="nebula"] .section-label::after{
+  content:"";display:block;height:2px;margin-top:.55rem;border-radius:2px;max-width:190px;
+  background:var(--neb-grad);background-size:240% 100%;animation:nebSlide 4.5s linear infinite;
+  box-shadow:0 0 14px rgba(139,92,246,.55)}
+html[data-dv-theme="nebula"] a{color:#9be7ff}
+html[data-dv-theme="nebula"] a:hover{color:#d9f99d}
+html[data-dv-theme="nebula"] .lede,html[data-dv-theme="nebula"] .section-sub,
+html[data-dv-theme="nebula"] .gen-lede,html[data-dv-theme="nebula"] .flag-hero-sub{color:#d9d0f7}
+html[data-dv-theme="nebula"] p{color:inherit}
+
+/* Shimmering section dividers */
+html[data-dv-theme="nebula"] .calm-section,html[data-dv-theme="nebula"] .pv-section,
+html[data-dv-theme="nebula"] .gen-section{position:relative}
+html[data-dv-theme="nebula"] .calm-section::before,html[data-dv-theme="nebula"] .pv-section::before{
+  content:"";position:absolute;top:0;left:4%;right:4%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(198,241,109,.5),rgba(34,211,238,.65),rgba(139,92,246,.65),rgba(255,78,205,.5),transparent);
+  background-size:220% 100%;animation:nebSlide 7s linear infinite;opacity:.75}
+
+/* ── Cards: tinted glass, gradient rim, inner glow ──────────────── */
+html[data-dv-theme="nebula"] .pv-card,html[data-dv-theme="nebula"] .trend-card,
+html[data-dv-theme="nebula"] .explore-tile,html[data-dv-theme="nebula"] .pillar,
+html[data-dv-theme="nebula"] .hero-pathway,html[data-dv-theme="nebula"] .intern-card,
+html[data-dv-theme="nebula"] .intern-pick,html[data-dv-theme="nebula"] .job-card,
+html[data-dv-theme="nebula"] .career-card,html[data-dv-theme="nebula"] .db-card,
+html[data-dv-theme="nebula"] .gen-card,html[data-dv-theme="nebula"] .gen-index-card,
+html[data-dv-theme="nebula"] .tool-card,html[data-dv-theme="nebula"] .radar-card,
+html[data-dv-theme="nebula"] .today-card,html[data-dv-theme="nebula"] .de-node,
+html[data-dv-theme="nebula"] .de-path li,html[data-dv-theme="nebula"] .world-card,
+html[data-dv-theme="nebula"] .guide-card,html[data-dv-theme="nebula"] .bench-card,
+html[data-dv-theme="nebula"] .lab-card,html[data-dv-theme="nebula"] .quiz-card,
+html[data-dv-theme="nebula"] .flash-card,html[data-dv-theme="nebula"] .daily-card,
+html[data-dv-theme="nebula"] .xp-card,html[data-dv-theme="nebula"] .journey-card,
+html[data-dv-theme="nebula"] .uc-card,html[data-dv-theme="nebula"] .iqa-card,
+html[data-dv-theme="nebula"] .migration-card,html[data-dv-theme="nebula"] .pg-info-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(139,92,246,.07) 46%,rgba(34,211,238,.05)),
+             rgba(24,13,62,.58);
+  border:1px solid rgba(167,139,250,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 34px rgba(139,92,246,.10),
+             0 22px 54px rgba(5,0,30,.52);
+  color:var(--text);
+}
+html[data-dv-theme="nebula"] .pv-card:hover,html[data-dv-theme="nebula"] .trend-card:hover,
+html[data-dv-theme="nebula"] .explore-tile:hover,html[data-dv-theme="nebula"] .pillar:hover,
+html[data-dv-theme="nebula"] .hero-pathway:hover,html[data-dv-theme="nebula"] .intern-card:hover,
+html[data-dv-theme="nebula"] .job-card:hover,html[data-dv-theme="nebula"] .db-card:hover,
+html[data-dv-theme="nebula"] .tool-card:hover,html[data-dv-theme="nebula"] .radar-card:hover,
+html[data-dv-theme="nebula"] .gen-index-card:hover,html[data-dv-theme="nebula"] .world-card:hover{
+  border-color:rgba(34,211,238,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 44px rgba(139,92,246,.16),
+             0 30px 74px rgba(5,0,30,.6),0 0 34px rgba(139,92,246,.38),0 0 16px rgba(34,211,238,.22);
+}
+html[data-dv-theme="nebula"] .explore-tile.featured,html[data-dv-theme="nebula"] .hero-pathway:first-child{
+  background:var(--neb-grad-soft),rgba(24,13,62,.62);border-color:rgba(198,241,109,.45)}
+html[data-dv-theme="nebula"] .flag-demo,html[data-dv-theme="nebula"] .hero-deck,
+html[data-dv-theme="nebula"] .newsletter-strip,html[data-dv-theme="nebula"] .gs-panel,
+html[data-dv-theme="nebula"] .gs-box{
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(139,92,246,.08) 50%,rgba(255,78,205,.06)),
+             rgba(22,11,58,.66);
+  border:1px solid rgba(196,181,253,.36);
+  box-shadow:var(--glass-spec),0 44px 110px rgba(5,0,30,.64),0 0 54px rgba(139,92,246,.32)}
+
+/* ── Buttons: vivid gradient + shine sweep ──────────────────────── */
+html[data-dv-theme="nebula"] .btn-amber,html[data-dv-theme="nebula"] .btn-intern,
+html[data-dv-theme="nebula"] .intern-apply,html[data-dv-theme="nebula"] .btn-teal{
+  position:relative;overflow:hidden;background:var(--neb-grad);background-size:240% 100%;
+  color:#150a38!important;font-weight:800;border:0;
+  animation:nebSlide 5s linear infinite;
+  box-shadow:0 14px 40px rgba(139,92,246,.52),0 0 22px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-dv-theme="nebula"] .btn-amber::after,html[data-dv-theme="nebula"] .btn-intern::after,
+html[data-dv-theme="nebula"] .intern-apply::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);
+  transform:translateX(-130%);animation:nebShine 3.8s ease-in-out infinite}
+@keyframes nebShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+html[data-dv-theme="nebula"] .btn-ghost{
+  background:rgba(139,92,246,.14);border:1px solid rgba(196,181,253,.42);color:#f3efff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(5,0,30,.4)}
+html[data-dv-theme="nebula"] .btn-ghost:hover{
+  background:rgba(139,92,246,.26);border-color:rgba(34,211,238,.6);color:#fff;
+  box-shadow:0 0 26px rgba(139,92,246,.45)}
+html[data-dv-theme="nebula"] .chip,html[data-dv-theme="nebula"] .cat-pill,
+html[data-dv-theme="nebula"] .flag-chip,html[data-dv-theme="nebula"] .intern-chip{
+  background:rgba(139,92,246,.18);border:1px solid rgba(196,181,253,.36);color:#ece7ff}
+
+/* ── Live indicators + ticker ───────────────────────────────────── */
+html[data-dv-theme="nebula"] .hero-live-pill{
+  background:linear-gradient(120deg,rgba(198,241,109,.18),rgba(34,211,238,.14),rgba(255,78,205,.14)),rgba(24,13,62,.72);
+  border:1px solid rgba(198,241,109,.5);color:#f3ffe0;
+  box-shadow:0 0 30px rgba(198,241,109,.22),0 14px 40px rgba(5,0,30,.5)}
+html[data-dv-theme="nebula"] .hero-live-pill i,html[data-dv-theme="nebula"] .trend-kicker i{
+  background:#a3e635;box-shadow:0 0 0 0 rgba(163,230,53,.55);animation:nebLive 1.9s ease-out infinite}
+@keyframes nebLive{0%{box-shadow:0 0 0 0 rgba(163,230,53,.55)}70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+html[data-dv-theme="nebula"] .ticker{
+  background:linear-gradient(90deg,rgba(198,241,109,.10),rgba(34,211,238,.10),rgba(139,92,246,.14),rgba(255,78,205,.10));
+  border-block:1px solid rgba(167,139,250,.34);color:#ece7ff}
+html[data-dv-theme="nebula"] .hero-stat b{
+  background:var(--neb-grad);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:nebSlide 6s linear infinite}
+html[data-dv-theme="nebula"] .hero-stats{border-top-color:rgba(167,139,250,.34)}
+
+/* ── Hero scene + Verse Map in Nebula palette ───────────────────── */
+html[data-dv-theme="nebula"] .dv3d-aurora{
+  background:
+    radial-gradient(42% 34% at 16% 18%,rgba(198,241,109,.30),transparent 70%),
+    radial-gradient(46% 38% at 84% 12%,rgba(34,211,238,.36),transparent 70%),
+    radial-gradient(44% 44% at 72% 88%,rgba(255,78,205,.30),transparent 72%),
+    radial-gradient(40% 34% at 24% 92%,rgba(139,92,246,.38),transparent 70%);
+  filter:blur(26px) saturate(175%)}
+html[data-dv-theme="nebula"] .dv3d-orbit{border-color:rgba(196,181,253,.34);
+  box-shadow:inset 0 0 70px rgba(139,92,246,.14),0 0 26px rgba(139,92,246,.14)}
+html[data-dv-theme="nebula"] .dv3d-orbit.o2{border-color:rgba(198,241,109,.4)}
+html[data-dv-theme="nebula"] .dv3d-orbit.o3{border-color:rgba(255,78,205,.42)}
+html[data-dv-theme="nebula"] .dv3d-core{
+  background:radial-gradient(circle at 34% 28%,#fbffe9,#c6f16d 34%,#22d3ee 62%,#8b5cf6 88%,#ff4ecd);
+  box-shadow:0 0 100px rgba(139,92,246,.7),0 0 170px rgba(34,211,238,.4),inset -12px -16px 30px rgba(20,5,60,.35)}
+html[data-dv-theme="nebula"] .dv3d-chip{
+  background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(139,92,246,.12));
+  border-color:rgba(196,181,253,.42);box-shadow:0 18px 46px rgba(5,0,30,.5),0 0 24px rgba(139,92,246,.3)}
+html[data-dv-theme="nebula"] .vm-stage{
+  background:radial-gradient(ellipse 72% 56% at 50% 45%,rgba(139,92,246,.26),transparent 66%),
+             radial-gradient(ellipse 50% 40% at 82% 18%,rgba(34,211,238,.16),transparent 65%),
+             radial-gradient(ellipse 46% 38% at 14% 86%,rgba(255,78,205,.14),transparent 65%),
+             rgba(18,9,48,.55);
+  border:1px solid rgba(167,139,250,.36);
+  box-shadow:inset 0 0 90px rgba(139,92,246,.16),0 34px 90px rgba(5,0,30,.58),0 0 44px rgba(139,92,246,.26)}
+html[data-dv-theme="nebula"] .vm-ball{box-shadow:0 0 38px color-mix(in srgb,var(--pc) 78%,transparent),
+  inset -9px -12px 20px rgba(10,0,40,.5),0 14px 30px rgba(5,0,30,.55)}
+html[data-dv-theme="nebula"] .vm-core{
+  background:radial-gradient(circle at 32% 28%,#fbffe9,#c6f16d 36%,#22d3ee 66%,#8b5cf6);
+  box-shadow:0 0 64px rgba(139,92,246,.65),0 0 30px rgba(198,241,109,.5)}
+html[data-dv-theme="nebula"] .galaxy-core{fill:#c6f16d;filter:drop-shadow(0 0 38px rgba(139,92,246,.85))}
+
+/* ── Forms, tables, code, footer, toast, Verse AI ───────────────── */
+html[data-dv-theme="nebula"] input,html[data-dv-theme="nebula"] select,
+html[data-dv-theme="nebula"] textarea{
+  background:rgba(18,9,48,.72);border:1px solid rgba(167,139,250,.38);color:#f6f3ff}
+html[data-dv-theme="nebula"] input::placeholder,html[data-dv-theme="nebula"] textarea::placeholder{color:#a99ad9}
+html[data-dv-theme="nebula"] input:focus,html[data-dv-theme="nebula"] select:focus,
+html[data-dv-theme="nebula"] textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.22),0 0 22px rgba(139,92,246,.35)}
+html[data-dv-theme="nebula"] table{border-color:rgba(167,139,250,.3)}
+html[data-dv-theme="nebula"] th{background:rgba(139,92,246,.22);color:#fff}
+html[data-dv-theme="nebula"] td{border-color:rgba(167,139,250,.2);color:#e6e0fb}
+html[data-dv-theme="nebula"] code,html[data-dv-theme="nebula"] pre{
+  background:rgba(13,6,38,.78);border-color:rgba(167,139,250,.3);color:#d9f99d}
+html[data-dv-theme="nebula"] .site-footer{
+  background:linear-gradient(180deg,rgba(139,92,246,.10),rgba(10,4,32,.72));
+  border-top:1px solid rgba(167,139,250,.34);color:#cfc4f5}
+html[data-dv-theme="nebula"] .site-footer a{color:#c9bdf2}
+html[data-dv-theme="nebula"] .site-footer a:hover{color:#d9f99d}
+html[data-dv-theme="nebula"] #toast{
+  background:linear-gradient(140deg,rgba(139,92,246,.34),rgba(24,13,62,.92));
+  border-color:rgba(196,181,253,.44);color:#fff;box-shadow:0 24px 60px rgba(5,0,30,.66),0 0 30px rgba(139,92,246,.4)}
+html[data-dv-theme="nebula"] .vai-launcher,html[data-dv-theme="nebula"] .vai-panel{
+  border-color:rgba(196,181,253,.42);box-shadow:0 26px 70px rgba(5,0,30,.66),0 0 36px rgba(139,92,246,.42)}
+
+html[data-dv-theme="nebula"] .dv-theme-name{white-space:nowrap}
+html[data-dv-theme="nebula"] .dv-theme-btn{flex:none}
+
+/* ── Mobile: same cosmos, zero overlap risk ─────────────────────── */
+@media(max-width:760px){
+  html[data-dv-theme="nebula"] body::before{inset:-14% -30%;filter:blur(38px) saturate(165%)}
+  html[data-dv-theme="nebula"] .section-label::after{max-width:140px}
+}
+@media(max-width:420px){
+  html[data-dv-theme="nebula"] .dv-flash{box-shadow:0 6px 24px rgba(139,92,246,.5)}
+}
+
+/* ── Reduced motion: static cosmos, still fancy ─────────────────── */
+@media(prefers-reduced-motion:reduce){
+  html[data-dv-theme="nebula"] body::before,html[data-dv-theme="nebula"] body::after,
+  html[data-dv-theme="nebula"] .logo-text-dim,html[data-dv-theme="nebula"] .nav-top.active,
+  html[data-dv-theme="nebula"] .nav-pill,html[data-dv-theme="nebula"] .nav-top .nav-new,
+  html[data-dv-theme="nebula"] .flag-hero h1 em,html[data-dv-theme="nebula"] .calm-head h2 em,
+  html[data-dv-theme="nebula"] .page-hero h1 em,html[data-dv-theme="nebula"] .section-label::after,
+  html[data-dv-theme="nebula"] .calm-section::before,html[data-dv-theme="nebula"] .pv-section::before,
+  html[data-dv-theme="nebula"] .btn-amber,html[data-dv-theme="nebula"] .btn-intern,
+  html[data-dv-theme="nebula"] .intern-apply,html[data-dv-theme="nebula"] .btn-teal,
+  html[data-dv-theme="nebula"] .hero-live-pill i,html[data-dv-theme="nebula"] .trend-kicker i,
+  html[data-dv-theme="nebula"] .hero-stat b{animation:none!important}
+  html[data-dv-theme="nebula"] .btn-amber::after,html[data-dv-theme="nebula"] .btn-intern::after,
+  html[data-dv-theme="nebula"] .intern-apply::after{display:none}
+}

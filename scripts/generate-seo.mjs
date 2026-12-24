@@ -362,7 +362,7 @@ function withToc(body) {
 /* ── Shared shell for generated pages (simplified nav/footer, flagship CSS) ── */
 function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bodyScripts = `<script type="module">import { initNav } from '../js/nav.js'; import { initVerseAi } from '../js/verse-ai.js'; initNav(); initVerseAi();</script>` }) {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-dv-theme="nebula">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -393,6 +393,7 @@ function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bo
   <link rel="stylesheet" href="../css/verse-ai.css" />
   <link rel="stylesheet" href="../css/restore.css?v=20261224d" />
   <link rel="stylesheet" href="../css/verse3d.css?v=20261224e" />
+  <link rel="stylesheet" href="../css/nebula.css?v=20261224f" />
   <script>
     /* Adobe Tags — dev on localhost, prod on databaseverse.com
        To switch: update the hostname check below or swap src values */
@@ -407,7 +408,7 @@ function shell({ title, desc, canonical, crumb, body, jsonLd, extraHead = '', bo
     })();
   </script>
   <script src="../js/glass.js" defer></script>
-  <meta name="theme-color" content="#050607" />
+  <meta name="theme-color" content="#150a38" />
 ${jsonLd ? `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n` : ''}  <link rel="alternate" type="application/atom+xml" title="DatabaseVerse Internships & Jobs" href="https://databaseverse.com/feed.xml" />
 </head>
 <body class="dv-flash-on">
@@ -482,7 +483,7 @@ ${jsonLd ? `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</scri
     </li>
   </ul>
   <div class="nav-right">
-    <span class="dv-theme-wrap"><button type="button" class="dv-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Colour theme: Obsidian. Activate to change theme." title="Theme: Obsidian — click to change"><span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Obsidian</span><span aria-hidden="true">&#9662;</span></button></span>
+    <span class="dv-theme-wrap"><button type="button" class="dv-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Colour theme: Nebula Live. Activate to change theme." title="Theme: Nebula Live — click to change"><span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Nebula Live</span><span aria-hidden="true">&#9662;</span></button></span>
     <a href="../playground.html" class="nav-pill">&#9654; Run Query</a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
   </div>

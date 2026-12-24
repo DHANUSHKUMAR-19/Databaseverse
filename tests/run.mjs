@@ -25,6 +25,7 @@ import { e2eSuite } from './e2e.mjs';
 import { internshipsSuite } from './internships.mjs';
 import { homeV2Suite } from './home-v2.mjs';
 import { verse3dSuite } from './verse3d.mjs';
+import { nebulaSuite } from './nebula.mjs';
 
 const started = Date.now();
 const t = createRunner();
@@ -50,6 +51,7 @@ await bundleSuite(t);
 await internshipsSuite(t);
 await homeV2Suite(t);
 await verse3dSuite(t);
+await nebulaSuite(t);
 await e2eSuite(t);
 
 const { fail } = t.summary();

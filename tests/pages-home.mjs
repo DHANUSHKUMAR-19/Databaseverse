@@ -54,11 +54,11 @@ export async function navSuite(t) {
     const themeBtn = $('.dv-theme-btn');
     t.ok(!!themeBtn, 'theme switcher injected into nav');
     if (themeBtn) {
-      t.includes(themeBtn.textContent, 'Obsidian', 'default theme label Obsidian');
+      t.includes(themeBtn.textContent, 'Nebula Live', 'default theme label Nebula Live');
       themeBtn.click();
       t.eq($('.dv-theme-menu').hidden, false, 'theme click opens menu');
       $('[data-theme="ember"]').click();
-      t.eq(w.localStorage.getItem('dv-theme'), 'ember', 'theme pick persists dv-theme=ember');
+      t.eq(w.localStorage.getItem('dv-theme-v2'), 'ember', 'theme pick persists dv-theme-v2=ember');
       t.eq(d.documentElement.getAttribute('data-dv-theme'), 'ember', 'data-dv-theme applied');
       t.includes(themeBtn.textContent, 'Ember', 'theme label updates to Ember');
       themeBtn.click(); $('[data-theme="pearl"]').click();
@@ -112,7 +112,7 @@ export async function navSuite(t) {
 
   /* theme persists across a fresh boot */
   await t.section('nav-theme-search', async () => {
-    const { document: d } = await bootPage('ai', { seed: { 'dv-theme': 'ocean' } });
+    const { document: d } = await bootPage('ai', { seed: { 'dv-theme-v2': 'ocean' } });
     t.eq(d.documentElement.getAttribute('data-dv-theme'), 'lagoon', 'saved legacy theme restored as Lagoon');
     t.includes(d.querySelector('.dv-theme-btn')?.textContent || '', 'Lagoon', 'restored theme label Lagoon');
   });
