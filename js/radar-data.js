@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-26",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-25",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -43,12 +47,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-40287v1",
+    "id": "arxiv-2612-41455v1",
     "date": "2026-12-24",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems",
+    "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -57,16 +61,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.40287v1"
+      "url": "https://arxiv.org/abs/2612.41455v1"
     }
   },
   {
-    "id": "arxiv-2612-40277v1",
+    "id": "arxiv-2612-41454v1",
     "date": "2026-12-24",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Improving Attacks on Agents with Adversarial Decision Support",
+    "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -75,16 +79,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.40277v1"
+      "url": "https://arxiv.org/abs/2612.41454v1"
     }
   },
   {
-    "id": "arxiv-2612-40269v1",
+    "id": "arxiv-2612-41447v1",
     "date": "2026-12-24",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments",
+    "title": "Strongly Language-Centric Causal World Models",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -93,16 +97,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.40269v1"
+      "url": "https://arxiv.org/abs/2612.41447v1"
     }
   },
   {
-    "id": "arxiv-2612-40264v1",
+    "id": "arxiv-2612-41437v1",
     "date": "2026-12-24",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools",
+    "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -111,16 +115,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.40264v1"
+      "url": "https://arxiv.org/abs/2612.41437v1"
     }
   },
   {
-    "id": "arxiv-2612-40254v1",
+    "id": "arxiv-2612-41435v1",
     "date": "2026-12-24",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding",
+    "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -129,7 +133,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.40254v1"
+      "url": "https://arxiv.org/abs/2612.41435v1"
     }
   },
   {
