@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-25",
-  "fetchedAt": "2026-12-25T03:46:56.990Z",
+  "lastUpdated": "2026-12-26",
+  "fetchedAt": "2026-12-26T03:46:51.497Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,102 +21,190 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-senior-product-engineer-germany-133291",
-    "title": "Senior Product Engineer (m/f/x)",
-    "company": "Makersite GmbH",
-    "location": "Remote job",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "Product",
-      "Remote"
-    ],
-    "posted": "2026-12-24",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-product-engineer-germany-133291"
-  },
-  {
-    "id": "arbeitnow-remote-lawyer-ai-expert-germany-25410",
-    "title": "Lawyer, AI Expert",
-    "company": "Weekday 1",
-    "location": "Germany",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "AI Training",
-      "Remote"
-    ],
-    "posted": "2026-12-24",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/weekday-1/remote-lawyer-ai-expert-germany-25410"
-  },
-  {
-    "id": "arbeitnow-remote-senior-architect-enterprise-agentic-automation-delivery-solution-process-",
-    "title": "Senior Architect, Enterprise Agentic Automation (Delivery, Solution & Process Re-Design)",
-    "company": "Camunda",
+    "id": "arbeitnow-remote-sr-data-platform-engineer-448429",
+    "title": "Sr Data Platform Engineer",
+    "company": "dataiku",
     "location": "Remote",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "Finance"
-    ],
-    "posted": "2026-12-24",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-architect-enterprise-agentic-automation-delivery-solution-process-re-design-247146"
-  },
-  {
-    "id": "arbeitnow-remote-ai-translation-quality-reviewer-french-italian-independent-contractor-fra",
-    "title": "AI Translation Quality Reviewer - French & Italian (Independent Contractor)",
-    "company": "Cloudfactory",
-    "location": "France",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "Information Technology and Services",
-      "Operations",
-      "Remote"
-    ],
-    "posted": "2026-12-24",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/cloudfactory/remote-ai-translation-quality-reviewer-french-italian-independent-contractor-france-356286"
-  },
-  {
-    "id": "arbeitnow-remote-platform-devops-sre-engineer-paris-322007",
-    "title": "Platform / DevOps / SRE Engineer",
-    "company": "European Dynamics",
-    "location": "Paris, France",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "Computer Software",
-      "PRD",
-      "Remote"
-    ],
-    "posted": "2026-12-24",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/european-dynamics/remote-platform-devops-sre-engineer-paris-322007"
-  },
-  {
-    "id": "arbeitnow-remote-data-engineer-paris-60367",
-    "title": "Data Engineer",
-    "company": "European Dynamics",
-    "location": "Paris, France",
     "workType": "Remote",
     "level": "Mid",
     "category": "Data",
     "tags": [
-      "Computer Software",
-      "PRD",
+      "Enterprise Data & Analytics"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/dataiku/remote-sr-data-platform-engineer-448429"
+  },
+  {
+    "id": "arbeitnow-remote-sr-data-platform-engineer-440338",
+    "title": "Sr Data Platform Engineer",
+    "company": "dataiku",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Data",
+    "tags": [
+      "Enterprise Data & Analytics"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/dataiku/remote-sr-data-platform-engineer-440338"
+  },
+  {
+    "id": "arbeitnow-senior-paid-social-manager-meta-ads-berlin-133294",
+    "title": "Senior Paid Social Manager – Meta Ads (m/w/d)",
+    "company": "frisk Media GmbH",
+    "location": "Berlin",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "Remote",
+      "Online Marketing"
+    ],
+    "posted": "2026-12-25",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/frisk-media-gmbh/senior-paid-social-manager-meta-ads-berlin-133294"
+  },
+  {
+    "id": "arbeitnow-remote-ai-solution-architect-nurnberg-mittelfranken-68916",
+    "title": "AI Solution Architect (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "Customer Cluster Environment",
+      "Transportation & Energy",
       "Remote"
     ],
-    "posted": "2026-12-24",
+    "posted": "2026-12-25",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/european-dynamics/remote-data-engineer-paris-60367"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-ai-solution-architect-nurnberg-mittelfranken-68916"
+  },
+  {
+    "id": "arbeitnow-remote-senior-oracle-data-engineer-karlsruhe-133997",
+    "title": "Senior Oracle Data Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Data",
+    "tags": [
+      "Customer Cluster Finance",
+      "Remote"
+    ],
+    "posted": "2026-12-25",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-oracle-data-engineer-karlsruhe-133997"
+  },
+  {
+    "id": "arbeitnow-devops-engineer-w-m-remote-134332",
+    "title": "DevOps Engineer W/M (remote) 🇪🇺",
+    "company": "Pennylane SAS",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "Tech"
+    ],
+    "posted": "2026-12-25",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/pennylane-sas/devops-engineer-w-m-remote-134332"
+  },
+  {
+    "id": "arbeitnow-remote-responsable-reseau-retail-f-h-paris-2452",
+    "title": "Responsable Réseau retail F/H",
+    "company": "RH Partners",
+    "location": "Poste à distance",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "Commerce et Vente",
+      "Remote"
+    ],
+    "posted": "2026-12-25",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/rh-partners/remote-responsable-reseau-retail-f-h-paris-2452"
+  },
+  {
+    "id": "arbeitnow-founder-associate-intern-ai-first-startup-zurich-432965",
+    "title": "Founder Associate Intern (AI-First Startup)",
+    "company": "HeyEla AI AG",
+    "location": "Zürich",
+    "workType": "Remote",
+    "level": "Entry",
+    "category": "AI/ML",
+    "tags": [
+      "Remote",
+      "Business Operations"
+    ],
+    "posted": "2026-12-25",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/heyela-ai-ag/founder-associate-intern-ai-first-startup-zurich-432965"
+  },
+  {
+    "id": "remoteok-1139527",
+    "title": "Platform Professional Services Architect (Remote, MEX)",
+    "company": "CrowdStrike",
+    "location": "North America",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-25",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-platform-professional-services-architect-remote-mex-crowdstrike-1139527"
+  },
+  {
+    "id": "remoteok-1139521",
+    "title": "Engineering Manager, Trigger and Catalogue",
+    "company": "GitLab",
+    "location": "UK Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-25",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-engineering-manager-trigger-and-catalogue-gitlab-1139521"
+  },
+  {
+    "id": "remoteok-1139508",
+    "title": "AI/ML Engineer",
+    "company": "Solvative",
+    "location": "Asia",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "AI/ML",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-24",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-ai-ml-engineer-solvative-1139508"
+  },
+  {
+    "id": "remoteok-1139500",
+    "title": "Customer Reliability Engineer",
+    "company": "Vultr",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-24",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-customer-reliability-engineer-vultr-1139500"
   },
   {
     "id": "remoteok-1139499",
@@ -432,96 +520,6 @@ export const JOBS = [
     "posted": "2026-12-22",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-architect-israel-clickhouse-1139413"
-  },
-  {
-    "id": "remoteok-1139401",
-    "title": "Principal Product Manager, AI Systems (Remote)",
-    "company": "CrowdStrike",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "AI/ML",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-product-manager-ai-systems-remote-crowdstrike-1139401"
-  },
-  {
-    "id": "remoteok-1139400",
-    "title": "Sr. Data Scientist II, Applied AI/ML (Remote)",
-    "company": "CrowdStrike",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "AI/ML",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-sr-data-scientist-ii-applied-ai-ml-remote-crowdstrike-1139400"
-  },
-  {
-    "id": "remoteok-1139399",
-    "title": "Senior Software Platform Safety Architect - Autonomous Vehicles",
-    "company": "NVIDIA",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "DevOps",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-software-platform-safety-architect-autonomous-vehicles-nvidia-1139399"
-  },
-  {
-    "id": "remoteok-1139392",
-    "title": "Staff Software Engineer (Go), Security Platform: Secrets Manager",
-    "company": "GitLab",
-    "location": "Europe",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-go-security-platform-secrets-manager-gitlab-1139392"
-  },
-  {
-    "id": "remoteok-1139391",
-    "title": "Staff Software Engineer - Procurement Integrations",
-    "company": "agiloft",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-procurement-integrations-agiloft-1139391"
-  },
-  {
-    "id": "remoteok-1139390",
-    "title": "Product Solutions Architect - Events Management",
-    "company": "Veeva Systems",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-product-solutions-architect-events-management-veeva-systems-1139390"
   },
   {
     "id": "remotive-2091138",
