@@ -9,7 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { ROOT, PAGES, bootPage } from './helpers.mjs';
 
-const GEN_DIRS = { database: 24, compare: 13, 'best-database-for': 9, cheatsheets: 5, guides: 5 };
+const GEN_DIRS = { database: 24, compare: 13, 'best-database-for': 9, cheatsheets: 5, guides: 6 };
 const genFiles = () => Object.keys(GEN_DIRS).flatMap(d =>
   fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.html'))
     .map(f => `${d}/${f}`));
@@ -25,7 +25,7 @@ export async function flagshipSuite(t) {
       t.ok(files.includes('index.html'), `${dir}/index.html hub exists`);
     }
     const files = genFiles();
-    t.eq(files.length, 56, '56 generated pages total');
+    t.eq(files.length, 57, '57 generated pages total');
 
     /* ── Unique titles/descriptions/canonicals; canonical matches path ── */
     const titles = files.map(f => grab(read(f), /<title>([^<]+)<\/title>/));
@@ -78,9 +78,9 @@ export async function flagshipSuite(t) {
     const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const mainCanonicals = PAGES.map(p =>
       p === 'index' ? 'https://databaseverse.com/' : `https://databaseverse.com/${p}`);
-    t.eq([...locs].sort().join(','), [...mainCanonicals, ...canonicals].sort().join(','),
+    t.eq([...locs].sort().join(','), [...mainCanonicals, 'https://databaseverse.com/city', 'https://databaseverse.com/ride', ...canonicals].sort().join(','),
       'sitemap == main + generated canonicals');
-    t.eq(locs.length, 70, 'sitemap lists 70 URLs');
+    t.eq(locs.length, 74, 'sitemap lists 74 URLs');
 
     /* ── Generator idempotent ── */
     const hashAll = () => crypto.createHash('sha256')

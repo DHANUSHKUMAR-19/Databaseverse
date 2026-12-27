@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Database City — explore databases as a living city | DatabaseVerse</title>
+<meta name="description" content="Explore Database City: PostgreSQL, MongoDB, Redis and friends as buildings in a living isometric city. Click a building to learn its superpower. Free, no signup." />
+<link rel="canonical" href="https://databaseverse.com/city" />
+<meta property="og:title" content="Database City | DatabaseVerse" />
+<meta property="og:description" content="Databases as a living city — click a building, learn its superpower." />
+<meta property="og:image" content="https://databaseverse.com/assets/og-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script>(function(){var isProd=/^(www.)?databaseverse.com$/.test(location.hostname);var s=document.createElement('script');s.async=true;s.src=isProd?'https://assets.adobedtm.com/01296dd00565/a42dd287d8cf/launch-054eefbb1b75.min.js':'https://assets.adobedtm.com/01296dd00565/a42dd287d8cf/launch-f305d0022692-development.min.js';document.head.appendChild(s);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #070b1e;
+    color: #eef2ff;
+    overflow: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font: inherit; min-height: 36px; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 372px; height: 100dvh; }
+
+  /* ---------- Scene ---------- */
+  .scene { position: relative; min-width: 0; overflow: hidden; }
+  #city { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #city.dragging { cursor: grabbing; }
+  #city.pointing { cursor: pointer; }
+
+  .glass {
+    background: rgba(13, 18, 43, .68);
+    border: 1px solid rgba(148, 180, 255, .22);
+    border-radius: 18px;
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 18px 44px rgba(2, 6, 24, .45);
+  }
+
+  .intro {
+    position: absolute; top: 14px; left: 14px; max-width: 340px;
+    padding: 14px 16px 12px; pointer-events: none;
+  }
+  .intro .kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7dd3fc; }
+  .intro h1 { margin: 3px 0 4px; font-size: 26px; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+  .intro h1 .grad { background: linear-gradient(92deg,#67e8f9,#a78bfa 55%,#fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #c3cdf5; }
+
+  .controls {
+    position: absolute; top: 14px; right: 14px;
+    display: flex; flex-direction: column; gap: 8px; align-items: stretch;
+    padding: 10px; width: 208px;
+  }
+  .controls .row { display: flex; gap: 6px; }
+  .controls .row > * { flex: 1; }
+  .btn {
+    border: 1px solid rgba(148,180,255,.25);
+    background: rgba(30, 41, 82, .72);
+    color: #e6ecff; border-radius: 11px;
+    font-size: 13px; font-weight: 600; padding: 6px 8px;
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .btn:hover { background: rgba(51, 65, 120, .85); }
+  .btn:active { transform: scale(.97); }
+  .btn.active { background: linear-gradient(135deg,#0ea5e9,#8b5cf6); border-color: transparent; color: #fff; }
+  .btn.primary { background: linear-gradient(135deg,#06b6d4,#8b5cf6); border-color: transparent; color: #fff; }
+  .clock { display: flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: #a5f3fc; padding: 0 2px; }
+  .clock output { min-width: 44px; text-align: right; }
+  input[type="range"] { flex: 1; min-width: 0; accent-color: #22d3ee; height: 36px; margin: 0; }
+  [hidden] { display: none !important; }
+
+  .hud {
+    position: absolute; left: 14px; bottom: 14px;
+    display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(100% - 28px);
+  }
+  .stat { padding: 8px 12px; border-radius: 13px; }
+  .stat b { display: block; font-size: 16px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #93a5dd; font-weight: 600; }
+  .hint {
+    position: absolute; right: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px;
+    font-size: 12px; color: #c3cdf5; pointer-events: none; white-space: nowrap;
+  }
+  .tooltip {
+    position: absolute; pointer-events: none; z-index: 5;
+    padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: rgba(8,12,32,.88); border: 1px solid rgba(125,211,252,.5); color: #e0f2fe;
+    transform: translate(-50%, -130%); opacity: 0; transition: opacity .12s; white-space: nowrap;
+  }
+  .tooltip.show { opacity: 1; }
+
+  /* ---------- Side panel ---------- */
+  .panel {
+    overflow-y: auto; overscroll-behavior: contain;
+    background: linear-gradient(180deg, #0c1230 0%, #0a0f28 55%, #0d0a26 100%);
+    border-left: 1px solid rgba(148,180,255,.16);
+    padding: 18px 18px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    scrollbar-width: thin; scrollbar-color: #33427a transparent;
+  }
+  .district-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: #a5f3fc; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(103,232,249,.35); background: rgba(8,145,178,.14);
+  }
+  .district-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, #22d3ee); box-shadow: 0 0 10px var(--dot, #22d3ee); }
+  .panel h2 { margin: 10px 0 4px; font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -.015em; }
+  .panel .tagline { margin: 0 0 12px; color: #b9c4f2; font-size: 15px; line-height: 1.5; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+  .fact { background: rgba(30,41,82,.5); border: 1px solid rgba(148,180,255,.14); border-radius: 13px; padding: 9px 11px; }
+  .fact dt { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8ea2e0; margin: 0 0 2px; }
+  .fact dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .panel h3 { margin: 16px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #93a5dd; }
+  .bars { display: grid; gap: 7px; }
+  .bar { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; font-size: 13px; color: #cbd5ff; }
+  .bar .track { height: 8px; border-radius: 99px; background: rgba(100,116,180,.28); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#22d3ee,#a78bfa); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .bestfor { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .bestfor li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.45; color: #dbe2ff; }
+  .bestfor li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: #fbbf24; }
+  .code {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.55;
+    background: #060a20; border: 1px solid rgba(103,232,249,.22); border-radius: 13px;
+    padding: 12px 13px; overflow-x: auto; white-space: pre; color: #a5f3fc; margin: 0;
+  }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .actions .btn { flex: 1; padding: 10px 8px; font-size: 14px; }
+  .log { display: grid; gap: 6px; margin-top: 4px; }
+  .log p {
+    margin: 0; font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.5;
+    color: #a7f3d0; background: rgba(6,78,59,.25); border: 1px solid rgba(52,211,153,.25);
+    border-radius: 10px; padding: 7px 10px; word-break: break-word;
+  }
+  .log p:empty { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid rgba(148,180,255,.25); background: rgba(30,41,82,.55); color: #dbe2ff;
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+  .chip:hover { background: rgba(51,65,120,.8); }
+  .chip.active { background: linear-gradient(135deg,#0ea5e9,#8b5cf6); color: #fff; border-color: transparent; }
+  .chip.visited::after { content: "✓"; font-size: 11px; color: #6ee7b7; }
+  .chip.active.visited::after { color: #d1fae5; }
+  .foot { margin-top: 20px; font-size: 12.5px; line-height: 1.55; color: #7e8fc9; }
+  .foot a { color: #7dd3fc; }
+
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: minmax(0, 58dvh) minmax(0, 1fr); }
+    .panel { border-left: none; border-top: 1px solid rgba(148,180,255,.2); padding-top: 14px; }
+    .intro { max-width: 47%; padding: 10px 12px 9px; top: 10px; left: 10px; }
+    .intro h1 { font-size: 19px; }
+    .intro p { display: none; }
+    .controls { width: 47%; max-width: 186px; padding: 8px; top: 10px; right: 10px; }
+    .clock { font-size: 11.5px; gap: 5px; }
+    .clock output { min-width: 38px; }
+    .hint { display: none; }
+    .hud { bottom: 10px; left: 10px; right: 10px; flex-wrap: nowrap; gap: 6px; }
+    .stat { padding: 6px 8px; flex: 1; min-width: 0; }
+    .stat b { font-size: 13.5px; }
+    .stat span { font-size: 8.5px; letter-spacing: .04em; }
+    .panel h2 { font-size: 25px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="dv-flash" role="region" aria-label="DatabaseVerse announcement" style="position:fixed;top:0;left:0;right:0;z-index:60;background:linear-gradient(90deg,#a3e635,#22d3ee,#ec4899);color:#0d0a26;font:600 14px system-ui;padding:8px 14px;display:flex;gap:12px;justify-content:space-between"><span>🏙 Database City · <a href="play.html" style="color:#0d0a26">Play hub</a></span><span><a href="internships.html" style="color:#0d0a26">Internships 2027 →</a> · <a href="index.html" style="color:#0d0a26">DatabaseVerse</a></span></div>
+<div class="app">
+  <section class="scene" aria-label="Isometric database city">
+    <canvas id="city" role="img" aria-label="An isometric city where each glowing tower is a database. Use the building directory in the panel to pick one."></canvas>
+
+    <div class="intro glass">
+      <div class="kicker">DatabaseVerse · Play</div>
+      <h1>Database <span class="grad">City</span></h1>
+      <p>Every glowing tower is a real database. Tap one, run a query, watch the traffic carry it home.</p>
+    </div>
+
+    <div class="controls glass" aria-label="City controls">
+      <div class="row">
+        <button class="btn" id="btnDay" type="button">☀ Day</button>
+        <button class="btn active" id="btnNight" type="button">☾ Night</button>
+      </div>
+      <div class="clock">
+        <span aria-hidden="true">◷</span>
+        <input type="range" id="timeSlider" min="0" max="23.99" step="0.05" value="20.4" aria-label="Time of day">
+        <output id="clockOut" for="timeSlider">20:24</output>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnTraffic" type="button" aria-pressed="true">⏸ Traffic</button>
+        <button class="btn" id="btnTour" type="button">▶ Tour</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnZoomOut" type="button" aria-label="Zoom out">−</button>
+        <button class="btn" id="btnReset" type="button">Reset view</button>
+        <button class="btn" id="btnZoomIn" type="button" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+
+    <div class="hud" aria-label="City stats">
+      <div class="stat glass"><b id="statQps">—</b><span>Simulated queries / sec</span></div>
+      <div class="stat glass"><b id="statVisited">0 / 15</b><span>Towers visited</span></div>
+      <div class="stat glass"><b id="statQueries">0</b><span>Queries you sent</span></div>
+    </div>
+    <div class="hint glass">Drag to pan · Scroll or pinch to zoom · Tap a glowing tower</div>
+    <div class="tooltip" id="tooltip"></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <span class="district-tag" id="districtTag"><i></i><span id="districtName">Welcome, explorer</span></span>
+    <h2 id="bName">Pick a tower</h2>
+    <p class="tagline" id="bTagline">Fifteen databases live in this city, grouped into districts by how they store data. Tap any glowing tower — or pick from the directory below — to see what it is good at and run a query against it.</p>
+
+    <dl class="facts" id="bFacts" hidden>
+      <div class="fact"><dt>Model</dt><dd id="fModel"></dd></div>
+      <div class="fact"><dt>Query language</dt><dd id="fLang"></dd></div>
+      <div class="fact"><dt>Consistency</dt><dd id="fCons"></dd></div>
+      <div class="fact"><dt>Runs as</dt><dd id="fRuns"></dd></div>
+    </dl>
+
+    <div id="bProfile" hidden>
+      <h3>City profile</h3>
+      <div class="bars" id="bBars"></div>
+      <h3>Reach for it when…</h3>
+      <ul class="bestfor" id="bBest"></ul>
+      <h3>Try saying</h3>
+      <pre class="code" id="bCode"></pre>
+      <div class="actions">
+        <button class="btn primary" id="btnSend" type="button">Send query ⚡</button>
+        <button class="btn" id="btnCopy" type="button">Copy query</button>
+      </div>
+      <div class="log" id="bLog" aria-live="polite"></div>
+    </div>
+
+    <h3>Building directory</h3>
+    <div class="chips" id="directory"></div>
+
+    <h3>Districts</h3>
+    <div class="chips" id="districts"></div>
+
+    <p class="foot">Traffic, query rates and profile bars are a playful simulation, not benchmarks. Part of <a href="https://databaseverse.com" target="_blank" rel="noopener">DatabaseVerse</a> — free database, AI and data-engineering learning.</p>
+  </aside>
+</div>
+
+<script>
+"use strict";
+/* ================= Data ================= */
+var DISTRICTS = {
+  relational: { name: "Relational Row", color: "#38bdf8" },
+  document:   { name: "NoSQL Heights",  color: "#4ade80" },
+  cache:      { name: "Cache Quarter",  color: "#fb7185" },
+  warehouse:  { name: "Warehouse Bay",  color: "#22d3ee" },
+  graph:      { name: "Graph Gardens",  color: "#c084fc" },
+  vector:     { name: "Vector Valley",  color: "#fbbf24" }
+};
+
+var BUILDINGS = [
+  { id:"postgres", name:"PostgreSQL", short:"Pg", x:1, y:1, h:150, color:"#2f6fb2", district:"relational",
+    tagline:"The dependable city hall of databases — relational, extensible, and quietly able to do almost everything.",
+    model:"Relational (+ JSON, vectors)", lang:"SQL", cons:"Strong (ACID)", runs:"Self-hosted or managed",
+    bars:{ "Query power":95, "Scale-out":62, "Ease of use":78, "Ecosystem":92 },
+    best:["Your app's main source of truth","Complex joins, constraints and transactions","One database that grows with the product"],
+    code:"SELECT city, COUNT(*) AS towers\nFROM buildings\nGROUP BY city\nORDER BY towers DESC;",
+    result:"1 row · Database City — 15 towers · 3 ms" },
+  { id:"mysql", name:"MySQL", short:"My", x:5, y:0, h:118, color:"#e08a2e", district:"relational",
+    tagline:"The web's original workhorse. Half the internet's apps grew up in this tower.",
+    model:"Relational", lang:"SQL", cons:"Strong (ACID, InnoDB)", runs:"Self-hosted or managed",
+    bars:{ "Query power":80, "Scale-out":66, "Ease of use":85, "Ecosystem":90 },
+    best:["Classic web apps and CMS backends","Read-heavy workloads with replicas","Teams that want boring, proven tech"],
+    code:"SELECT name, district\nFROM towers\nWHERE height > 100\nORDER BY height DESC LIMIT 5;",
+    result:"5 rows · tallest towers listed · 2 ms" },
+  { id:"sqlite", name:"SQLite", short:"Sq", x:9, y:1, h:52, color:"#5b8dd9", district:"relational",
+    tagline:"The tiny cottage that secretly runs the world — inside every phone, browser and aeroplane.",
+    model:"Relational, embedded", lang:"SQL", cons:"Strong (ACID)", runs:"A single file, in-process",
+    bars:{ "Query power":72, "Scale-out":30, "Ease of use":98, "Ecosystem":88 },
+    best:["Mobile and desktop apps, offline-first","Small sites and prototypes that stay small","Config, caches and test fixtures"],
+    code:"SELECT sqlite_version();\n-- the whole database is one file",
+    result:"1 row · running happily in a single file" },
+  { id:"dynamodb", name:"DynamoDB", short:"Dy", x:12, y:1, h:132, color:"#7c5cd6", district:"document",
+    tagline:"AWS's serverless skyscraper: single-digit-millisecond answers at almost any scale, if you design your keys well.",
+    model:"Key-value / document", lang:"PartiQL / API", cons:"Tunable (eventual → strong)", runs:"Fully managed (AWS)",
+    bars:{ "Query power":48, "Scale-out":98, "Ease of use":64, "Ecosystem":84 },
+    best:["Massive, predictable key-based access","Serverless apps that must never page you","Access patterns you know up front"],
+    code:"GetItem  Table: Towers\nKey: { city: \"database-city\",\n       tower: \"dynamodb\" }",
+    result:"Item found · 4 ms · 0.5 RCU" },
+  { id:"mongodb", name:"MongoDB", short:"Mo", x:1, y:5, h:126, color:"#3fae5a", district:"document",
+    tagline:"Documents instead of rows — data shaped like the objects your code already thinks in.",
+    model:"Document (JSON-like)", lang:"MQL / aggregation", cons:"Tunable", runs:"Self-hosted or Atlas",
+    bars:{ "Query power":76, "Scale-out":86, "Ease of use":88, "Ecosystem":86 },
+    best:["Evolving schemas and nested data","Catalogues, content, user profiles","Shipping fast without migrations first"],
+    code:"db.towers.find(\n  { district: \"NoSQL Heights\" },\n  { name: 1, height: 1 }\n).sort({ height: -1 })",
+    result:"4 documents · sorted by height · 3 ms" },
+  { id:"redis", name:"Redis", short:"Re", x:5, y:5, h:104, color:"#d94f4f", district:"cache",
+    tagline:"The city's express lane. Everything lives in memory, so answers come back before you finish asking.",
+    model:"In-memory data structures", lang:"Commands / Lua", cons:"Eventual (replication)", runs:"Self-hosted or managed",
+    bars:{ "Query power":55, "Scale-out":82, "Ease of use":90, "Ecosystem":89 },
+    best:["Caching, sessions and rate limits","Leaderboards, queues and pub/sub","Anything measured in microseconds"],
+    code:"ZREVRANGE city:leaderboard 0 2\nWITHSCORES",
+    result:"PostgreSQL 98 · Redis 97 · MongoDB 94" },
+  { id:"cassandra", name:"Cassandra", short:"Ca", x:9, y:5, h:140, color:"#2aa7a0", district:"document",
+    tagline:"Built for write storms. No single point of failure — every node in this tower is equal.",
+    model:"Wide-column", lang:"CQL", cons:"Tunable per query", runs:"Self-hosted or managed",
+    bars:{ "Query power":44, "Scale-out":97, "Ease of use":52, "Ecosystem":70 },
+    best:["Huge write volumes across regions","Time-series and event data","Surviving whole datacentre failures"],
+    code:"SELECT * FROM sensor_readings\nWHERE device_id = 'tower-9'\nLIMIT 10;",
+    result:"10 rows · quorum read · 6 ms" },
+  { id:"neo4j", name:"Neo4j", short:"Ne", x:12, y:5, h:96, color:"#8b5cf6", district:"graph",
+    tagline:"Relationships are first-class citizens here. Ask who knows whom, and the city lights up the paths.",
+    model:"Property graph", lang:"Cypher", cons:"Strong (ACID)", runs:"Self-hosted or Aura",
+    bars:{ "Query power":84, "Scale-out":58, "Ease of use":74, "Ecosystem":72 },
+    best:["Recommendations and fraud rings","Knowledge graphs and dependencies","Questions about paths, not just rows"],
+    code:"MATCH (a:Tower)-[:CONNECTS]->(b)\nWHERE a.name = 'Neo4j'\nRETURN b.name",
+    result:"6 neighbours · paths traced · 5 ms" },
+  { id:"snowflake", name:"Snowflake", short:"Sn", x:1, y:9, h:144, color:"#29b5e8", district:"warehouse",
+    tagline:"The analytics palace by the bay. Storage and compute scale separately, so big questions stay cheap to ask.",
+    model:"Cloud data warehouse", lang:"SQL", cons:"Strong (ACID)", runs:"Fully managed cloud",
+    bars:{ "Query power":93, "Scale-out":95, "Ease of use":86, "Ecosystem":88 },
+    best:["Company-wide analytics and BI","Data sharing between teams","Burst compute for heavy queries"],
+    code:"SELECT district, AVG(height)\nFROM towers\nGROUP BY district;",
+    result:"6 districts · warehouse resumed · 410 ms" },
+  { id:"bigquery", name:"BigQuery", short:"Bq", x:5, y:9, h:136, color:"#4a7dd6", district:"warehouse",
+    tagline:"Google's serverless warehouse — point SQL at petabytes and pay only for what you scan.",
+    model:"Serverless warehouse", lang:"SQL", cons:"Strong (ACID)", runs:"Fully managed (GCP)",
+    bars:{ "Query power":94, "Scale-out":97, "Ease of use":84, "Ecosystem":85 },
+    best:["Ad-hoc analysis over huge datasets","Event and log analytics","ML inside SQL with BigQuery ML"],
+    code:"SELECT district, COUNT(*) AS n\nFROM `city.towers`\nGROUP BY district",
+    result:"6 rows · 12 MB processed · 380 ms" },
+  { id:"clickhouse", name:"ClickHouse", short:"Ch", x:9, y:9, h:112, color:"#e5c02e", district:"warehouse",
+    tagline:"The speed demon of the bay. Columnar storage turns billion-row aggregations into blink-and-miss-it.",
+    model:"Columnar OLAP", lang:"SQL", cons:"Eventual (replication)", runs:"Self-hosted or Cloud",
+    bars:{ "Query power":90, "Scale-out":90, "Ease of use":68, "Ecosystem":76 },
+    best:["Real-time dashboards over events","Observability and product analytics","Aggregations that must feel instant"],
+    code:"SELECT district, count()\nFROM events\nWHERE ts > now() - INTERVAL 1 HOUR\nGROUP BY district",
+    result:"6 rows · 1.2B events scanned · 90 ms" },
+  { id:"elasticsearch", name:"Elasticsearch", short:"Es", x:12, y:9, h:108, color:"#e8a13a", district:"document",
+    tagline:"The city's search lighthouse. Full-text, fuzzy, faceted — if users type it, this tower finds it.",
+    model:"Search / document index", lang:"Query DSL / ES|QL", cons:"Near-real-time", runs:"Self-hosted or Elastic Cloud",
+    bars:{ "Query power":82, "Scale-out":88, "Ease of use":70, "Ecosystem":83 },
+    best:["Site and product search","Log and observability analytics","Autocomplete and fuzzy matching"],
+    code:"GET towers/_search\n{ \"query\": { \"match\":\n  { \"name\": \"data base city\" } } }",
+    result:"15 hits · top score 9.42 · 7 ms" },
+  { id:"pinecone", name:"Pinecone", short:"Pi", x:1, y:12, h:88, color:"#d97742", district:"vector",
+    tagline:"Where embeddings live. Ask by meaning, not keywords — the valley where AI apps keep their memory.",
+    model:"Vector index", lang:"API / SDK", cons:"Eventual", runs:"Fully managed",
+    bars:{ "Query power":60, "Scale-out":92, "Ease of use":87, "Ecosystem":78 },
+    best:["RAG and semantic search","Recommendation by similarity","AI memory at production scale"],
+    code:"index.query(\n  vector=embed(\"tallest tower\"),\n  top_k=3, include_metadata=True)",
+    result:"3 matches · cosine ≥ 0.91 · 18 ms" },
+  { id:"duckdb", name:"DuckDB", short:"Du", x:5, y:12, h:66, color:"#e8c832", district:"warehouse",
+    tagline:"SQLite's analytical cousin — a whole OLAP engine in one library, happily chewing CSV and Parquet files.",
+    model:"Embedded OLAP", lang:"SQL", cons:"Strong (ACID)", runs:"In-process library",
+    bars:{ "Query power":89, "Scale-out":42, "Ease of use":93, "Ecosystem":74 },
+    best:["Local analytics on files","Notebooks and data pipelines","Replacing a cluster for medium data"],
+    code:"SELECT district, count(*)\nFROM 'towers.parquet'\nGROUP BY district;",
+    result:"6 rows · read straight from Parquet · 12 ms" },
+  { id:"kafka", name:"Kafka", short:"Ka", x:9, y:12, h:122, color:"#5a6b8c", district:"cache",
+    tagline:"Not a database, but the city's transit authority — every event in town rides through this station.",
+    model:"Event streaming log", lang:"Producers / consumers", cons:"Exactly-once (configurable)", runs:"Self-hosted or managed",
+    bars:{ "Query power":40, "Scale-out":96, "Ease of use":58, "Ecosystem":91 },
+    best:["Streaming data between systems","Event-driven architectures","Replayable history of everything"],
+    code:"kafka-console-consumer \\\n  --topic city.events \\\n  --from-beginning --max-messages 3",
+    result:"3 events · offset 1048576 · lag 0" }
+];
+
+/* ================= Scene setup ================= */
+var GRID = 14;
+var ROADS = { 3:1, 7:1, 11:1 };
+var canvas = document.getElementById("city");
+var ctx = canvas.getContext("2d");
+var tooltip = document.getElementById("tooltip");
+var W = 0, H = 0, DPR = 1;
+
+var view = { scale: 1, ox: 0, oy: 0, userMoved: false };
+var hour = 20.4;                 // start at a nebula night
+var hourTarget = null;
+var trafficOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var selected = null, hovered = null, districtFilter = null;
+var visited = {}, queriesSent = 0;
+var hitPolys = [];               // rebuilt every frame
+var packets = [];
+var tourTimer = null, tourIndex = -1;
+
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function mix(c1, c2, t) {
+  return [Math.round(lerp(c1[0], c2[0], t)), Math.round(lerp(c1[1], c2[1], t)), Math.round(lerp(c1[2], c2[2], t))];
+}
+function rgb(c, a) { return a === undefined ? "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")" : "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+function hexRgb(hex) { return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
+function shade(hex, f) { var c = hexRgb(hex); return rgb(c.map(function(v){ return clamp(Math.round(v * f), 0, 255); })); }
+
+/* Daylight factor: 0 = deep night, 1 = midday */
+function daylight(h) {
+  var s = Math.sin((h - 6) / 12 * Math.PI);        // sunrise 6, sunset 18
+  return clamp((s + 0.18) / 0.75, 0, 1);
+}
+
+function resize() {
+  var r = canvas.parentElement.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  if (!view.userMoved) fitView();
+}
+function fitView() {
+  /* Iso footprint of the grid is GRID tiles wide in both screen axes. */
+  var tileW = 64;
+  var isoW = GRID * tileW, isoH = GRID * tileW / 2 + 190;   // + tallest tower headroom
+  view.scale = clamp(Math.min(W / isoW, H / isoH) * 0.98, 0.28, 1.6);
+  view.ox = W / 2;
+  view.oy = (H - (GRID * tileW / 2) * view.scale) / 2 + 96 * view.scale;
+}
+
+/* Grid -> screen (gx, gy in tile units, z = height px at scale 1) */
+function project(gx, gy, z) {
+  var tw = 64 * view.scale, th = 32 * view.scale;
+  return {
+    x: view.ox + (gx - gy) * tw / 2,
+    y: view.oy + (gx + gy) * th / 2 - (z || 0) * view.scale
+  };
+}
+function poly(points, fill) {
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (var i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+  ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+}
+function pointInPoly(px, py, pts) {
+  var inside = false;
+  for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    var xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+    if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
+/* ================= City dressing (deterministic) ================= */
+var fillers = [], parks = [], trees = [];
+(function buildCity() {
+  var taken = {};
+  BUILDINGS.forEach(function(b){ taken[b.x + "," + b.y] = 1; });
+  var palette = ["#46538a", "#3d4a7d", "#54619b", "#43507e", "#5a4a86", "#3a5a7d", "#4c5e94"];
+  for (var x = 0; x < GRID; x++) for (var y = 0; y < GRID; y++) {
+    if (ROADS[x] || ROADS[y] || taken[x + "," + y]) continue;
+    var r = hash(x * 31 + y * 17);
+    if (r < 0.14) { parks.push({ x: x, y: y }); trees.push({ x: x, y: y }); }
+    else fillers.push({
+      x: x, y: y,
+      h: 26 + Math.pow(hash(x * 13 + y * 7), 1.6) * 96,
+      color: palette[Math.floor(hash(x * 5 + y * 11) * palette.length)],
+      seed: x * 100 + y
+    });
+    if (r >= 0.14 && hash(x * 3 + y * 29) < 0.3) trees.push({ x: x, y: y, corner: true });
+  }
+})();
+
+/* Traffic: data packets on wheels */
+var CAR_COLORS = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#c084fc", "#f472b6", "#e2e8f0", "#22d3ee"];
+var cars = [];
+for (var ci = 0; ci < 30; ci++) {
+  var vertical = ci % 2 === 0;
+  var roadLines = [3.5, 7.5, 11.5];
+  cars.push({
+    vertical: vertical,
+    line: roadLines[ci % 3],
+    pos: hash(ci * 7) * (GRID + 4) - 2,
+    dir: ci % 4 < 2 ? 1 : -1,
+    speed: 1.1 + hash(ci * 13) * 1.5,
+    color: CAR_COLORS[ci % CAR_COLORS.length]
+  });
+}
+var clouds = [];
+for (var cli = 0; cli < 7; cli++) clouds.push({ x: hash(cli * 3), y: 0.06 + hash(cli * 9) * 0.3, s: 0.6 + hash(cli * 5) * 0.9, v: 0.004 + hash(cli) * 0.006 });
+var stars = [];
+for (var si = 0; si < 140; si++) stars.push({ x: hash(si * 3), y: hash(si * 7) * 0.75, r: 0.6 + hash(si * 11) * 1.4, tw: hash(si * 13) * 6.28 });
+
+/* ================= Drawing ================= */
+function drawSky(day, t) {
+  var top = mix([5, 8, 30], [56, 130, 210], day);
+  var mid = mix([16, 14, 52], [125, 190, 238], day);
+  var low = mix([38, 20, 72], [196, 230, 250], day);
+  /* sunset blush near dawn/dusk */
+  var dusk = clamp(1 - Math.abs(day - 0.32) / 0.32, 0, 1);
+  low = mix(low, [249, 150, 90], dusk * 0.55);
+  mid = mix(mid, [190, 110, 150], dusk * 0.3);
+  var g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, rgb(top)); g.addColorStop(0.55, rgb(mid)); g.addColorStop(1, rgb(low));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  /* stars */
+  if (day < 0.75) {
+    ctx.fillStyle = "#e0f2fe";
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      ctx.globalAlpha = (0.75 - day) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.001 + s.tw)));
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.29); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  /* sun / moon on an arc */
+  var ang = (hour - 6) / 12 * Math.PI;
+  var sunX = W * (0.08 + 0.84 * clamp((hour - 5) / 14, 0, 1));
+  var sunY = H * 0.62 - Math.sin(clamp(ang, 0, Math.PI)) * H * 0.48;
+  if (day > 0.03) {
+    var sg = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 90);
+    sg.addColorStop(0, "rgba(254,240,170," + (0.95 * day) + ")");
+    sg.addColorStop(0.25, "rgba(253,200,90," + (0.55 * day) + ")");
+    sg.addColorStop(1, "rgba(253,180,80,0)");
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sunX, sunY, 90, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#fef3c7"; ctx.beginPath(); ctx.arc(sunX, sunY, 17, 0, 6.29); ctx.fill();
+  }
+  var moonA = 1 - day;
+  if (moonA > 0.05) {
+    var mx = W * 0.84, my = H * 0.14;
+    var mg = ctx.createRadialGradient(mx, my, 4, mx, my, 64);
+    mg.addColorStop(0, "rgba(203,225,255," + (0.5 * moonA) + ")"); mg.addColorStop(1, "rgba(160,190,255,0)");
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 64, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#e8efff"; ctx.beginPath(); ctx.arc(mx, my, 15, 0, 6.29); ctx.fill();
+    ctx.fillStyle = rgb(mix([10, 14, 44], [90, 140, 205], day));
+    ctx.beginPath(); ctx.arc(mx + 7, my - 4, 12.5, 0, 6.29); ctx.fill();
+  }
+  /* clouds */
+  ctx.fillStyle = "rgba(255,255,255," + (0.16 + day * 0.5) + ")";
+  clouds.forEach(function(c) {
+    var cx = ((c.x + t * 0.00001 * c.v * 60) % 1.25 - 0.12) * W, cy = c.y * H, s = c.s * (0.7 + view.scale * 0.4);
+    [[0,0,34],[30,4,26],[-30,5,24],[8,-10,24]].forEach(function(p) {
+      ctx.beginPath(); ctx.ellipse(cx + p[0] * s, cy + p[1] * s, p[2] * s, p[2] * 0.42 * s, 0, 0, 6.29); ctx.fill();
+    });
+  });
+}
+
+function tileCorners(x, y, z) {
+  return [project(x, y, z), project(x + 1, y, z), project(x + 1, y + 1, z), project(x, y + 1, z)];
+}
+
+function drawGround(day) {
+  var grass = rgb(mix([24, 52, 46], [94, 176, 110], day));
+  var pave  = rgb(mix([34, 40, 74], [168, 182, 205], day));
+  var pave2 = rgb(mix([30, 36, 68], [154, 170, 196], day));
+  var road  = rgb(mix([16, 19, 38], [74, 84, 104], day));
+  var parkSet = {};
+  parks.forEach(function(p){ parkSet[p.x + "," + p.y] = 1; });
+
+  /* island slab */
+  var slab = [project(-0.6, -0.6, 0), project(GRID + 0.6, -0.6, 0), project(GRID + 0.6, GRID + 0.6, 0), project(-0.6, GRID + 0.6, 0)];
+  var depth = 26 * view.scale;
+  poly([slab[3], slab[2], {x: slab[2].x, y: slab[2].y + depth}, {x: slab[3].x, y: slab[3].y + depth}], rgb(mix([14, 20, 46], [96, 116, 140], day)));
+  poly([slab[1], slab[2], {x: slab[2].x, y: slab[2].y + depth}, {x: slab[1].x, y: slab[1].y + depth}], rgb(mix([18, 26, 58], [116, 136, 160], day)));
+  poly(slab, rgb(mix([26, 34, 66], [140, 165, 190], day)));
+
+  for (var x = 0; x < GRID; x++) for (var y = 0; y < GRID; y++) {
+    var isRoad = ROADS[x] || ROADS[y];
+    poly(tileCorners(x, y, 0), isRoad ? road : (parkSet[x + "," + y] ? grass : ((x + y) % 2 ? pave : pave2)));
+  }
+  /* lane dashes */
+  ctx.strokeStyle = "rgba(253,224,71," + (0.35 + day * 0.4) + ")";
+  ctx.lineWidth = Math.max(1, 2 * view.scale);
+  ctx.setLineDash([7 * view.scale, 7 * view.scale]);
+  [3.5, 7.5, 11.5].forEach(function(l) {
+    var a = project(l, -0.4, 0), b = project(l, GRID + 0.4, 0);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    var c = project(-0.4, l, 0), d = project(GRID + 0.4, l, 0);
+    ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  /* street lamps glow at night */
+  if (day < 0.7) {
+    ctx.fillStyle = "rgba(253,211,106," + (0.75 - day) + ")";
+    [3, 7, 11].forEach(function(rx) {
+      for (var i = 0; i < GRID; i += 2) {
+        [project(rx + 0.08, i + 0.5, 9), project(i + 0.5, rx + 0.08, 9)].forEach(function(p) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1.2, 2.2 * view.scale), 0, 6.29); ctx.fill();
+        });
+      }
+    });
+  }
+}
+
+function drawWindows(corners, h, seed, day, litRatio) {
+  /* corners: bottom-left, bottom-right of a face (screen), h in screen px */
+  var cols = 4, rows = Math.max(2, Math.floor(h / (15 * view.scale)));
+  var wW = 5.2 * view.scale, wH = 6.5 * view.scale;
+  for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+    var fx = (c + 0.5) / cols, fy = (r + 0.65) / (rows + 0.4);
+    var px = lerp(corners[0].x, corners[1].x, fx);
+    var py = lerp(corners[0].y, corners[1].y, fx) - fy * h;
+    var lit = hash(seed + r * 37 + c * 91) < litRatio;
+    if (day < 0.65 && lit) ctx.fillStyle = "rgba(253,214,120," + (0.95 - day * 0.7) + ")";
+    else ctx.fillStyle = "rgba(190,225,255," + (0.16 + day * 0.4) + ")";
+    ctx.fillRect(px - wW / 2, py - wH / 2, wW, wH);
+  }
+}
+
+function drawBuilding(b, day, t, isLandmark) {
+  var inset = isLandmark ? 0.1 : 0.16;
+  var x0 = b.x + inset, x1 = b.x + 1 - inset, y0 = b.y + inset, y1 = b.y + 1 - inset;
+  var h = b.h * view.scale;
+  var dim = districtFilter && isLandmark && b.district !== districtFilter;
+  var alpha = dim ? 0.32 : 1;
+  ctx.globalAlpha = alpha;
+
+  var base = [project(x0, y0, 0), project(x1, y0, 0), project(x1, y1, 0), project(x0, y1, 0)];
+  var top  = [project(x0, y0, b.h), project(x1, y0, b.h), project(x1, y1, b.h), project(x0, y1, b.h)];
+  var lift = isLandmark && (b === hovered || b === selected) ? 5 * view.scale : 0;
+  if (lift) { top.forEach(function(p){ p.y -= lift; }); }
+
+  var night = 1 - day;
+  var c = hexRgb(b.color);
+  var faceL = rgb(mix(c, [10, 14, 40], 0.42 + night * 0.25));
+  var faceR = rgb(mix(c, [10, 14, 40], 0.18 + night * 0.22));
+  var faceT = rgb(mix(c, [255, 255, 255], 0.28 - night * 0.12));
+
+  /* soft shadow */
+  ctx.globalAlpha = alpha * (0.22 + day * 0.18);
+  poly([base[3], base[2], {x: base[2].x + h * 0.22, y: base[2].y + h * 0.1}, {x: base[3].x + h * 0.22, y: base[3].y + h * 0.1}], "#05081c");
+  ctx.globalAlpha = alpha;
+
+  var leftFace = [base[3], base[2], top[2], top[3]];
+  var rightFace = [base[1], base[2], top[2], top[1]];
+  poly(leftFace, faceL);
+  poly(rightFace, faceR);
+  poly(top, faceT);
+
+  var seed = isLandmark ? (b.x * 131 + b.y * 57) : b.seed;
+  var lit = isLandmark ? 0.72 : 0.5;
+  drawWindows([base[3], base[2]], h + lift, seed, day, lit);
+  drawWindows([base[2], base[1]], h + lift, seed + 500, day, lit);
+
+  if (isLandmark) {
+    /* roof sign slab in district colour */
+    var dc = DISTRICTS[b.district].color;
+    var cx = (top[0].x + top[2].x) / 2, cy = (top[0].y + top[2].y) / 2;
+    ctx.fillStyle = shade(dc, 0.9);
+    var sw = 15 * view.scale, sh = 7 * view.scale;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - sh); ctx.lineTo(cx + sw, cy - sh / 2); ctx.lineTo(cx, cy); ctx.lineTo(cx - sw, cy - sh / 2);
+    ctx.closePath(); ctx.fill();
+    /* beacon */
+    var pulse = 0.6 + 0.4 * Math.sin(t * 0.004 + b.x + b.y);
+    ctx.fillStyle = dc;
+    ctx.globalAlpha = alpha * pulse;
+    ctx.beginPath(); ctx.arc(cx, cy - sh - 7 * view.scale, Math.max(2, 3.4 * view.scale), 0, 6.29); ctx.fill();
+    ctx.globalAlpha = alpha * 0.25 * pulse;
+    ctx.beginPath(); ctx.arc(cx, cy - sh - 7 * view.scale, Math.max(5, 9 * view.scale), 0, 6.29); ctx.fill();
+    ctx.globalAlpha = alpha;
+
+    if (b === selected) {
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = Math.max(1.6, 2.4 * view.scale);
+      ctx.setLineDash([6 * view.scale, 5 * view.scale]);
+      ctx.beginPath();
+      ctx.moveTo(base[0].x, base[0].y); ctx.lineTo(base[1].x, base[1].y);
+      ctx.lineTo(base[2].x, base[2].y); ctx.lineTo(base[3].x, base[3].y);
+      ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+    }
+    hitPolys.push({ b: b, polys: [leftFace, rightFace, top], labelX: cx, labelY: cy - sh - 16 * view.scale });
+  } else if (b.h > 92) {
+    /* antenna with blinking light */
+    var ax = (top[0].x + top[2].x) / 2, ay = (top[0].y + top[2].y) / 2;
+    ctx.strokeStyle = "rgba(203,213,255,.7)"; ctx.lineWidth = Math.max(1, 1.4 * view.scale);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, ay - 16 * view.scale); ctx.stroke();
+    if (Math.sin(t * 0.003 + b.seed) > 0.2) {
+      ctx.fillStyle = "#f87171";
+      ctx.beginPath(); ctx.arc(ax, ay - 17 * view.scale, Math.max(1.4, 2.2 * view.scale), 0, 6.29); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawTree(x, y, day, seed) {
+  var p = project(x, y, 0);
+  var s = view.scale * (0.8 + hash(seed) * 0.5);
+  ctx.strokeStyle = rgb(mix([60, 42, 30], [110, 78, 50], day));
+  ctx.lineWidth = Math.max(1.4, 3 * s);
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x, p.y - 12 * s); ctx.stroke();
+  var leaf = mix([22, 84, 60], [64, 178, 96], day);
+  ctx.fillStyle = rgb(leaf);
+  [[0, -20, 11], [-8, -14, 8], [8, -14, 8]].forEach(function(o) {
+    ctx.beginPath(); ctx.arc(p.x + o[0] * s, p.y + o[1] * s, o[2] * s, 0, 6.29); ctx.fill();
+  });
+}
+
+function drawCar(car, day) {
+  var lane = car.dir > 0 ? 0.22 : -0.22;
+  var gx, gy;
+  if (car.vertical) { gx = car.line + lane; gy = car.pos; }
+  else { gx = car.pos; gy = car.line + lane; }
+  if (gx < -1.4 || gx > GRID + 1.4 || gy < -1.4 || gy > GRID + 1.4) return;
+  var p = project(gx, gy, 0);
+  var s = view.scale;
+  var len = 17 * s, wid = 8.5 * s, ht = 6 * s;
+  /* iso direction vectors */
+  var dx = car.vertical ? -0.5 : 0.5, dy = 0.25;
+  if (car.dir < 0) { dx = -dx; dy = -dy; }
+  var px = -dy, py = dx * 0.5;
+  function pt(along, side, z) {
+    return { x: p.x + dx * along * len + px * side * wid, y: p.y + dy * along * len + py * side * wid - z };
+  }
+  var b = [pt(-0.5,-0.5,0), pt(0.5,-0.5,0), pt(0.5,0.5,0), pt(-0.5,0.5,0)];
+  var tp = b.map(function(q){ return { x: q.x, y: q.y - ht }; });
+  poly([b[3], b[2], tp[2], tp[3]], shade(car.color, 0.62));
+  poly([b[1], b[2], tp[2], tp[1]], shade(car.color, 0.85));
+  poly(tp, shade(car.color, 1.12));
+  /* cabin */
+  var cab = [pt(-0.22,-0.36,ht), pt(0.24,-0.36,ht), pt(0.24,0.36,ht), pt(-0.22,0.36,ht)];
+  var cabT = cab.map(function(q){ return { x: q.x, y: q.y - ht * 0.75 }; });
+  poly([cab[3], cab[2], cabT[2], cabT[3]], "rgba(15,23,48,.9)");
+  poly(cabT, "rgba(148,205,255,.85)");
+  /* headlights at night */
+  if (day < 0.6) {
+    var front = pt(0.62, 0, ht * 0.5);
+    var g = ctx.createRadialGradient(front.x, front.y, 1, front.x, front.y, 26 * s);
+    g.addColorStop(0, "rgba(254,240,170," + (0.75 - day) + ")"); g.addColorStop(1, "rgba(254,240,170,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(front.x, front.y, 26 * s, 0, 6.29); ctx.fill();
+  }
+}
+
+function drawLabels(day) {
+  var showAll = view.scale >= 0.62;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  hitPolys.forEach(function(hp) {
+    var b = hp.b;
+    if (!showAll && b !== selected && b !== hovered) return;
+    if (districtFilter && b.district !== districtFilter && b !== selected) return;
+    var label = b.name;
+    ctx.font = "700 " + Math.max(10, 12.5 * Math.min(view.scale, 1.15)) + "px Outfit, sans-serif";
+    var w = ctx.measureText(label).width + 16, h = 20;
+    var x = hp.labelX - w / 2, y = hp.labelY - h;
+    ctx.fillStyle = b === selected ? "rgba(120,72,0,.92)" : "rgba(8,12,34,.82)";
+    ctx.strokeStyle = DISTRICTS[b.district].color; ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, 10); else ctx.rect(x, y, w, h);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f1f5ff";
+    ctx.fillText(label, hp.labelX, y + h / 2 + 0.5);
+    hp.labelRect = { x: x, y: y, w: w, h: h };
+  });
+}
+
+function drawPackets(t) {
+  packets = packets.filter(function(p){ return t - p.start < p.dur * 2; });
+  packets.forEach(function(p) {
+    var k = (t - p.start) / p.dur;
+    var going = k <= 1;
+    var u = going ? k : k - 1;
+    if (u < 0 || u > 1) return;
+    var from = going ? p.from : p.to, to = going ? p.to : p.from;
+    var a = project(from.x, from.y, from.z), b = project(to.x, to.y, to.z);
+    var x = lerp(a.x, b.x, u), y = lerp(a.y, b.y, u) - Math.sin(u * Math.PI) * 70 * view.scale;
+    /* trail */
+    for (var i = 1; i <= 6; i++) {
+      var uu = Math.max(0, u - i * 0.035);
+      var tx = lerp(a.x, b.x, uu), ty = lerp(a.y, b.y, uu) - Math.sin(uu * Math.PI) * 70 * view.scale;
+      ctx.fillStyle = "rgba(103,232,249," + (0.34 - i * 0.05) + ")";
+      ctx.beginPath(); ctx.arc(tx, ty, (5 - i * 0.6) * view.scale + 1, 0, 6.29); ctx.fill();
+    }
+    ctx.fillStyle = going ? "#67e8f9" : "#6ee7b7";
+    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(3, 5 * view.scale), 0, 6.29); ctx.fill();
+    ctx.shadowBlur = 0;
+    if (!going && u >= 0.98 && !p.done) { p.done = true; if (p.onDone) p.onDone(); }
+  });
+}
+
+/* gateway plaza at the centre junction */
+function drawGateway(day, t) {
+  var p = project(7.5, 7.5, 0);
+  var s = view.scale;
+  ctx.strokeStyle = "rgba(103,232,249," + (0.5 + 0.3 * Math.sin(t * 0.003)) + ")";
+  ctx.lineWidth = Math.max(1.4, 2.2 * s);
+  ctx.beginPath(); ctx.ellipse(p.x, p.y, 26 * s, 13 * s, 0, 0, 6.29); ctx.stroke();
+  ctx.fillStyle = "#a5f3fc";
+  ctx.beginPath(); ctx.arc(p.x, p.y - 14 * s - Math.sin(t * 0.002) * 3 * s, Math.max(2.4, 4 * s), 0, 6.29); ctx.fill();
+  ctx.font = "600 " + Math.max(9, 10.5 * s) + "px Outfit, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(224,242,254,.9)";
+  ctx.fillText("API Gateway", p.x, p.y + 24 * s);
+}
+
+var lastT = 0;
+function frame(t) {
+  var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+  lastT = t;
+  if (hourTarget !== null) {
+    var diff = hourTarget - hour;
+    if (Math.abs(diff) < 0.02) { hour = hourTarget; hourTarget = null; }
+    else hour += diff * Math.min(1, dt * 2.2);
+    syncClockUI();
+  }
+  var day = daylight(hour);
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  drawSky(day, t);
+  drawGround(day);
+
+  /* depth-sorted city */
+  hitPolys = [];
+  var items = [];
+  fillers.forEach(function(f){ items.push({ d: f.x + f.y, f: f }); });
+  BUILDINGS.forEach(function(b){ items.push({ d: b.x + b.y, b: b }); });
+  trees.forEach(function(tr){ items.push({ d: tr.x + tr.y + 0.4, tr: tr }); });
+  cars.forEach(function(c) {
+    var gx = c.vertical ? c.line : c.pos, gy = c.vertical ? c.pos : c.line;
+    items.push({ d: gx + gy + 0.2, car: c });
+  });
+  items.sort(function(a, b){ return a.d - b.d; });
+  items.forEach(function(it) {
+    if (it.f) drawBuilding(it.f, day, t, false);
+    else if (it.b) drawBuilding(it.b, day, t, true);
+    else if (it.car) drawCar(it.car, day);
+    else if (it.tr) {
+      if (it.tr.corner) drawTree(it.tr.x + 0.85, it.tr.y + 0.85, day, it.tr.x * 7 + it.tr.y);
+      else { drawTree(it.tr.x + 0.32, it.tr.y + 0.35, day, it.tr.x); drawTree(it.tr.x + 0.68, it.tr.y + 0.62, day, it.tr.y * 3); }
+    }
+  });
+  drawGateway(day, t);
+  drawPackets(t);
+  drawLabels(day);
+
+  if (trafficOn) {
+    var rush = 0.55 + day * 0.75;
+    cars.forEach(function(c) {
+      c.pos += c.dir * c.speed * rush * dt;
+      if (c.pos > GRID + 2.2) c.pos = -2.2;
+      if (c.pos < -2.2) c.pos = GRID + 2.2;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= Interaction ================= */
+function pick(px, py) {
+  for (var i = hitPolys.length - 1; i >= 0; i--) {
+    var hp = hitPolys[i];
+    if (hp.labelRect && px >= hp.labelRect.x && px <= hp.labelRect.x + hp.labelRect.w &&
+        py >= hp.labelRect.y && py <= hp.labelRect.y + hp.labelRect.h) return hp.b;
+    for (var j = 0; j < hp.polys.length; j++) if (pointInPoly(px, py, hp.polys[j])) return hp.b;
+  }
+  return null;
+}
+
+var pointers = {}, dragStart = null, pinchDist = 0, moved = 0;
+canvas.addEventListener("pointerdown", function(e) {
+  canvas.setPointerCapture(e.pointerId);
+  pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+  dragStart = { x: e.clientX, y: e.clientY, ox: view.ox, oy: view.oy };
+  moved = 0;
+  var ids = Object.keys(pointers);
+  if (ids.length === 2) {
+    var a = pointers[ids[0]], b = pointers[ids[1]];
+    pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+  }
+  canvas.classList.add("dragging");
+});
+canvas.addEventListener("pointermove", function(e) {
+  var rect = canvas.getBoundingClientRect();
+  var px = e.clientX - rect.left, py = e.clientY - rect.top;
+  if (pointers[e.pointerId]) {
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0) zoomAt((a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top, d / pinchDist);
+      pinchDist = d; moved = 99;
+      return;
+    }
+    if (dragStart) {
+      var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+      moved = Math.max(moved, Math.hypot(dx, dy));
+      if (moved > 4) {
+        view.ox = dragStart.ox + dx; view.oy = dragStart.oy + dy;
+        view.userMoved = true;
+      }
+    }
+    return;
+  }
+  /* hover (mouse only) */
+  var hit = pick(px, py);
+  hovered = hit;
+  canvas.classList.toggle("pointing", !!hit);
+  if (hit) {
+    tooltip.textContent = hit.name + " · " + DISTRICTS[hit.district].name;
+    tooltip.style.left = px + "px"; tooltip.style.top = py + "px";
+    tooltip.classList.add("show");
+  } else tooltip.classList.remove("show");
+});
+function endPointer(e) {
+  var wasTap = moved <= 6 && Object.keys(pointers).length === 1;
+  delete pointers[e.pointerId];
+  if (Object.keys(pointers).length === 0) { canvas.classList.remove("dragging"); dragStart = null; }
+  if (wasTap) {
+    var rect = canvas.getBoundingClientRect();
+    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
+    if (hit) selectBuilding(hit, false);
+  }
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+canvas.addEventListener("pointerleave", function(){ hovered = null; tooltip.classList.remove("show"); });
+canvas.addEventListener("wheel", function(e) {
+  e.preventDefault();
+  var rect = canvas.getBoundingClientRect();
+  zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.1 : 0.9);
+}, { passive: false });
+
+function zoomAt(px, py, factor) {
+  var next = clamp(view.scale * factor, 0.26, 2.4);
+  var k = next / view.scale;
+  view.ox = px - (px - view.ox) * k;
+  view.oy = py - (py - view.oy) * k;
+  view.scale = next; view.userMoved = true;
+}
+
+/* ================= Panel ================= */
+var $ = function(id){ return document.getElementById(id); };
+function selectBuilding(b, scrollPanel) {
+  selected = b;
+  visited[b.id] = 1;
+  var d = DISTRICTS[b.district];
+  $("districtTag").style.setProperty("--dot", d.color);
+  $("districtName").textContent = d.name;
+  $("bName").textContent = b.name;
+  $("bTagline").textContent = b.tagline;
+  $("bFacts").hidden = false;
+  $("bProfile").hidden = false;
+  $("fModel").textContent = b.model;
+  $("fLang").textContent = b.lang;
+  $("fCons").textContent = b.cons;
+  $("fRuns").textContent = b.runs;
+  $("bBars").innerHTML = Object.keys(b.bars).map(function(k) {
+    return '<div class="bar"><span>' + k + '</span><div class="track"><div class="fill" style="width:' + b.bars[k] + '%"></div></div></div>';
+  }).join("");
+  $("bBest").innerHTML = b.best.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+  $("bCode").textContent = b.code;
+  $("bLog").innerHTML = "";
+  $("btnCopy").textContent = "Copy query";
+  document.querySelectorAll("#directory .chip").forEach(function(chip) {
+    chip.classList.toggle("active", chip.dataset.id === b.id);
+    chip.classList.toggle("visited", !!visited[chip.dataset.id]);
+  });
+  $("statVisited").textContent = Object.keys(visited).length + " / " + BUILDINGS.length;
+  if (scrollPanel && window.innerWidth <= 860) $("panel").scrollTop = 0;
+}
+
+/* directory + districts */
+BUILDINGS.forEach(function(b) {
+  var chip = document.createElement("button");
+  chip.type = "button"; chip.className = "chip"; chip.dataset.id = b.id;
+  chip.style.setProperty("--dot", DISTRICTS[b.district].color);
+  chip.innerHTML = "<i></i>" + b.name;
+  chip.addEventListener("click", function(){ selectBuilding(b, true); flyTo(b); });
+  $("directory").appendChild(chip);
+});
+Object.keys(DISTRICTS).forEach(function(key) {
+  var chip = document.createElement("button");
+  chip.type = "button"; chip.className = "chip"; chip.dataset.district = key;
+  chip.style.setProperty("--dot", DISTRICTS[key].color);
+  chip.innerHTML = "<i></i>" + DISTRICTS[key].name;
+  chip.addEventListener("click", function() {
+    districtFilter = districtFilter === key ? null : key;
+    document.querySelectorAll("#districts .chip").forEach(function(c) {
+      c.classList.toggle("active", c.dataset.district === districtFilter);
+    });
+  });
+  $("districts").appendChild(chip);
+});
+
+function flyTo(b) {
+  /* centre the tower, keeping current zoom (bump a little on small screens) */
+  if (view.scale < 0.62) view.scale = 0.78;
+  var p = project(b.x + 0.5, b.y + 0.5, b.h * 0.55);
+  view.ox += W / 2 - p.x;
+  view.oy += H / 2 - p.y;
+  view.userMoved = true;
+}
+
+/* send query */
+$("btnSend").addEventListener("click", function() {
+  if (!selected) return;
+  var b = selected;
+  queriesSent++;
+  $("statQueries").textContent = queriesSent;
+  packets.push({
+    from: { x: 7.5, y: 7.5, z: 16 },
+    to: { x: b.x + 0.5, y: b.y + 0.5, z: b.h },
+    start: performance.now(), dur: 750, done: false,
+    onDone: function() {
+      var log = $("bLog");
+      var p = document.createElement("p");
+      p.textContent = "→ " + b.name + " · " + b.result;
+      log.prepend(p);
+      while (log.children.length > 3) log.removeChild(log.lastChild);
+    }
+  });
+});
+$("btnCopy").addEventListener("click", function() {
+  if (!selected) return;
+  var btn = this;
+  function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy query"; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(selected.code).then(done, done);
+  else done();
+});
+
+/* ================= Controls ================= */
+function syncClockUI() {
+  var hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
+  $("clockOut").textContent = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+  if (document.activeElement !== $("timeSlider")) $("timeSlider").value = hour;
+  var day = daylight(hour) > 0.55;
+  $("btnDay").classList.toggle("active", day);
+  $("btnNight").classList.toggle("active", !day);
+}
+$("btnDay").addEventListener("click", function(){ hourTarget = 10.5; });
+$("btnNight").addEventListener("click", function(){ hourTarget = 20.4; });
+$("timeSlider").addEventListener("input", function(){ hour = parseFloat(this.value); hourTarget = null; syncClockUI(); });
+
+var btnTraffic = $("btnTraffic");
+function syncTraffic() {
+  btnTraffic.textContent = trafficOn ? "⏸ Traffic" : "▶ Traffic";
+  btnTraffic.setAttribute("aria-pressed", trafficOn ? "true" : "false");
+  btnTraffic.classList.toggle("active", trafficOn);
+}
+btnTraffic.addEventListener("click", function(){ trafficOn = !trafficOn; syncTraffic(); });
+
+$("btnTour").addEventListener("click", function() {
+  if (tourTimer) { stopTour(); return; }
+  this.textContent = "⏹ Stop tour"; this.classList.add("active");
+  var step = function() {
+    tourIndex = (tourIndex + 1) % BUILDINGS.length;
+    var b = BUILDINGS[tourIndex];
+    selectBuilding(b, true); flyTo(b);
+  };
+  step();
+  tourTimer = setInterval(step, 3400);
+});
+function stopTour() {
+  clearInterval(tourTimer); tourTimer = null;
+  var btn = $("btnTour"); btn.textContent = "▶ Tour"; btn.classList.remove("active");
+}
+canvas.addEventListener("pointerdown", function(){ if (tourTimer) stopTour(); });
+
+$("btnZoomIn").addEventListener("click", function(){ zoomAt(W / 2, H / 2, 1.22); });
+$("btnZoomOut").addEventListener("click", function(){ zoomAt(W / 2, H / 2, 0.82); });
+$("btnReset").addEventListener("click", function(){ view.userMoved = false; fitView(); });
+
+/* simulated QPS ticker */
+setInterval(function() {
+  var day = daylight(hour);
+  var base = trafficOn ? 8200 + day * 15000 : 900;
+  var jitter = Math.sin(Date.now() / 1700) * 1400 + Math.random() * 900;
+  $("statQps").textContent = Math.max(120, Math.round(base + jitter)).toLocaleString("en-IN");
+}, 900);
+
+/* ================= Boot ================= */
+window.addEventListener("resize", resize);
+resize();
+syncClockUI();
+syncTraffic();
+requestAnimationFrame(frame);
+</script>
+<script type="module" src="js/datalayer.js"></script>
+</body>
+</html>

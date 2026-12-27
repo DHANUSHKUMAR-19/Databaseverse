@@ -4,7 +4,7 @@ import { ROOT } from './helpers.mjs';
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 export async function guidesSuite(t) {
   await t.section('guides', async () => {
-    const slugs = ['index','internships-jan-feb-2027-bengaluru','internships-jan-feb-2027-chennai-remote','data-engineering-internship-roadmap','apply-internships-safely-no-fee'];
+    const slugs = ['index','internships-jan-feb-2027-bengaluru','internships-jan-feb-2027-chennai-remote','data-engineering-internship-roadmap','apply-internships-safely-no-fee','sql-vs-nosql-2027'];
     const sm = read('sitemap.xml');
     for (const s of slugs) {
       const html = read(`guides/${s}.html`);
@@ -18,6 +18,8 @@ export async function guidesSuite(t) {
       t.includes(sm, `<loc>${url}</loc>`, `guides/${s}: in sitemap`);
     }
     t.includes(read('index.html'), 'guides/index.html', 'home links guides');
+    t.includes(read('play.html'), 'data-verse-lab="database-city"', 'play hub lab structure');
+    t.includes(read('game.html'), 'whatsapp-btn', 'game whatsapp share');
     t.includes(read('internships.html'), 'guides/index.html', 'internships links guides');
     t.includes(read('careers.html'), 'guides/index.html', 'careers links guides');
     t.includes(read('guides/apply-internships-safely-no-fee.html'), 'never pay', 'safety guide no-fee');
