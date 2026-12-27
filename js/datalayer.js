@@ -6,9 +6,15 @@
  * ─────────────────────────────────────────────────────────────────
  *  pageloaded      every page load
  *  linkClicked     every user interaction / click
+ *                  (apply clicks: details.action = 'applyClicked' with
+ *                   listingType/company/role/city/stipendBand/
+ *                   deadlineDaysLeft/position/sourcePage — the north-star
+ *                   metric; flash bar, listing filters, share, guide CTA,
+ *                   newsletter status and Verse AI open ride linkClicked too)
  *  siteSearch      debounced search input (not a click)
  *  queryExecuted   playground query run   (engine · duration · success)
  *  quizCompleted   quiz result via MutationObserver
+ *  guideProgress   50% / 90% scroll depth on guide pages
  *
  * webInteraction.name convention  →  "{PageName}|{region}|{label}"
  *   e.g.  "DBV:Home|global-nav|Playground"
@@ -24,19 +30,45 @@ window.adobeDataLayer = window.adobeDataLayer || [];
 ═══════════════════════════════════════════════════════════════ */
 
 (function () {
-  const file = location.pathname.split('/').pop() || 'index.html';
+  const parts = location.pathname.split('/').filter(Boolean);
+  const file  = parts.pop() || 'index.html';
+  const dir   = parts.pop() || '';
+  const slug  = file.replace(/\.html$/, '');
   const MAP  = {
     'index.html':      { name: 'DBV:Home',       section: 'Home',       module: 'database-explorer', subSection: 'databases'       },
     'playground.html': { name: 'DBV:Playground', section: 'Playground', module: 'query-playground',  subSection: 'sql-editor'      },
     'tools.html':      { name: 'DBV:Tools',       section: 'Tools',      module: 'developer-tools',   subSection: 'schema-designer' },
     'learn.html':      { name: 'DBV:Learn',       section: 'Learn',      module: 'learning-center',   subSection: 'glossary'        },
     'data-engineering.html': { name: 'DBV:DataEngineering', section: 'Data Engineering', module: 'data-engineering', subSection: 'pipelines' },
+    'internships.html': { name: 'DBV:Internships', section: 'Internships', module: 'internships', subSection: 'listings' },
+    'careers.html':    { name: 'DBV:Careers',     section: 'Careers',    module: 'jobs',              subSection: 'listings'        },
+    'radar.html':      { name: 'DBV:Radar',       section: 'Radar',      module: 'radar',             subSection: 'signals'         },
+    'interview.html':  { name: 'DBV:Interview',   section: 'Interview',  module: 'interview-prep',    subSection: 'questions'       },
+    'ai.html':         { name: 'DBV:AIVerse',     section: 'AI Verse',   module: 'ai-verse',          subSection: 'rag'             },
+    'agents.html':     { name: 'DBV:Agents',      section: 'Agents',     module: 'agentic-ai-lab',    subSection: 'build-an-agent'  },
+    'architecture.html': { name: 'DBV:Architecture', section: 'Architecture', module: 'architecture', subSection: 'builder'         },
+    'worlds.html':     { name: 'DBV:Worlds',      section: 'Worlds',     module: 'worlds',            subSection: 'learning-paths'  },
     '404.html':        { name: 'DBV:404',         section: '404',        module: 'error-page',        subSection: ''                },
   };
-  const p = MAP[file] ?? {
-    name: document.title.split(/[—|]/)[0].trim(),
-    section: 'Other', module: 'other', subSection: '',
+  /* Directory pages (guides, generated database/compare/best/cheatsheet)
+     get proper sections instead of falling back to "Other". */
+  const DIRS = {
+    'guides':            { name: 'DBV:Guides',     section: 'Guides',      module: 'student-guides' },
+    'database':          { name: 'DBV:Database',   section: 'Databases',   module: 'database-explorer' },
+    'compare':           { name: 'DBV:Compare',    section: 'Compare',     module: 'compare-arena' },
+    'best-database-for': { name: 'DBV:BestFor',    section: 'Best For',    module: 'best-for-guides' },
+    'cheatsheets':       { name: 'DBV:CheatSheets', section: 'Cheat Sheets', module: 'cheat-sheets' },
   };
+  const p = MAP[file] ?? (DIRS[dir]
+    ? { ...DIRS[dir], name: slug === 'index' ? DIRS[dir].name : `${DIRS[dir].name}:${slug}`, subSection: slug }
+    : { name: document.title.split(/[—|]/)[0].trim(), section: 'Other', module: 'other', subSection: '' });
+  const utm = {};
+  try {
+    const q = new URLSearchParams(location.search);
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) {
+      if (q.get(k)) utm[k.replace('utm_', '')] = q.get(k).slice(0, 80);
+    }
+  } catch { /* malformed query string */ }
 
   window._DBV = {
     ...p,
@@ -46,6 +78,7 @@ window.adobeDataLayer = window.adobeDataLayer || [];
     lang:     navigator.language || 'en',
     country:  (navigator.language || 'en').split('-')[1]?.toUpperCase() || 'US',
     device:   innerWidth <= 768 ? 'mobile' : innerWidth <= 1024 ? 'tablet' : 'desktop',
+    utm:      Object.keys(utm).length ? utm : null,
   };
 })();
 
@@ -143,7 +176,7 @@ window.adobeDataLayer.push({
       pageViews:   { value: 1 },
     },
     webReferrer: { URL: _DBV.referrer },
-    databaseverse: _dbv(),
+    databaseverse: _DBV.utm ? { ..._dbv(), campaignDetails: _DBV.utm } : _dbv(),
   },
 });
 
@@ -151,6 +184,8 @@ window.adobeDataLayer.push({
 
 document.addEventListener('DOMContentLoaded', () => {
   _trackGlobal();
+  _trackListings();
+  if (_DBV.section === 'Guides') _trackGuide();
   if (_DBV.section === 'Home')       _trackHome();
   if (_DBV.section === 'Playground') _trackPlayground();
   if (_DBV.section === 'Tools')      _trackTools();
@@ -184,8 +219,10 @@ function _trackGlobal() {
     });
   });
 
-  // Outbound / social links
+  // Outbound / social links (apply links are tracked richer by
+  // _trackListings as applyClicked — skip them here to avoid double-count)
   document.querySelectorAll('a[target="_blank"]').forEach(a => {
+    if (a.closest('.intern-card, [data-job-card]') || a.hasAttribute('data-apply')) return;
     a.addEventListener('click', () => {
       const label = a.getAttribute('aria-label') || a.textContent.trim();
       const region = a.closest('.footer-social') ? 'footer-social' : 'outbound';
@@ -197,17 +234,178 @@ function _trackGlobal() {
     });
   });
 
-  // Newsletter subscribe
+  // Newsletter signup — success/failure, not just the click
+  // (email domain only, never the raw address)
   document.querySelectorAll('.newsletter-form').forEach(form => {
-    form.querySelector('button')?.addEventListener('click', () => {
-      const email  = form.querySelector('input[type="email"]')?.value ?? '';
-      const domain = email.includes('@') ? email.split('@')[1] : '';
+    // Capture phase on the form: read the email before the waitlist
+    // button handler clears it, regardless of registration order.
+    form.addEventListener('click', e => {
+      if (!e.target.closest('button')) return;
+      const email  = (form.querySelector('input[type="email"]')?.value ?? '').trim();
+      const valid  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       _lc(
         `${_DBV.name}|newsletter|subscribe`,
         'newsletter',
-        { details: { emailDomain: domain, hasEmail: !!email } }
+        { details: { action: 'newsletterSignup', status: valid ? 'success' : 'failure',
+                     emailDomain: valid ? email.split('@')[1] : '', sourcePage: _DBV.name } }
       );
-    });
+    }, true);
+  });
+
+  // Flash bar — impression once per session, clicks, dismiss
+  const flash = document.querySelector('.dv-flash');
+  if (flash) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('dv-flash-impression') === '1'; } catch { /* private mode */ }
+    if (!seen) {
+      try { sessionStorage.setItem('dv-flash-impression', '1'); } catch { /* private mode */ }
+      _ev('flashBarImpression', 'flashBarDetails', { sourcePage: _DBV.name });
+    }
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.dv-flash-links a');
+    if (link) {
+      const target = /internships/.test(link.getAttribute('href') || '') ? 'internships' : 'jobs';
+      _lc(`${_DBV.name}|flash-bar|click:${target}`, 'flash-bar',
+        { url: link.href, details: { action: 'flashBarClick', target, sourcePage: _DBV.name } });
+      return;
+    }
+    if (e.target.closest('.dv-flash-close')) {
+      _lc(`${_DBV.name}|flash-bar|dismiss`, 'flash-bar',
+        { details: { action: 'flashBarDismiss', sourcePage: _DBV.name } });
+    }
+  });
+
+  // Share clicks — copy-link buttons + share-intent links (channel only)
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-share], #shareCompareBtn, #sharePlaygroundBtn');
+    const a   = e.target.closest('a[href]');
+    let channel = btn?.dataset?.share || (btn ? 'copy' : '');
+    if (!channel && a) {
+      const href = a.getAttribute('href') || '';
+      if (/wa\.me|api\.whatsapp\.com|whatsapp\.com\/send/.test(href)) channel = 'whatsapp';
+      else if (/twitter\.com\/intent|x\.com\/intent/.test(href)) channel = 'x';
+      else if (/linkedin\.com\/(sharing|shareArticle)/.test(href)) channel = 'linkedin';
+      else if (/t\.me\/share/.test(href)) channel = 'telegram';
+    }
+    if (!channel) return;
+    _lc(`${_DBV.name}|share|${channel}`, 'share',
+      { details: { action: 'shareClicked', channel, sourcePage: _DBV.name } });
+  });
+
+  // Verse AI launcher open (question text is never tracked)
+  document.addEventListener('click', e => {
+    const launcher = e.target.closest('#verseAiLauncher');
+    if (!launcher || launcher.getAttribute('aria-expanded') === 'true') return;
+    _lc(`${_DBV.name}|verse-ai|open`, 'verse-ai',
+      { details: { action: 'verseAiOpen', sourcePage: _DBV.name } });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LISTINGS — apply clicks (north star) + filters
+   Delegated, so static internship cards and JS-rendered job cards
+   are both covered. Metadata comes from data-* attributes emitted
+   by the generators, with DOM-text fallbacks for older markup.
+═══════════════════════════════════════════════════════════════ */
+
+function _stipendBand(card) {
+  const max = parseInt(card.dataset.stipendMax, 10);
+  const min = parseInt(card.dataset.stipendMin, 10);
+  let amount = Number.isFinite(max) ? max : min;
+  if (!Number.isFinite(amount)) {
+    const text = card.querySelector('.intern-stipend')?.textContent || '';
+    const nums = [...text.replace(/,/g, '').matchAll(/₹\s*(\d+)/g)].map(m => parseInt(m[1], 10));
+    amount = nums.length ? Math.max(...nums) : NaN;
+  }
+  if (!Number.isFinite(amount)) return 'undisclosed';
+  if (amount < 15000) return 'under-15k';
+  if (amount < 30000) return '15k-30k';
+  if (amount < 50000) return '30k-50k';
+  return '50k-plus';
+}
+
+function _trackListings() {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[target="_blank"], a[data-apply]');
+    if (!a) return;
+    const card = a.closest('.intern-card, [data-job-card]');
+    if (!card && !a.hasAttribute('data-apply')) return;
+    const isIntern = !!card?.classList.contains('intern-card');
+    const listingType = a.dataset.apply || (isIntern ? 'internship' : 'job');
+    const region = isIntern ? 'internship-card' : 'job-card';
+    const heading = card?.querySelector('h3')?.textContent?.trim() || '';
+    const [headCompany, ...headRole] = heading.split(/\s+—\s+/);
+    const company = card?.dataset.company || a.dataset.company || headCompany || '';
+    const role = card?.dataset.role || card?.dataset.title || a.dataset.role
+      || headRole.join(' — ') || heading;
+    const city = card?.dataset.city || card?.dataset.location || a.dataset.city || '';
+    const applyBy = card?.dataset.applyBy || a.dataset.applyBy || '';
+    const deadlineDaysLeft = applyBy
+      ? Math.ceil((new Date(`${applyBy}T23:59:59+05:30`) - Date.now()) / 86400000)
+      : null;
+    const siblings = card
+      ? [...document.querySelectorAll(isIntern ? '.intern-card' : '[data-job-card]')]
+      : [];
+    _lc(
+      `${_DBV.name}|${region}|apply:${company}`,
+      region,
+      { url: a.href, type: 'exit', details: {
+        action: 'applyClicked', listingType, company, role, city,
+        stipendBand: card ? _stipendBand(card) : (a.dataset.stipendBand || 'undisclosed'),
+        deadlineDaysLeft, applyBy: applyBy || null,
+        position: card ? siblings.indexOf(card) + 1 : null,
+        sourcePage: _DBV.name,
+      } }
+    );
+  });
+
+  // Listing filters — dimension, value, visible result count after apply
+  document.addEventListener('click', e => {
+    const chip = e.target.closest('[data-filter-city], [data-filter-start], [data-job-cat]');
+    if (!chip) return;
+    const dimension = chip.hasAttribute('data-filter-city') ? 'city'
+      : chip.hasAttribute('data-filter-start') ? 'start' : 'category';
+    const value = chip.dataset.filterCity || chip.dataset.filterStart || chip.dataset.jobCat;
+    setTimeout(() => {
+      const cards = [...document.querySelectorAll('.intern-card, [data-job-card]')];
+      const resultCount = cards.filter(c => !c.hidden && c.style.display !== 'none' && !c.classList.contains('hidden')).length;
+      _lc(`${_DBV.name}|listing-filter|${dimension}:${value}`, 'listing-filter',
+        { details: { action: 'listingFilter', dimension, value, resultCount, sourcePage: _DBV.name } });
+    }, 0);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GUIDES — read progress + CTA into listings
+═══════════════════════════════════════════════════════════════ */
+
+function _trackGuide() {
+  const fired = new Set();
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    const pct = Math.round((scrollY / max) * 100);
+    for (const mark of [50, 90]) {
+      if (pct >= mark && !fired.has(mark)) {
+        fired.add(mark);
+        _ev('guideProgress', 'guideDetails', { progress: mark, sourcePage: _DBV.name });
+      }
+    }
+    if (fired.size === 2) removeEventListener('scroll', onScroll);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.closest('.nav-links, .footer-nav, .dv-flash')) return;
+    const href = a.getAttribute('href') || '';
+    const target = /internships\.html/.test(href) ? 'internships'
+      : /careers\.html/.test(href) ? 'jobs' : '';
+    if (!target) return;
+    _lc(`${_DBV.name}|guide-cta|${target}`, 'guide-cta',
+      { url: a.href, details: { action: 'guideCtaClick', target, sourcePage: _DBV.name } });
   });
 }
 

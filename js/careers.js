@@ -18,7 +18,7 @@ const PATH_FOR={Backend:'Backend Engineer',Data:'Data Engineer','AI/ML':'AI Engi
 
 const SKILL_CHIPS=['Python','JavaScript','TypeScript','Java','Go','SQL','PostgreSQL','React','Node.js','AWS','Docker','Kubernetes','Machine Learning','AI','Data Engineering','Backend','DevOps','System Design'];
 function jobCard(j,saved,match){
-  return `<article class="radar-card glass" data-job-card>
+  return `<article class="radar-card glass" data-job-card data-company="${jobEsc(j.company)}" data-title="${jobEsc(j.title)}" data-location="${jobEsc(j.location)}" data-category="${jobEsc(j.category)}" data-level="${jobEsc(j.level)}">
     <div class="radar-meta"><span>${jobEsc(j.category)}</span><span>·</span><span>${jobEsc(j.level)}</span><span>·</span><span>${jobEsc(j.workType)}</span><span>·</span><span>Posted ${jobEsc(j.posted)}</span></div>
     <h3>${jobEsc(j.title)}</h3>
     <p><b style="color:var(--text)">${jobEsc(j.company)}</b> · ${jobEsc(j.location)}</p>
