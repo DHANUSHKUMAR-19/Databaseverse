@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-26",
-  "fetchedAt": "2026-12-26T03:46:51.497Z",
+  "lastUpdated": "2026-12-27",
+  "fetchedAt": "2026-12-27T03:46:39.499Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,19 +21,177 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-sr-data-platform-engineer-448429",
-    "title": "Sr Data Platform Engineer",
-    "company": "dataiku",
+    "id": "arbeitnow-remote-senior-data-scientist-research-eu-uk-berlin-244525",
+    "title": "Senior Data Scientist - Research EU/UK (m/f/x)",
+    "company": "Makersite GmbH",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "AI/ML",
+    "tags": [
+      "Technology",
+      "Remote"
+    ],
+    "posted": "2026-12-27",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-data-scientist-research-eu-uk-berlin-244525"
+  },
+  {
+    "id": "arbeitnow-remote-senior-network-engineer-bonn-313227",
+    "title": "Senior Network Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "Customer Cluster Defense & Public Security",
+      "Remote"
+    ],
+    "posted": "2026-12-27",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-network-engineer-bonn-313227"
+  },
+  {
+    "id": "arbeitnow-remote-cloud-platform-engineer-betrieb-bonn-395908",
+    "title": "Cloud Platform Engineer - Betrieb (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "Customer Cluster Defense & Public Security",
+      "Remote"
+    ],
+    "posted": "2026-12-27",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-cloud-platform-engineer-betrieb-bonn-395908"
+  },
+  {
+    "id": "arbeitnow-remote-senior-cloud-software-engineer-bonn-115614",
+    "title": "Senior Cloud Software Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "DevOps",
+    "tags": [
+      "Customer Cluster Defense & Public Security",
+      "Remote"
+    ],
+    "posted": "2026-12-27",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-cloud-software-engineer-bonn-115614"
+  },
+  {
+    "id": "arbeitnow-remote-software-engineer-operations-research-212898",
+    "title": "Software Engineer, Operations Research",
+    "company": "Circuithub",
     "location": "Remote",
     "workType": "Remote",
     "level": "Mid",
-    "category": "Data",
+    "category": "Backend",
     "tags": [
-      "Enterprise Data & Analytics"
+      "Software Engineering"
     ],
     "posted": "2026-12-26",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/dataiku/remote-sr-data-platform-engineer-448429"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-operations-research-212898"
+  },
+  {
+    "id": "arbeitnow-remote-senior-python-backend-engineer-berlin-427375",
+    "title": "Senior Python Backend Engineer (m/f/x)",
+    "company": "Makersite GmbH",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "Technology",
+      "Remote"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-python-backend-engineer-berlin-427375"
+  },
+  {
+    "id": "arbeitnow-remote-lead-software-architect-im-bereich-healthcare-gkv-karlsruhe-423951",
+    "title": "Lead Software Architect im Bereich Healthcare / GKV (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "Customer Cluster Healthcare",
+      "Remote"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-lead-software-architect-im-bereich-healthcare-gkv-karlsruhe-423951"
+  },
+  {
+    "id": "arbeitnow-remote-senior-staff-product-engineer-full-stack-koln-26050",
+    "title": "Senior/Staff Product Engineer (Full Stack) (m/f/d)",
+    "company": "epilot GmbH",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Full-stack",
+    "tags": [
+      "Tech",
+      "Remote"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/epilot-gmbh/remote-senior-staff-product-engineer-full-stack-koln-26050"
+  },
+  {
+    "id": "arbeitnow-remote-ai-process-forward-deployed-engineer-62163",
+    "title": "AI Process Forward Deployed Engineer",
+    "company": "Camunda",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "AI/ML",
+    "tags": [
+      "Sales"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/camunda/remote-ai-process-forward-deployed-engineer-62163"
+  },
+  {
+    "id": "arbeitnow-remote-senior-sales-engineer-majors-uk-nordics-netherlands-25968",
+    "title": "Senior Sales Engineer - Majors (UK/Nordics/Netherlands)",
+    "company": "Datadog",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "Enterprise Sales Engineering"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/datadog/remote-senior-sales-engineer-majors-uk-nordics-netherlands-25968"
+  },
+  {
+    "id": "arbeitnow-remote-technical-solution-architect-distributed-ledger-regulated-financial-servi",
+    "title": "Technical & Solution Architect (Distributed Ledger / Regulated Financial Services)",
+    "company": "Delta Capita",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "MACH",
+      "Remote"
+    ],
+    "posted": "2026-12-26",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/delta-capita/remote-technical-solution-architect-distributed-ledger-regulated-financial-services-london-196857"
   },
   {
     "id": "arbeitnow-remote-sr-data-platform-engineer-440338",
@@ -51,53 +209,39 @@ export const JOBS = [
     "applyUrl": "https://www.arbeitnow.fr/jobs/companies/dataiku/remote-sr-data-platform-engineer-440338"
   },
   {
-    "id": "arbeitnow-senior-paid-social-manager-meta-ads-berlin-133294",
-    "title": "Senior Paid Social Manager – Meta Ads (m/w/d)",
-    "company": "frisk Media GmbH",
-    "location": "Berlin",
+    "id": "remoteok-1139534",
+    "title": "Professional Services Technical Operations Engineer- Agentic AI (Remote)",
+    "company": "CrowdStrike",
+    "location": "US Only",
     "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "Remote",
-      "Online Marketing"
-    ],
-    "posted": "2026-12-25",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/frisk-media-gmbh/senior-paid-social-manager-meta-ads-berlin-133294"
-  },
-  {
-    "id": "arbeitnow-remote-ai-solution-architect-nurnberg-mittelfranken-68916",
-    "title": "AI Solution Architect (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
-    "workType": "Remote",
-    "level": "Senior+",
+    "level": "Mid",
     "category": "AI/ML",
     "tags": [
-      "Customer Cluster Environment",
-      "Transportation & Energy",
-      "Remote"
+      "devops"
     ],
-    "posted": "2026-12-25",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-ai-solution-architect-nurnberg-mittelfranken-68916"
+    "posted": "2026-12-26",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-professional-services-technical-operations-engineer-agentic-ai-remote-crowdstrike-1139534"
   },
   {
-    "id": "arbeitnow-remote-senior-oracle-data-engineer-karlsruhe-133997",
-    "title": "Senior Oracle Data Engineer (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
+    "id": "remoteok-1139530",
+    "title": "Full Stack Software Engineer",
+    "company": "SkyCell AG",
+    "location": "Remote",
     "workType": "Remote",
-    "level": "Senior",
-    "category": "Data",
+    "level": "Mid",
+    "category": "Database",
     "tags": [
-      "Customer Cluster Finance",
-      "Remote"
+      "full stack",
+      "dev",
+      "design",
+      "react",
+      "front end",
+      "infosec"
     ],
-    "posted": "2026-12-25",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-oracle-data-engineer-karlsruhe-133997"
+    "posted": "2026-12-26",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530"
   },
   {
     "id": "arbeitnow-devops-engineer-w-m-remote-134332",
@@ -115,22 +259,6 @@ export const JOBS = [
     "applyUrl": "https://www.arbeitnow.fr/jobs/companies/pennylane-sas/devops-engineer-w-m-remote-134332"
   },
   {
-    "id": "arbeitnow-remote-responsable-reseau-retail-f-h-paris-2452",
-    "title": "Responsable Réseau retail F/H",
-    "company": "RH Partners",
-    "location": "Poste à distance",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "Commerce et Vente",
-      "Remote"
-    ],
-    "posted": "2026-12-25",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/rh-partners/remote-responsable-reseau-retail-f-h-paris-2452"
-  },
-  {
     "id": "arbeitnow-founder-associate-intern-ai-first-startup-zurich-432965",
     "title": "Founder Associate Intern (AI-First Startup)",
     "company": "HeyEla AI AG",
@@ -145,6 +273,21 @@ export const JOBS = [
     "posted": "2026-12-25",
     "source": "Arbeitnow",
     "applyUrl": "https://www.arbeitnow.ch/jobs/companies/heyela-ai-ag/founder-associate-intern-ai-first-startup-zurich-432965"
+  },
+  {
+    "id": "remoteok-1139529",
+    "title": "Program Manager, Customer Data & AI Enablement",
+    "company": "Thomson Reuters",
+    "location": "Canada Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-25",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-program-manager-customer-data-ai-enablement-thomson-reuters-1139529"
   },
   {
     "id": "remoteok-1139527",
@@ -372,51 +515,6 @@ export const JOBS = [
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-vp-ai-safety-crowdstrike-1139454"
   },
   {
-    "id": "remoteok-1139451",
-    "title": "Senior Forward Deployed Engineer",
-    "company": "Vultr",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-forward-deployed-engineer-vultr-1139451"
-  },
-  {
-    "id": "remoteok-1139450",
-    "title": "Principal Software Engineer Cloud Networking",
-    "company": "Vultr",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "DevOps",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-software-engineer-cloud-networking-vultr-1139450"
-  },
-  {
-    "id": "remoteok-1139441",
-    "title": "Staff Software Engineer - Backend",
-    "company": "agiloft",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-backend-agiloft-1139441"
-  },
-  {
     "id": "remoteok-1139438",
     "title": "Solutions Engineer Management (India, Bangalore, Remote)",
     "company": "Broadcom",
@@ -430,96 +528,6 @@ export const JOBS = [
     "posted": "2026-12-22",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-engineer-management-india-bangalore-remote-broadcom-1139438"
-  },
-  {
-    "id": "remoteok-1139431",
-    "title": "Audit/Accounting AI Solutions Specialist",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "finance"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431"
-  },
-  {
-    "id": "remoteok-1139430",
-    "title": "Monitoring Engineer",
-    "company": "Unisys",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-monitoring-engineer-unisys-1139430"
-  },
-  {
-    "id": "remoteok-1139424",
-    "title": "Senior Data Scientist, Go-To-Market Strategy & Transformation",
-    "company": "Red Hat",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "AI/ML",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-data-scientist-go-to-market-strategy-transformation-red-hat-1139424"
-  },
-  {
-    "id": "remoteok-1139421",
-    "title": "Manager, AI Implementation (Firm Library & Integrations)",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "AI/ML",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-manager-ai-implementation-firm-library-integrations-thomson-reuters-1139421"
-  },
-  {
-    "id": "remoteok-1139416",
-    "title": "Paid Search Associate Planner",
-    "company": "EVERSANA",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Entry",
-    "category": "Backend",
-    "tags": [
-      "marketing"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-paid-search-associate-planner-eversana-1139416"
-  },
-  {
-    "id": "remoteok-1139413",
-    "title": "Solutions Architect - Israel",
-    "company": "ClickHouse",
-    "location": "EMEA",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "customer support"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-architect-israel-clickhouse-1139413"
   },
   {
     "id": "remotive-2091138",
