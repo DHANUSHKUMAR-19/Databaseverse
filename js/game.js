@@ -699,6 +699,14 @@ $("next-btn").addEventListener("click", nextStep);
 $("ov-btn").addEventListener("click", hideOverlay);
 $("save-btn").addEventListener("click", saveScore);
 $("copy-btn").addEventListener("click", copyResult);
+var shareBtn = $("share-btn");
+if (shareBtn) shareBtn.addEventListener("click", function(){
+  if (!state) return;
+  var accuracy = state.answered ? Math.round(state.correct / state.answered * 100) : 0;
+  var text = "I scored " + state.score.toLocaleString("en-IN") + " pts (" + accuracy + "% correct) on Pick the Right Database. Can you beat me?";
+  if (navigator.share) navigator.share({ title: "Pick the Right Database", text: text, url: "https://databaseverse.com/game" }).catch(function(){});
+  else copyResult();
+});
 $("again-btn").addEventListener("click", function(){ startGame(lastMode); });
 $("home-btn").addEventListener("click", function(){
   $("screen-result").classList.add("hidden");
