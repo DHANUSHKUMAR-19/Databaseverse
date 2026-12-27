@@ -861,6 +861,10 @@ export function generate() {
     ['/tools', 'monthly', '0.8'],
     ['/database/', 'weekly', '0.9'], ['/compare/', 'weekly', '0.9'],
     ['/best-database-for/', 'weekly', '0.9'], ['/cheatsheets/', 'weekly', '0.9'],
+    ['/guides/', 'weekly', '0.9'], ['/guides/internships-jan-feb-2027-bengaluru', 'weekly', '0.8'],
+    ['/guides/internships-jan-feb-2027-chennai-remote', 'weekly', '0.8'],
+    ['/guides/data-engineering-internship-roadmap', 'weekly', '0.8'],
+    ['/guides/apply-internships-safely-no-fee', 'weekly', '0.8'],
   ];
   const gen = [
     ...names.map(n => [`/database/${slugOf(n)}`, 'monthly', '0.8']),
