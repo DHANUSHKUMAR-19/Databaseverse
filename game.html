@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-dv-theme="nebula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pick the Right Database — free database game &amp; quiz | DatabaseVerse</title>
+  <meta name="description" content="Play Pick the Right Database free: 24 timed system-design scenarios, 3 levels, shields and streaks. Choose PostgreSQL, MongoDB, Redis or the right database under pressure — no signup." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://databaseverse.com/game" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://databaseverse.com/game" />
+  <meta property="og:title" content="Pick the Right Database — DatabaseVerse Game" />
+  <meta property="og:description" content="Play Pick the Right Database free: 24 timed system-design scenarios, 3 levels, shields and streaks. Choose PostgreSQL, MongoDB, Redis or the right database under pressure — no signup." />
+  <meta property="og:image" content="https://databaseverse.com/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://databaseverse.com/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=20261224d" />
+  <link rel="stylesheet" href="css/liquid.css" />
+  <link rel="stylesheet" href="css/superb.css" />
+  <link rel="stylesheet" href="css/flagship.css" />
+  <link rel="stylesheet" href="css/calm.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/webpage.css" />
+  <link rel="stylesheet" href="css/verse-ai.css" />
+  <link rel="stylesheet" href="css/restore.css?v=20261224d" />
+  <link rel="stylesheet" href="css/game.css?v=20261227a" />
+  <link rel="stylesheet" href="css/verse3d.css?v=20261224e" />
+  <link rel="stylesheet" href="css/nebula.css?v=20261224f" />
+  <link rel="stylesheet" href="css/verse-os.css?v=20261224g" />
+  <script>
+    /* Adobe Tags — dev on localhost, prod on databaseverse.com
+       To switch: update the hostname check below or swap src values */
+    (function () {
+      var isProd = /^(www.)?databaseverse.com$/.test(location.hostname);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = isProd
+        ? 'https://assets.adobedtm.com/01296dd00565/a42dd287d8cf/launch-054eefbb1b75.min.js'
+        : 'https://assets.adobedtm.com/01296dd00565/a42dd287d8cf/launch-f305d0022692-development.min.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+  <script src="js/glass.js" defer></script>
+  <meta name="theme-color" content="#150a38" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pick the Right Database","url":"https://databaseverse.com/game","description":"Play Pick the Right Database free: 24 timed system-design scenarios, 3 levels, shields and streaks. Choose PostgreSQL, MongoDB, Redis or the right database under pressure — no signup.","genre":"Quiz","gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"DatabaseVerse","url":"https://databaseverse.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="DatabaseVerse Internships & Jobs" href="https://databaseverse.com/feed.xml" />
+
+</head>
+<body class="dv-flash-on">
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="dv-flash" role="region" aria-label="Internships and jobs announcement"><span class="dv-flash-dot" aria-hidden="true"></span><p class="dv-flash-msg"><strong>🎓 Internships Jan–Feb 2027 open</strong><span class="dv-flash-sub"> — Bengaluru · Chennai · Remote</span></p><span class="dv-flash-links"><a href="internships.html">Apply →</a><a href="careers.html">Jobs</a></span><button type="button" class="dv-flash-close" aria-label="Dismiss announcement">✕</button></div>
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="nav-logo" href="index.html"><span class="logo-icon">D</span><span class="logo-text-main">Database</span><span class="logo-text-dim">Verse</span></a>
+  <ul class="nav-links" id="navLinks" role="list">
+    <li class="nav-item" data-nav="databases">
+      <a class="nav-top" href="database/index.html">Databases</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Databases submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="database/index.html#verse-guide"><b>Verse Guide</b><span>Describe your app, get a ranked pick</span></a>
+          <a href="database/index.html#verse-map"><b>Verse Map</b><span>23 databases as planets in 7 systems</span></a>
+          <a href="database/index.html#databases"><b>Catalogue</b><span>Search and filter all 23</span></a>
+          <a href="best-database-for/index.html"><b>Best database for…</b><span>Recommended stacks by use case</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="compare">
+      <a class="nav-top" href="compare/index.html">Compare</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Compare submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="database/index.html#comparator"><b>Compare Arena</b><span>Any two databases, head-to-head</span></a>
+          <a href="compare/postgresql-vs-mysql.html"><b>PostgreSQL vs MySQL</b><span>The classic decision, verdict first</span></a>
+          <a href="compare/postgresql-vs-mongodb.html"><b>PostgreSQL vs MongoDB</b><span>SQL or documents?</span></a>
+          <a href="database/index.html#quiz"><b>60-second quiz</b><span>Four questions, one verdict</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="practice">
+      <a class="nav-top" href="playground.html">Practice</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Practice submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="playground.html"><b>Playground</b><span>Real SQL, MongoDB & Redis in-browser</span></a>
+          <a href="interview.html"><b>Interview Prep</b><span>DBMS topics, SQL patterns, 30-day plan</span></a>
+          <a href="cheatsheets/index.html"><b>Cheat Sheets</b><span>SQL, PostgreSQL, MongoDB, Redis — printable</span></a>
+          <a href="learn.html"><b>Missions</b><span>Flashcards, scored quiz, daily question</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="play">
+      <a class="nav-top" href="game.html">Play<span class="nav-new" aria-hidden="true"></span></a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Play submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="game.html"><b>🎮 Pick the Right Database</b><span>24 timed scenarios, shields &amp; streaks</span></a>
+          <a href="playground.html"><b>Playground</b><span>Real SQL, MongoDB &amp; Redis in-browser</span></a>
+          <a href="learn.html"><b>Missions</b><span>Flashcards, scored quiz, daily question</span></a>
+          <a href="database/index.html#quiz"><b>60-second quiz</b><span>Four questions, one verdict</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="ai">
+      <a class="nav-top" href="ai.html">AI</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="AI submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="agents.html#agent-builder"><b>Build Your Agent</b><span>Goal, tools, memory, guardrails — blueprint in minutes</span></a>
+          <a href="ai.html"><b>AI Verse</b><span>LLMs, RAG, embeddings, evals</span></a>
+          <a href="data-engineering.html"><b>Data Engineering</b><span>Pipelines, Kafka, lakehouses, dbt</span></a>
+          <a href="radar.html"><b>Radar</b><span>Fresh AI & market signals, daily</span></a>
+          <a href="radar.html#free-credits"><b>Free tokens & credits</b><span>Official free-tier tracker</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="jobs">
+      <a class="nav-top" href="careers.html">Jobs</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Jobs submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="careers.html"><b>Latest openings</b><span>Auto-updated, skill-matched</span></a>
+          <a href="interview.html"><b>Interview Prep</b><span>Get ready to apply</span></a>
+          <a href="data-engineering.html#de-path"><b>Data Engineer Path</b><span>Pipelines to lakehouse, with XP</span></a>
+          <a href="worlds.html#learning-paths"><b>Learning Paths</b><span>Backend, Data, AI, System Design</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="internships">
+      <a class="nav-top" href="internships.html">Internships</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Internships submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="internships.html"><b>Internships 2027</b><span>Jan–Feb starts, checked open</span></a>
+          <a href="internships.html#internships-bengaluru"><b>Bengaluru</b><span>Amazon, Airbus, Nasdaq, Labcorp</span></a>
+          <a href="internships.html#internships-chennai"><b>Chennai</b><span>AI/ML internships</span></a>
+          <a href="internships.html#internships-remote"><b>Remote India</b><span>Data &amp; AI, stipends listed</span></a>
+      </div></div>
+    </li>
+    <li class="nav-item" data-nav="tools">
+      <a class="nav-top" href="tools.html">Tools</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Tools submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="tools.html"><b>Developer Tools</b><span>Schema, regex, JSONPath, indexes</span></a>
+          <a href="architecture.html"><b>Architecture Builder</b><span>Design a stack for your app</span></a>
+          <a href="architecture.html#concept-labs"><b>Concept Labs</b><span>CAP, B-tree, JOIN & cache simulators</span></a>
+          <a href="worlds.html"><b>Developer Worlds</b><span>System design, APIs, DevOps & more</span></a>
+      </div></div>
+    </li>
+  </ul>
+  <div class="nav-right">
+    <span class="dv-theme-wrap"><button type="button" class="dv-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Colour theme: Nebula Live. Activate to change theme." title="Theme: Nebula Live — click to change"><span class="dv-theme-dot" aria-hidden="true"></span><span class="dv-theme-name">Nebula Live</span><span aria-hidden="true">&#9662;</span></button></span>
+    <a href="playground.html" class="nav-pill">&#9654; Run Query</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</nav>
+<main id="main-content">
+<div id="dv-game">
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <!-- ================= START ================= -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="orbit" aria-hidden="true"><div class="planet"></div><div class="ring"></div><div class="moon"></div></div>
+      <div class="kicker">DatabaseVerse · Nebula Arcade</div>
+      <h1>Pick the <span class="grad">Right Database</span></h1>
+      <p class="sub">A real system lands on your desk. The clock is ticking. Choose the database
+        an architect would defend in the room — then read exactly why.</p>
+      <div class="how">
+        <span><b>100</b> pts per correct pick</span>
+        <span>Up to <b>+50</b> speed bonus</span>
+        <span>Streaks add <b>+10</b> each</span>
+        <span><b>3 shields</b> — wrong picks break one</span>
+        <span class="hide-sm">Keys <b>1–4</b> answer fast</span>
+      </div>
+    </div>
+
+    <div class="modes" role="group" aria-label="Choose a game mode">
+      <button class="mode" data-mode="sprint">
+        <span class="m-name"><span class="dot" style="background:var(--cyan)"></span>Sprint</span>
+        <div class="m-meta">10 QUESTIONS · ~3 MIN</div>
+        <p>A quick orbit through all three levels. Perfect between meetings.</p>
+        <div class="m-go">Launch Sprint →</div>
+      </button>
+      <button class="mode" data-mode="quest">
+        <span class="m-name"><span class="dot" style="background:var(--violet)"></span>Quest</span>
+        <div class="m-meta">15 QUESTIONS · ~5 MIN</div>
+        <p>The full architect interview: foundations, scale, then boss-level trade-offs.</p>
+        <div class="m-go">Launch Quest →</div>
+      </button>
+      <button class="mode" data-mode="marathon">
+        <span class="m-name"><span class="dot" style="background:var(--pink)"></span>Marathon</span>
+        <div class="m-meta">24 QUESTIONS · ~8 MIN</div>
+        <p>Every scenario in the verse. Only Nebula Architects survive with shields intact.</p>
+        <div class="m-go">Launch Marathon →</div>
+      </button>
+    </div>
+
+    <div class="levels-strip">
+      <div class="card lvl">
+        <div class="l-tag" style="color:var(--green)">Level 1 · 20s each</div>
+        <div class="l-name">Foundations</div>
+        <p>ACID, cache, documents, graphs, search — match the shape of the data.</p>
+      </div>
+      <div class="card lvl">
+        <div class="l-tag" style="color:var(--amber)">Level 2 · 16s each</div>
+        <div class="l-name">Architect</div>
+        <p>Global scale, vectors, streaming, warehouses — access patterns rule.</p>
+      </div>
+      <div class="card lvl">
+        <div class="l-tag" style="color:var(--pink)">Level 3 · 13s each</div>
+        <div class="l-name">Nebula Boss</div>
+        <p>Trade-offs where two answers look right. Only one survives scrutiny.</p>
+      </div>
+    </div>
+
+    <div class="card board">
+      <div class="board-head">
+        <div>
+          <h2 class="section-title">🏆 Your leaderboard</h2>
+          <p class="section-sub" style="margin:0">Saved on this device only. Beat your own best run.</p>
+        </div>
+        <button class="ghost danger" id="clear-board">Clear scores</button>
+      </div>
+      <div class="best-row">
+        <div class="best-chip"><div class="b-label">Best score</div><div class="b-val" id="best-score">—</div></div>
+        <div class="best-chip"><div class="b-label">Best accuracy</div><div class="b-val" id="best-acc">—</div></div>
+        <div class="best-chip"><div class="b-label">Runs finished</div><div class="b-val" id="runs-count">0</div></div>
+      </div>
+      <div id="board-body"></div>
+    </div>
+
+    <footer>24 hand-written scenarios · every answer explained, including why the tempting
+      alternative loses.<br>Part of the DatabaseVerse universe — databaseverse.com</footer>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="hidden">
+    <div class="topbar">
+      <div class="tb-title">Pick the <span>Right Database</span></div>
+      <div class="tb-btns">
+        <button class="ghost" id="sound-btn" aria-label="Toggle sound">🔇 Sound off</button>
+        <button class="ghost" id="pause-btn">⏸ Pause</button>
+        <button class="ghost" id="quit-btn">✕ Quit</button>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-cell"><div class="h-label">Score</div><div class="h-val" id="hud-score">0</div></div>
+      <div class="hud-cell"><div class="h-label">Streak</div><div class="h-val" id="hud-streak">—</div></div>
+      <div class="hud-cell"><div class="h-label">Shields</div><div class="h-val shields" id="hud-shields">🛡️🛡️🛡️</div></div>
+      <div class="hud-cell"><div class="h-label">Level</div><div class="h-val" id="hud-level">1 <small>Foundations</small></div></div>
+    </div>
+
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="timer-row">
+      <div class="timer-num" id="timer-num">20</div>
+      <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="card qcard">
+      <div class="q-meta">
+        <span class="tag cat" id="q-cat">Fintech</span>
+        <span class="tag lvl1" id="q-level">Level 1 · Foundations</span>
+        <span class="tag qnum" id="q-num">Q 1 / 10</span>
+      </div>
+      <p class="scenario" id="q-text"></p>
+      <div class="chips" id="q-chips"></div>
+      <div class="options" id="q-options"></div>
+
+      <div class="feedback" id="feedback" aria-live="polite">
+        <div class="fb-head">
+          <span class="fb-verdict" id="fb-verdict"></span>
+          <span class="fb-points" id="fb-points"></span>
+        </div>
+        <p class="fb-why" id="fb-why"></p>
+        <p class="fb-trap" id="fb-trap"></p>
+        <div class="next-row"><button class="primary" id="next-btn">Next scenario →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="screen-result" class="hidden">
+    <div class="card result-hero">
+      <div class="rank-kicker" id="result-kicker">Run complete</div>
+      <div class="rank" id="result-rank">Nebula Architect</div>
+      <div class="final-score"><span id="result-score">0</span> <small>pts</small></div>
+      <div><span class="new-best hidden" id="new-best">★ New personal best!</span></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="s-val" id="stat-acc">0%</div><div class="s-label">Accuracy</div></div>
+        <div class="stat"><div class="s-val" id="stat-correct">0/0</div><div class="s-label">Correct</div></div>
+        <div class="stat"><div class="s-val" id="stat-streak">0</div><div class="s-label">Best streak</div></div>
+        <div class="stat"><div class="s-val" id="stat-time">0s</div><div class="s-label">Avg answer</div></div>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <h2 class="section-title">Level breakdown</h2>
+      <p class="section-sub">Where your instincts are sharp — and where the verse still bites.</p>
+      <div id="level-bars"></div>
+    </div>
+
+    <div class="card panel">
+      <h2 class="section-title">Save to your leaderboard</h2>
+      <p class="section-sub">Stored only in this browser, on this device.</p>
+      <div class="save-row">
+        <input id="player-name" type="text" maxlength="24" value="Dhanush" aria-label="Your name for the leaderboard">
+        <button class="primary" id="save-btn">Save score</button>
+      </div>
+      <p class="saved-note" id="saved-note">✓ Saved. It is on your leaderboard below.</p>
+      <div id="result-board"></div>
+    </div>
+
+    <div class="card panel">
+      <h2 class="section-title">Review your misses</h2>
+      <p class="section-sub">The fastest way to level up: stare at what fooled you.</p>
+      <div id="mistakes"></div>
+    </div>
+
+    <div class="result-btns">
+      <button class="primary" id="again-btn">↻ Play again</button>
+      <button class="secondary" id="copy-btn">Copy result</button>
+      <button class="secondary" id="home-btn">Change mode</button>
+    </div>
+  </section>
+<section class="newsletter-strip" id="verse-letter" aria-label="The Verse Letter — newsletter waitlist">
+  <h2>The Verse Letter — launching soon</h2>
+  <p>Join the waitlist for database decisions, interview patterns and free-credit alerts. rankings are never for sale.</p>
+  <div class="newsletter-form"><input type="email" placeholder="you@company.com" aria-label="Email address" /><button type="button">Join waitlist</button></div>
+  <p class="newsletter-note">Email delivery is not live yet — joining saves your spot in this browser.</p>
+</section>
+</main>
+
+<!-- level-up / pause overlay -->
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true">
+  <div class="card overlay-card">
+    <div class="ov-kicker" id="ov-kicker">Level up</div>
+    <h2 id="ov-title">Level 2 · Architect</h2>
+    <p id="ov-text"></p>
+    <div class="ov-bonus" id="ov-bonus"></div>
+    <button class="primary" id="ov-btn">Continue →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+  <section class="game-seo gen-section" aria-label="About the game">
+    <h2>How the database game works</h2>
+    <p>Each round drops a real system on your desk — payments, chat, analytics, search, caching — and four candidate databases. Pick the one an architect would defend, beat the clock for speed bonuses, protect your three shields, and read exactly why the tempting wrong answer fails. Sprint is 10 questions, Quest 15, Marathon all 24 scenarios across Foundations, Architect and Nebula Boss levels.</p>
+    <p>Want the theory first? Browse <a href="database/index.html">all 23 databases with verdicts</a>, compare finalists in the <a href="compare/index.html">Compare hub</a>, practise in the <a href="playground.html">SQL Playground</a>, or prep with <a href="interview.html">Interview Prep</a>. Students: see <a href="internships.html">internships starting Jan–Feb 2027</a> and <a href="guides/index.html">student guides</a>.</p>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is the game free?</summary><p>Yes — free, no signup. Your leaderboard lives only on your own device.</p></details>
+    <details><summary>Which databases appear?</summary><p>PostgreSQL, MySQL, MongoDB, Redis, Cassandra, DynamoDB, Elasticsearch, ClickHouse, Neo4j, Pinecone and more of the 23 in the Verse.</p></details>
+  </section>
+</main>
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-copy" style="text-align:center;padding:2rem 1.25rem">
+    <a href="index.html">DatabaseVerse</a> — Choose. Practice. Ship. ·
+    <a href="database/index.html">All databases</a> · <a href="compare/index.html">Comparisons</a> ·
+    <a href="best-database-for/index.html">Best database for…</a> ·
+    <a href="cheatsheets/index.html">Cheat sheets</a> · <a href="interview.html">Interview prep</a> ·
+    <a href="data-engineering.html">Data Engineering</a> ·
+    <a href="agents.html#agent-builder">Build Your Agent</a> ·
+    <a href="careers.html">Jobs</a> · <a href="internships.html">Internships</a> · <a href="index.html#trending">Trending</a>
+  </div>
+</footer>
+<script type="module" src="js/datalayer.js"></script><script type="module">import { initNav } from 'js/nav.js'; import { initVerseAi } from 'js/verse-ai.js'; initNav(); initVerseAi();</script>
+<script src="js/game.js?v=20261227a" defer></script>
+<script src="js/verse3d.js?v=20261224e" defer></script>
+</body>
+</html>

@@ -140,7 +140,7 @@ export function initNav() {
     ai: 'ai', agents: 'ai', radar: 'ai', careers: 'jobs', internships: 'internships', tools: 'tools',
     architecture: 'tools', worlds: 'tools', 'data-engineering': 'ai' }[dir] ||
     { playground: 'practice', interview: 'practice', learn: 'practice', ai: 'ai', agents: 'ai',
-      radar: 'ai', careers: 'jobs', internships: 'internships', tools: 'tools', architecture: 'tools', worlds: 'tools', 'data-engineering': 'ai' }[seg];
+      radar: 'ai', careers: 'jobs', internships: 'internships', tools: 'tools', architecture: 'tools', worlds: 'tools', 'data-engineering': 'ai', game: 'play' }[seg];
   if (section) links.querySelector(`[data-nav="${section}"] .nav-top`)?.classList.add('active');
 }
 

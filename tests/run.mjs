@@ -29,6 +29,7 @@ import { nebulaSuite } from './nebula.mjs';
 import { verseOsSuite } from './verse-os.mjs';
 import { guidesSuite } from './guides.mjs';
 import { analyticsSuite } from './analytics.mjs';
+import { gameSuite } from './game.mjs';
 
 const started = Date.now();
 const t = createRunner();
@@ -58,6 +59,7 @@ await nebulaSuite(t);
 await verseOsSuite(t);
 await guidesSuite(t);
 await analyticsSuite(t);
+await gameSuite(t);
 await e2eSuite(t);
 
 const { fail } = t.summary();
