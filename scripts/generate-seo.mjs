@@ -445,6 +445,15 @@ ${jsonLd ? `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</scri
           <a href="../learn.html"><b>Missions</b><span>Flashcards, scored quiz, daily question</span></a>
       </div></div>
     </li>
+    <li class="nav-item" data-nav="play">
+      <a class="nav-top" href="../game.html">Play<span class="nav-new" aria-hidden="true"></span></a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Play submenu"><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="subnav-wrap"><div class="subnav">
+          <a href="../game.html"><b>🎮 Pick the Right Database</b><span>24 timed scenarios, shields &amp; streaks</span></a>
+          <a href="../playground.html"><b>Playground</b><span>Real SQL, MongoDB &amp; Redis in-browser</span></a>
+          <a href="../learn.html"><b>Missions</b><span>Flashcards, scored quiz, daily question</span></a>
+          <a href="../database/index.html#quiz"><b>60-second quiz</b><span>Four questions, one verdict</span></a>
+      </div></div>
+    </li>
     <li class="nav-item" data-nav="ai">
       <a class="nav-top" href="../ai.html">AI</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="AI submenu"><span class="chev" aria-hidden="true">▾</span></button>
       <div class="subnav-wrap"><div class="subnav">
@@ -858,7 +867,7 @@ export function generate() {
     ['/careers', 'daily', '0.9'], ['/internships', 'daily', '0.9'], ['/worlds', 'weekly', '0.8'],
     ['/data-engineering', 'weekly', '0.9'],
     ['/architecture', 'weekly', '0.8'], ['/playground', 'monthly', '0.8'],
-    ['/tools', 'monthly', '0.8'],
+    ['/tools', 'monthly', '0.8'], ['/game', 'weekly', '0.8'],
     ['/database/', 'weekly', '0.9'], ['/compare/', 'weekly', '0.9'],
     ['/best-database-for/', 'weekly', '0.9'], ['/cheatsheets/', 'weekly', '0.9'],
     ['/guides/', 'weekly', '0.9'], ['/guides/internships-jan-feb-2027-bengaluru', 'weekly', '0.8'],

@@ -144,7 +144,7 @@ export async function staticSuite(t) {
     const calmCss = fs.readFileSync(path.join(ROOT, 'css/calm.css'), 'utf8');
     t.includes(calmCss, '.subnav-wrap', 'calm: subnav hover bridge present');
     t.includes(calmCss, 'padding-top:14px', 'calm: hover bridge spans the gap');
-    t.eq(idx.querySelectorAll('.nav-top').length, 7, 'nav: seven direct top-level links');
+    t.eq(idx.querySelectorAll('.nav-top').length, 8, 'nav: eight direct top-level links');
 
     /* Apple glass layer */
     const glassCss = fs.readFileSync(path.join(ROOT, 'css/glass.css'), 'utf8');

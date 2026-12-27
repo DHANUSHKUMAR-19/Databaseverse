@@ -10,10 +10,10 @@ export async function navSuite(t) {
 
     /* direct nav: real top links + caret dropdowns */
     const tops = $$('.nav-top'), carets = $$('.nav-caret');
-    t.eq(tops.length, 7, 'seven direct top-level nav links');
-    t.eq(tops.map(a => a.textContent.trim()).join(','), 'Databases,Compare,Practice,AI,Jobs,Internships,Tools', 'nav IA labels');
+    t.eq(tops.length, 8, 'eight direct top-level nav links');
+    t.eq(tops.map(a => a.textContent.trim()).join(','), 'Databases,Compare,Practice,Play,AI,Jobs,Internships,Tools', 'nav IA labels');
     t.ok(tops.every(a => /\.html$/.test(a.getAttribute('href'))), 'every top item navigates directly');
-    t.eq(carets.length, 7, 'seven submenu carets');
+    t.eq(carets.length, 8, 'eight submenu carets');
     carets[0].click();
     t.eq(carets[0].getAttribute('aria-expanded'), 'true', 'caret click opens subnav');
     t.ok(carets[0].closest('.nav-item').classList.contains('open'), 'subnav item gets .open');

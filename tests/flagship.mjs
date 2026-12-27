@@ -80,7 +80,7 @@ export async function flagshipSuite(t) {
       p === 'index' ? 'https://databaseverse.com/' : `https://databaseverse.com/${p}`);
     t.eq([...locs].sort().join(','), [...mainCanonicals, ...canonicals].sort().join(','),
       'sitemap == main + generated canonicals');
-    t.eq(locs.length, 69, 'sitemap lists 69 URLs');
+    t.eq(locs.length, 70, 'sitemap lists 70 URLs');
 
     /* ── Generator idempotent ── */
     const hashAll = () => crypto.createHash('sha256')

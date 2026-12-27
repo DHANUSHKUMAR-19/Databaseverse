@@ -1,0 +1,227 @@
+/* Pick the Right Database — scoped game styles (Nebula Arcade) */
+#dv-game{
+    --bg:#050816; --bg2:#0a0f2b; --panel:rgba(17,22,52,.72); --panel2:rgba(24,30,68,.85);
+    --line:rgba(139,152,255,.22); --line2:rgba(139,152,255,.4);
+    --ink:#eef1ff; --muted:#a7b0dd; --faint:#7c86b8;
+    --cyan:#22d3ee; --violet:#8b5cf6; --pink:#ec4899; --amber:#fbbf24;
+    --green:#34d399; --red:#fb7185;
+    --radius:20px;
+  }
+#dv-game, #dv-game *{box-sizing:border-box}
+#dv-game{scroll-behavior:smooth}
+#dv-game{
+    margin:0; color:var(--ink); font-family:"Outfit",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1100px 620px at 85% -10%, rgba(139,92,246,.34), transparent 60%),
+      radial-gradient(900px 560px at -10% 22%, rgba(34,211,238,.20), transparent 60%),
+      radial-gradient(800px 700px at 60% 115%, rgba(236,72,153,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+#dv-game #stars{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+#dv-game #confetti{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:60}
+#dv-game .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:22px 16px 64px}
+#dv-game button{font-family:inherit; cursor:pointer; min-height:44px}
+#dv-game .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+#dv-game .hero{text-align:center; padding:18px 0 8px; position:relative}
+#dv-game .dv-game-orbit{width:150px; height:150px; margin:0 auto 6px; position:relative; perspective:600px}
+#dv-game .planet{
+    position:absolute; inset:34px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #a5f3fc, #38bdf8 34%, #6366f1 62%, #312e81 100%);
+    box-shadow:0 0 44px rgba(56,189,248,.55), inset -14px -10px 28px rgba(2,6,32,.65);
+  }
+#dv-game .ring{position:absolute; inset:8px -16px; border:2px solid rgba(167,139,250,.55); border-radius:50%;
+    transform:rotateX(72deg) rotateZ(-14deg); box-shadow:0 0 18px rgba(139,92,246,.35)}
+#dv-game .moon{position:absolute; width:16px; height:16px; border-radius:50%; top:6px; left:50%; margin-left:-8px;
+    background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b);
+    box-shadow:0 0 14px rgba(251,191,36,.8);
+    transform-origin:8px 69px; animation:dv-game-orbit 7s linear infinite}
+@keyframes dv-game-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#dv-game .kicker{letter-spacing:.22em; text-transform:uppercase; font-size:12px; font-weight:700; color:var(--cyan)}
+#dv-game h1{font-size:clamp(34px,7vw,58px); line-height:1.04; margin:10px 0 12px; font-weight:900; letter-spacing:-.01em}
+#dv-game h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+#dv-game .sub{color:var(--muted); font-size:clamp(15px,2.6vw,18px); max-width:620px; margin:0 auto; line-height:1.55}
+#dv-game .how{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:20px auto 4px; max-width:760px}
+#dv-game .how span{border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:7px 13px;
+    font-size:13px; color:var(--muted); backdrop-filter:blur(8px)}
+#dv-game .how b{color:var(--ink)}
+#dv-game .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    backdrop-filter:blur(14px); box-shadow:0 18px 50px rgba(0,0,10,.45)}
+#dv-game .section-title{font-size:20px; font-weight:800; margin:0 0 4px}
+#dv-game .section-sub{color:var(--muted); font-size:14px; margin:0 0 16px; line-height:1.5}
+#dv-game .modes{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:22px}
+#dv-game .mode{text-align:left; color:var(--ink); background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px; backdrop-filter:blur(14px);
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}
+#dv-game .mode:hover{transform:translateY(-3px); border-color:var(--line2); box-shadow:0 16px 40px rgba(56,80,246,.25)}
+#dv-game .mode .m-name{font-size:19px; font-weight:800; display:flex; align-items:center; gap:8px}
+#dv-game .mode .m-meta{color:var(--cyan); font-family:"IBM Plex Mono",monospace; font-size:12.5px; margin:6px 0 8px}
+#dv-game .mode p{color:var(--muted); font-size:13.5px; line-height:1.5; margin:0}
+#dv-game .mode .m-go{margin-top:14px; font-weight:700; font-size:14px; color:var(--ink)}
+#dv-game .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+#dv-game .levels-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+#dv-game .lvl{padding:14px 16px}
+#dv-game .lvl .l-tag{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase}
+#dv-game .lvl .l-name{font-weight:800; font-size:16px; margin:3px 0 4px}
+#dv-game .lvl p{color:var(--muted); font-size:13px; margin:0; line-height:1.5}
+#dv-game .board{margin-top:12px; padding:20px}
+#dv-game .board-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+#dv-game .ghost{background:transparent; border:1px solid var(--line); color:var(--muted); border-radius:999px;
+    padding:8px 16px; font-size:13px; font-weight:600; min-height:38px}
+#dv-game .ghost:hover{color:var(--ink); border-color:var(--line2)}
+#dv-game .ghost.danger:hover{color:var(--red); border-color:var(--red)}
+#dv-game table{width:100%; border-collapse:collapse; font-size:14.5px}
+#dv-game th{color:var(--faint); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; text-align:left;
+    padding:10px 8px 8px; border-bottom:1px solid var(--line); font-weight:700}
+#dv-game td{padding:10px 8px; border-bottom:1px solid rgba(139,152,255,.1)}
+#dv-game tr:last-child td{border-bottom:none}
+#dv-game td.score{font-family:"IBM Plex Mono",monospace; font-weight:700; color:var(--amber)}
+#dv-game .rank-medal{font-family:"IBM Plex Mono",monospace; color:var(--cyan); font-weight:700}
+#dv-game .empty{color:var(--muted); text-align:center; padding:22px 10px; line-height:1.6}
+#dv-game .best-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+#dv-game .best-chip{flex:1 1 140px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:rgba(10,14,40,.5)}
+#dv-game .best-chip .b-label{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); font-weight:700}
+#dv-game .best-chip .b-val{font-family:"IBM Plex Mono",monospace; font-size:22px; font-weight:700; margin-top:2px}
+#dv-game .hidden{display:none !important}
+#dv-game .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+#dv-game .topbar .tb-title{font-weight:800; font-size:16px}
+#dv-game .topbar .tb-title span{color:var(--cyan)}
+#dv-game .tb-btns{display:flex; gap:8px}
+#dv-game .hud{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px}
+#dv-game .hud-cell{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:10px 14px; backdrop-filter:blur(10px)}
+#dv-game .hud-cell .h-label{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); font-weight:700}
+#dv-game .hud-cell .h-val{font-family:"IBM Plex Mono",monospace; font-size:24px; font-weight:700; line-height:1.25}
+#dv-game .hud-cell .h-val small{font-size:13px; color:var(--muted)}
+#dv-game #hud-streak.hot{color:var(--amber)}
+#dv-game .shields{letter-spacing:3px; font-size:19px !important}
+#dv-game .progress-track{height:8px; border-radius:99px; background:rgba(139,152,255,.16); overflow:hidden; margin-bottom:12px}
+#dv-game .progress-fill{height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink)); transition:width .45s ease}
+#dv-game .timer-row{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+#dv-game .timer-num{font-family:"IBM Plex Mono",monospace; font-size:30px; font-weight:700; min-width:76px; text-align:center;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:4px 8px}
+#dv-game .timer-num.low{color:var(--red); border-color:var(--red); animation:dv-game-pulse .5s ease-in-out infinite alternate}
+@keyframes dv-game-pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+#dv-game .timer-track{flex:1; height:12px; border-radius:99px; background:rgba(139,152,255,.16); overflow:hidden}
+#dv-game .timer-fill{height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,var(--green),var(--cyan));
+    transition:width .1s linear}
+#dv-game .timer-fill.low{background:linear-gradient(90deg,var(--red),var(--amber))}
+#dv-game .qcard{padding:24px}
+#dv-game .q-meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px}
+#dv-game .tag{font-size:12px; font-weight:700; letter-spacing:.06em; padding:5px 11px; border-radius:999px; border:1px solid var(--line2)}
+#dv-game .tag.cat{color:var(--cyan); border-color:rgba(34,211,238,.45); background:rgba(34,211,238,.08)}
+#dv-game .tag.lvl1{color:var(--green)}
+#dv-game .tag.lvl2{color:var(--amber)}
+#dv-game .tag.lvl3{color:var(--pink)}
+#dv-game .tag.qnum{color:var(--muted); margin-left:auto; font-family:"IBM Plex Mono",monospace}
+#dv-game .scenario{font-size:clamp(18px,3.4vw,23px); line-height:1.5; font-weight:600; margin:0 0 16px}
+#dv-game .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px}
+#dv-game .chip{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
+    border:1px dashed rgba(139,152,255,.4); border-radius:8px; padding:4px 9px}
+#dv-game .options{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+#dv-game .opt{display:flex; gap:13px; align-items:flex-start; text-align:left; width:100%;
+    background:rgba(13,18,48,.75); border:1.5px solid var(--line); color:var(--ink);
+    border-radius:16px; padding:16px; transition:border-color .15s, background .15s, transform .15s}
+#dv-game .opt:hover:not(:disabled){border-color:var(--cyan); transform:translateY(-2px)}
+#dv-game .opt:disabled{cursor:default; opacity:.92}
+#dv-game .opt .key{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:14px;
+    background:rgba(139,92,246,.2); border:1px solid rgba(139,92,246,.5); color:#c4b5fd}
+#dv-game .opt .o-name{font-weight:800; font-size:17px; line-height:1.25}
+#dv-game .opt .o-type{color:var(--muted); font-size:13px; margin-top:3px; line-height:1.4}
+#dv-game .opt.correct{border-color:var(--green); background:rgba(52,211,153,.13); box-shadow:0 0 0 1px var(--green), 0 10px 30px rgba(52,211,153,.18)}
+#dv-game .opt.correct .key{background:rgba(52,211,153,.25); border-color:var(--green); color:var(--green)}
+#dv-game .opt.wrong{border-color:var(--red); background:rgba(251,113,133,.12); animation:dv-game-shake .35s ease}
+#dv-game .opt.wrong .key{background:rgba(251,113,133,.22); border-color:var(--red); color:var(--red)}
+#dv-game .opt.dim{opacity:.45}
+@keyframes dv-game-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#dv-game .feedback{margin-top:16px; border-radius:16px; padding:18px; border:1px solid var(--line);
+    background:rgba(10,14,40,.65); display:none}
+#dv-game .feedback.show{display:block; animation:dv-game-rise .3s ease}
+@keyframes dv-game-rise{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+#dv-game .feedback.good{border-color:rgba(52,211,153,.55)}
+#dv-game .feedback.bad{border-color:rgba(251,113,133,.55)}
+#dv-game .fb-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px}
+#dv-game .fb-verdict{font-size:19px; font-weight:900}
+#dv-game .feedback.good .fb-verdict{color:var(--green)}
+#dv-game .feedback.bad .fb-verdict{color:var(--red)}
+#dv-game .fb-points{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--amber);
+    border:1px solid rgba(251,191,36,.45); border-radius:999px; padding:4px 11px}
+#dv-game .fb-why{color:#d6dbfb; line-height:1.65; margin:0 0 8px; font-size:15.5px}
+#dv-game .fb-trap{color:var(--muted); line-height:1.6; margin:0; font-size:14.5px}
+#dv-game .fb-trap b{color:var(--amber)}
+#dv-game .next-row{margin-top:18px; display:flex; justify-content:flex-end}
+#dv-game .primary{border:none; border-radius:999px; padding:14px 30px; font-size:16px; font-weight:800; color:#fff;
+    background:linear-gradient(92deg,#0891b2,var(--violet) 60%,var(--pink));
+    box-shadow:0 12px 32px rgba(124,58,237,.4); transition:transform .15s, box-shadow .15s}
+#dv-game .primary:hover{transform:translateY(-2px); box-shadow:0 16px 38px rgba(124,58,237,.55)}
+#dv-game .primary:disabled{opacity:.5; cursor:default; transform:none}
+#dv-game .overlay{position:absolute; inset:0; z-index:50; display:grid; place-items:center; padding:20px;
+    background:rgba(3,5,20,.78); backdrop-filter:blur(6px)}
+#dv-game .overlay-card{max-width:460px; width:100%; text-align:center; padding:34px 28px; animation:dv-game-rise .35s ease}
+#dv-game .overlay-card .ov-kicker{letter-spacing:.22em; text-transform:uppercase; font-size:12px; font-weight:700; color:var(--amber)}
+#dv-game .overlay-card h2{font-size:32px; margin:8px 0 10px; font-weight:900}
+#dv-game .overlay-card p{color:var(--muted); line-height:1.6; margin:0 0 20px}
+#dv-game .ov-bonus{font-family:"IBM Plex Mono",monospace; color:var(--amber); font-weight:700; margin-bottom:20px}
+#dv-game .result-hero{text-align:center; padding:30px 22px 24px}
+#dv-game .rank-kicker{letter-spacing:.22em; text-transform:uppercase; font-size:12px; font-weight:700; color:var(--cyan)}
+#dv-game .rank{font-size:clamp(30px,6vw,46px); font-weight:900; margin:8px 0 6px;
+    background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+#dv-game .final-score{font-family:"IBM Plex Mono",monospace; font-size:clamp(40px,9vw,64px); font-weight:700; color:var(--amber); line-height:1.1}
+#dv-game .final-score small{font-size:16px; color:var(--muted)}
+#dv-game .new-best{display:inline-block; margin-top:10px; color:#052e22; background:var(--green); font-weight:800;
+    border-radius:999px; padding:5px 14px; font-size:13px}
+#dv-game .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px}
+#dv-game .stat{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center; backdrop-filter:blur(10px)}
+#dv-game .stat .s-val{font-family:"IBM Plex Mono",monospace; font-size:24px; font-weight:700}
+#dv-game .stat .s-label{font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); font-weight:700; margin-top:3px}
+#dv-game .panel{padding:20px; margin-top:12px}
+#dv-game .bar-row{display:grid; grid-template-columns:150px 1fr 64px; gap:12px; align-items:center; margin:12px 0; font-size:14px}
+#dv-game .bar-track{height:10px; border-radius:99px; background:rgba(139,152,255,.16); overflow:hidden}
+#dv-game .bar-fill{height:100%; border-radius:99px; transition:width .6s ease}
+#dv-game .bar-num{font-family:"IBM Plex Mono",monospace; text-align:right; color:var(--muted)}
+#dv-game .save-row{display:flex; gap:10px; flex-wrap:wrap}
+#dv-game .save-row input{flex:1 1 200px; background:rgba(10,14,40,.7); border:1.5px solid var(--line); color:var(--ink);
+    border-radius:999px; padding:13px 20px; font-size:16px; font-family:inherit; min-height:48px}
+#dv-game .save-row input:focus{outline:none; border-color:var(--cyan)}
+#dv-game .saved-note{color:var(--green); font-weight:700; margin-top:12px; display:none}
+#dv-game .mistake{border:1px solid rgba(251,113,133,.3); background:rgba(251,113,133,.05);
+    border-radius:14px; padding:15px 17px; margin-top:10px}
+#dv-game .mistake .m-q{font-weight:700; line-height:1.5; margin:0 0 7px}
+#dv-game .mistake .m-a{font-size:14px; line-height:1.6; margin:0; color:var(--muted)}
+#dv-game .mistake .m-a b{color:var(--green)}
+#dv-game .mistake .m-a .yours{color:var(--red)}
+#dv-game .perfect{color:var(--green); font-weight:700; line-height:1.6}
+#dv-game .result-btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; justify-content:center}
+#dv-game .secondary{background:var(--panel); border:1.5px solid var(--line2); color:var(--ink); border-radius:999px;
+    padding:13px 26px; font-size:15px; font-weight:700}
+#dv-game .secondary:hover{border-color:var(--cyan)}
+#dv-game .toast{position:absolute; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px); z-index:70; background:#131a45; border:1px solid var(--line2); color:var(--ink);
+    border-radius:999px; padding:12px 22px; font-weight:700; font-size:14px; opacity:0; transition:.3s ease;
+    box-shadow:0 16px 40px rgba(0,0,10,.5); max-width:92vw; text-align:center}
+#dv-game .toast.show{transform:translate(-50%,0); opacity:1}
+#dv-game footer{text-align:center; color:var(--faint); font-size:13px; margin-top:30px; line-height:1.7}
+@media (max-width:720px){#dv-game .modes,#dv-game .levels-strip{grid-template-columns:1fr}
+#dv-game .options{grid-template-columns:1fr}
+#dv-game .hud{grid-template-columns:repeat(2,1fr)}
+#dv-game .stat-grid{grid-template-columns:repeat(2,1fr)}
+#dv-game .bar-row{grid-template-columns:104px 1fr 56px}
+#dv-game .qcard{padding:18px}
+#dv-game .tag.qnum{margin-left:0}
+#dv-game .hide-sm{display:none}
+#dv-game th:nth-child(5),#dv-game td:nth-child(5),#dv-game th:nth-child(6),#dv-game td:nth-child(6){display:none}
+#dv-game .board{padding:16px}
+#dv-game .topbar .tb-title{display:none}
+#dv-game .tb-btns{width:100%; justify-content:flex-end}
+#dv-game .ghost{white-space:nowrap; padding:8px 13px}}
+@media (prefers-reduced-motion:reduce){#dv-game, #dv-game *,#dv-game *::before,#dv-game *::after{animation-duration:.001s !important; transition-duration:.001s !important}
+#dv-game{scroll-behavior:auto}}
+#dv-game{position:relative;border-radius:28px;overflow:hidden;margin:1.2rem auto 2rem;max-width:1060px;border:1px solid rgba(139,152,255,.28);box-shadow:0 30px 80px rgba(5,2,30,.45)}
+#dv-game #stars,#dv-game #confetti{position:absolute}
+.game-seo{max-width:1060px;margin:0 auto 3rem;padding:0 1rem}
+

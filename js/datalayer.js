@@ -15,6 +15,7 @@
  *  queryExecuted   playground query run   (engine · duration · success)
  *  quizCompleted   quiz result via MutationObserver
  *  guideProgress   50% / 90% scroll depth on guide pages
+ *  gameStarted / gameCompleted   database game run (mode/score/accuracy)
  *
  * webInteraction.name convention  →  "{PageName}|{region}|{label}"
  *   e.g.  "DBV:Home|global-nav|Playground"
@@ -48,6 +49,7 @@ window.adobeDataLayer = window.adobeDataLayer || [];
     'agents.html':     { name: 'DBV:Agents',      section: 'Agents',     module: 'agentic-ai-lab',    subSection: 'build-an-agent'  },
     'architecture.html': { name: 'DBV:Architecture', section: 'Architecture', module: 'architecture', subSection: 'builder'         },
     'worlds.html':     { name: 'DBV:Worlds',      section: 'Worlds',     module: 'worlds',            subSection: 'learning-paths'  },
+    'game.html':       { name: 'DBV:Game',        section: 'Game',        module: 'database-game',    subSection: 'pick-the-right-database' },
     '404.html':        { name: 'DBV:404',         section: '404',        module: 'error-page',        subSection: ''                },
   };
   /* Directory pages (guides, generated database/compare/best/cheatsheet)
@@ -793,3 +795,14 @@ function _trackLearn() {
     );
   });
 }
+
+/* Database game events — dispatched by js/game.js as dv:game */
+document.addEventListener('dv:game', (e) => {
+  const d = e.detail || {};
+  if (d.event !== 'gameStarted' && d.event !== 'gameCompleted') return;
+  _ev(d.event, 'gameDetails', {
+    mode: d.mode || '', score: d.score ?? null, correct: d.correct ?? null,
+    answered: d.answered ?? null, bestStreak: d.bestStreak ?? null,
+    sourcePage: _DBV.name,
+  });
+});
