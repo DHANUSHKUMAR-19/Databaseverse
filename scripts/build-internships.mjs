@@ -37,7 +37,13 @@ export function internshipCard(l) {
     .filter(Boolean).map(esc).join(' · ');
   const stipend = l.stipend ? `<p class="intern-stipend"><b>Stipend:</b> ${esc(l.stipend)}</p>` : '';
   const skills = (l.skills || []).map(s => `<span>${esc(s)}</span>`).join('');
-  return `       <article class="pv-card glass intern-card" data-city="${esc(l.city)}" data-start="${esc(l.start)}" data-search="${esc(`${l.company} ${l.role} ${(l.skills || []).join(' ')}`.toLowerCase())}">
+  const track = [
+    `data-company="${esc(l.company)}"`, `data-role="${esc(l.role)}"`,
+    l.stipendMin ? `data-stipend-min="${l.stipendMin}"` : '',
+    l.stipendMax ? `data-stipend-max="${l.stipendMax}"` : '',
+    l.applyBy ? `data-apply-by="${esc(l.applyBy)}"` : '',
+  ].filter(Boolean).join(' ');
+  return `       <article class="pv-card glass intern-card" data-city="${esc(l.city)}" data-start="${esc(l.start)}" ${track} data-search="${esc(`${l.company} ${l.role} ${(l.skills || []).join(' ')}`.toLowerCase())}">
          <p class="intern-kicker">${esc(l.city)} · ${esc(l.startLabel)}</p>
          <h3>${esc(l.company)} — ${esc(l.role)}</h3>
          <p class="intern-meta">${meta}</p>

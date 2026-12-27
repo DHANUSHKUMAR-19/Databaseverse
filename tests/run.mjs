@@ -28,6 +28,7 @@ import { verse3dSuite } from './verse3d.mjs';
 import { nebulaSuite } from './nebula.mjs';
 import { verseOsSuite } from './verse-os.mjs';
 import { guidesSuite } from './guides.mjs';
+import { analyticsSuite } from './analytics.mjs';
 
 const started = Date.now();
 const t = createRunner();
@@ -56,6 +57,7 @@ await verse3dSuite(t);
 await nebulaSuite(t);
 await verseOsSuite(t);
 await guidesSuite(t);
+await analyticsSuite(t);
 await e2eSuite(t);
 
 const { fail } = t.summary();
