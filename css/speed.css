@@ -15,3 +15,12 @@
 #dv-speed table{width:100%;border-collapse:collapse;font-size:.92rem}
 #dv-speed td,#dv-speed th{padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
 @media(max-width:560px){#dv-speed .sp-card{padding:1rem}#dv-speed table{font-size:.8rem}}
+
+#dv-speed .sp-result{margin:1rem 0;padding:1.1rem;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(163,230,53,.18),rgba(34,211,238,.14));border:2px solid rgba(163,230,53,.55);box-shadow:0 0 0 4px rgba(163,230,53,.08),0 18px 40px rgba(0,0,0,.25)}
+#dv-speed .sp-result[hidden]{display:none}
+#dv-speed .sp-result-kicker{margin:0 0 .35rem;font-weight:800;letter-spacing:.02em}
+#dv-speed .sp-result-summary{margin:0 0 .9rem;font-size:clamp(1.25rem,4.5vw,1.8rem);font-weight:900;line-height:1.25}
+#dv-speed .sp-result-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+#dv-speed .sp-result-actions button{min-height:52px;font-weight:800}
+#dv-speed .sp-whats-btn{background:#25d366!important;color:#062b16!important;border:0}
+@media(max-width:560px){#dv-speed .sp-result-actions button{flex:1 1 100%}}
