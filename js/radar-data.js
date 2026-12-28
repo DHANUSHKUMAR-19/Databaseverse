@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-28",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-27",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."

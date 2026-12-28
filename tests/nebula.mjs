@@ -22,7 +22,8 @@ export async function nebulaSuite(t) {
     const css = read('css/nebula.css');
     const nav = read('js/nav.js');
     const partials = new Set(['nav.html', 'head.html', 'footer.html']);
-    const pages = allHtml().filter(f => !partials.has(f));
+    const standalone = new Set(['city.html', 'ride.html']); // immersive full-screen pages, inline styles by design
+    const pages = allHtml().filter(f => !partials.has(f) && !standalone.has(f));
     t.ok(pages.length >= 65, 'nebula: page count incl. generated', pages.length);
     for (const f of pages) {
       const s = read(f);
