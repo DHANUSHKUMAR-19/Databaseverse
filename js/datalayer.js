@@ -16,6 +16,7 @@
  *  quizCompleted   quiz result via MutationObserver
  *  guideProgress   50% / 90% scroll depth on guide pages
  *  gameStarted / gameCompleted   database game run (mode/score/accuracy)
+ *  speedTestStarted / speedTestCompleted   speed test (down/up/ping bands)
  *
  * webInteraction.name convention  →  "{PageName}|{region}|{label}"
  *   e.g.  "DBV:Home|global-nav|Playground"
@@ -49,6 +50,7 @@ window.adobeDataLayer = window.adobeDataLayer || [];
     'agents.html':     { name: 'DBV:Agents',      section: 'Agents',     module: 'agentic-ai-lab',    subSection: 'build-an-agent'  },
     'architecture.html': { name: 'DBV:Architecture', section: 'Architecture', module: 'architecture', subSection: 'builder'         },
     'worlds.html':     { name: 'DBV:Worlds',      section: 'Worlds',     module: 'worlds',            subSection: 'learning-paths'  },
+    'speed.html':      { name: 'DBV:SpeedTest', section: 'Tools', module: 'speed-test', subSection: 'internet-speed' },
     'game.html':       { name: 'DBV:Game',        section: 'Game',        module: 'database-game',    subSection: 'pick-the-right-database' },
     '404.html':        { name: 'DBV:404',         section: '404',        module: 'error-page',        subSection: ''                },
   };
@@ -803,6 +805,16 @@ document.addEventListener('dv:game', (e) => {
   _ev(d.event, 'gameDetails', {
     mode: d.mode || '', score: d.score ?? null, correct: d.correct ?? null,
     answered: d.answered ?? null, bestStreak: d.bestStreak ?? null,
+    sourcePage: _DBV.name,
+  });
+});
+
+/* Speed test events — dispatched by js/speed.js as dv:speed */
+document.addEventListener('dv:speed', (e) => {
+  const d = e.detail || {};
+  if (d.event !== 'speedTestStarted' && d.event !== 'speedTestCompleted') return;
+  _ev(d.event, 'speedDetails', {
+    downMbps: d.down ?? null, upMbps: d.up ?? null, pingMs: d.ping ?? null,
     sourcePage: _DBV.name,
   });
 });
