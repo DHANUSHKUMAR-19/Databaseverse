@@ -485,6 +485,7 @@ ${jsonLd ? `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</scri
     <li class="nav-item" data-nav="tools">
       <a class="nav-top" href="../tools.html">Tools</a><button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-label="Tools submenu"><span class="chev" aria-hidden="true">▾</span></button>
       <div class="subnav-wrap"><div class="subnav">
+          <a href="../speed.html"><b>⚡ Internet Speed Test</b><span>Download, upload, ping — free</span></a>
           <a href="../tools.html"><b>Developer Tools</b><span>Schema, regex, JSONPath, indexes</span></a>
           <a href="../architecture.html"><b>Architecture Builder</b><span>Design a stack for your app</span></a>
           <a href="../architecture.html#concept-labs"><b>Concept Labs</b><span>CAP, B-tree, JOIN & cache simulators</span></a>
@@ -867,7 +868,7 @@ export function generate() {
     ['/careers', 'daily', '0.9'], ['/internships', 'daily', '0.9'], ['/worlds', 'weekly', '0.8'],
     ['/data-engineering', 'weekly', '0.9'],
     ['/architecture', 'weekly', '0.8'], ['/playground', 'monthly', '0.8'],
-    ['/tools', 'monthly', '0.8'], ['/game', 'weekly', '0.8'], ['/play', 'weekly', '0.8'], ['/city', 'weekly', '0.8'], ['/ride', 'weekly', '0.8'],
+    ['/tools', 'monthly', '0.8'], ['/game', 'weekly', '0.8'], ['/play', 'weekly', '0.8'], ['/city', 'weekly', '0.8'], ['/ride', 'weekly', '0.8'], ['/speed', 'weekly', '0.9'],
     ['/database/', 'weekly', '0.9'], ['/compare/', 'weekly', '0.9'],
     ['/best-database-for/', 'weekly', '0.9'], ['/cheatsheets/', 'weekly', '0.9'],
     ['/guides/', 'weekly', '0.9'], ['/guides/internships-jan-feb-2027-bengaluru', 'weekly', '0.8'],

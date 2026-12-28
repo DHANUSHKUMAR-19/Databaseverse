@@ -78,9 +78,9 @@ export async function flagshipSuite(t) {
     const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const mainCanonicals = PAGES.map(p =>
       p === 'index' ? 'https://databaseverse.com/' : `https://databaseverse.com/${p}`);
-    t.eq([...locs].sort().join(','), [...mainCanonicals, 'https://databaseverse.com/city', 'https://databaseverse.com/ride', ...canonicals].sort().join(','),
+    t.eq([...locs].sort().join(','), [...mainCanonicals, 'https://databaseverse.com/city', 'https://databaseverse.com/ride', 'https://databaseverse.com/speed', ...canonicals].sort().join(','),
       'sitemap == main + generated canonicals');
-    t.eq(locs.length, 74, 'sitemap lists 74 URLs');
+    t.eq(locs.length, 75, 'sitemap lists 75 URLs');
 
     /* ── Generator idempotent ── */
     const hashAll = () => crypto.createHash('sha256')
