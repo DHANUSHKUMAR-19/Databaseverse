@@ -5,6 +5,7 @@ const $=id=>document.getElementById(id);
 const DOWN='https://speed.cloudflare.com/__down?bytes=';
 const UP='https://speed.cloudflare.com/__up';
 let running=false,last=null;
+const autostart=['1','true','yes'].includes((new URLSearchParams(location.search).get('autostart')||'').toLowerCase());
 const fmt=(n,d=1)=>n==null||!isFinite(n)?'—':Number(n).toFixed(d);
 function gauge(mbps){const v=Math.max(0,Math.min(1000,mbps||0));const ang=-90+(Math.log10(v+1)/3)*180;$('spNeedle').style.transform=`rotate(${ang}deg)`;$('spBig').textContent=fmt(mbps,mbps<10?2:1);}
 function phase(t,p){$('spPhase').textContent=t;$('spBar').style.width=(p||0)+'%';}
@@ -26,7 +27,7 @@ function uploadTest(){return new Promise(resolve=>{let loaded=0;const t0=perform
 function verdict(d){return d>=100?'Excellent — 4K streaming, big downloads, everything flies 🚀':d>=50?'Great — smooth 4K, gaming and video calls':d>=25?'Good — HD streaming and calls are comfortable':d>=10?'Okay — HD video works, big downloads take a while':'Slow — check Wi-Fi signal, restart router, or move closer';}
 function history(){try{return JSON.parse(localStorage.getItem('dv-speed-history')||'[]');}catch(e){return[];}}
 function renderHistory(){const h=history();$('spHistory').innerHTML=h.length?'<table><tr><th>When</th><th>↓ Mbps</th><th>↑ Mbps</th><th>Ping</th></tr>'+h.map(r=>`<tr><td>${new Date(r.at).toLocaleString()}</td><td>${fmt(r.down)}</td><td>${fmt(r.up)}</td><td>${fmt(r.ping,0)} ms</td></tr>`).join('')+'</table>':'<p>No tests yet on this device.</p>';}
-async function run(){if(running)return;running=true;$('spStart').disabled=true;$('spVerdict').textContent='';
+async function run(){if(running)return;running=true;$('spStart').disabled=true;$('spStart').textContent='⏳ Testing…';$('spVerdict').textContent='';const rp=$('spResultPanel');if(rp)rp.hidden=true;
  document.dispatchEvent(new CustomEvent('dv:speed',{detail:{event:'speedTestStarted'}}));
  try{const p=await pingTest();$('spPing').textContent=fmt(p.ping,0)+' ms';$('spJitter').textContent=fmt(p.jitter,0)+' ms';
   if(p.city||p.colo)$('spServer').textContent=`Nearest edge server: ${p.city||''} ${p.colo?'('+p.colo+')':''} — via Cloudflare's public speed endpoints. Your IP is not shown or stored.`;
@@ -34,14 +35,20 @@ async function run(){if(running)return;running=true;$('spStart').disabled=true;$
   const up=await uploadTest();$('spUp').textContent=up?fmt(up)+' Mbps':'— (blocked)';
   if(up)gauge(up);phase('Done ✓',100);$('spVerdict').textContent=verdict(down);
   last={at:Date.now(),down,up,ping:p.ping,jitter:p.jitter};
+  showResultPanel();
   const h=[last,...history()].slice(0,10);localStorage.setItem('dv-speed-history',JSON.stringify(h));renderHistory();
   document.dispatchEvent(new CustomEvent('dv:speed',{detail:{event:'speedTestCompleted',down:Math.round(down),up:up?Math.round(up):null,ping:Math.round(p.ping)}}));
  }catch(e){phase('Test failed — check connection / ad-blocker, then retry.',0);}
  running=false;$('spStart').disabled=false;$('spStart').textContent='↻ Run again';}
-function shareText(){return last?`My internet speed: ↓ ${fmt(last.down)} Mbps · ↑ ${fmt(last.up)} Mbps · ping ${fmt(last.ping,0)} ms — tested free on DatabaseVerse https://databaseverse.com/speed`:'Test your internet speed free: https://databaseverse.com/speed';}
+function showResultPanel(){const rp=$('spResultPanel');if(!rp||!last)return;$('spResultSummary').textContent=`↓ ${fmt(last.down)} Mbps · ↑ ${fmt(last.up)} Mbps · Ping ${fmt(last.ping,0)} ms · Jitter ${fmt(last.jitter,0)} ms`;rp.hidden=false;rp.scrollIntoView({behavior:'smooth',block:'center'});}
+function shareText(){return last?`My internet speed: ↓ ${fmt(last.down)} Mbps · ↑ ${fmt(last.up)} Mbps · ping ${fmt(last.ping,0)} ms — tested free on DatabaseVerse https://databaseverse.com/speed?autostart=1`:'Test your internet speed free: https://databaseverse.com/speed?autostart=1';}
 document.addEventListener('DOMContentLoaded',()=>{renderHistory();gauge(0);
  $('spStart').addEventListener('click',run);
  $('spCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText());$('spCopy').textContent='Copied ✓';}catch(e){}});
  $('spWhats').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank'));
  $('spShare').addEventListener('click',async()=>{if(navigator.share)try{await navigator.share({title:'My internet speed',text:shareText()});}catch(e){}else $('spCopy').click();});
+ const rw=$('spResultWhats');if(rw)rw.addEventListener('click',()=>$('spWhats').click());
+ const rc=$('spResultCopy');if(rc)rc.addEventListener('click',async()=>{await $('spCopy').click();rc.textContent='Copied ✓ — paste it in WhatsApp';});
+ const rs=$('spResultShare');if(rs)rs.addEventListener('click',()=>$('spShare').click());
+ if(autostart){document.body.classList.add('dv-speed-autostart');phase('Auto-starting your speed test…',2);$('spStart').textContent='⏳ Auto-starting…';setTimeout(()=>{const card=$('dv-speed');if(card)card.scrollIntoView({behavior:'smooth',block:'start'});run();},350);}
 });

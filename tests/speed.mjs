@@ -35,5 +35,13 @@ export async function speedSuite(t) {
     t.includes(dl, 'speedDetails', 'datalayer speed events');
     const css = read('css/speed.css');
     t.includes(css, '#dv-speed', 'speed css scoped');
+    t.includes(js, 'autostart', 'speed js autostart param');
+    t.includes(js, 'URLSearchParams', 'speed js parses query');
+    t.includes(js, 'showResultPanel', 'speed js shows result panel');
+    t.includes(html, 'spResultPanel', 'speed result panel');
+    t.includes(html, 'spResultWhats', 'speed result WhatsApp button');
+    t.includes(html, 'spResultCopy', 'speed result copy button');
+    t.includes(html, 'Send result on WhatsApp', 'speed prominent WhatsApp label');
+    t.includes(css, '.sp-result', 'speed result panel css');
   });
 }
