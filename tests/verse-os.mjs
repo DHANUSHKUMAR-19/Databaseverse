@@ -25,7 +25,8 @@ export async function verseOsSuite(t) {
 
     /* Layout layer on every page, loaded last */
     const partials = new Set(['nav.html', 'head.html', 'footer.html']);
-    const pages = allHtml().filter(f => !partials.has(f));
+    const standalone = new Set(['city.html', 'ride.html']); // immersive full-screen pages, inline styles by design
+    const pages = allHtml().filter(f => !partials.has(f) && !standalone.has(f));
     for (const f of pages) {
       const s = read(f);
       t.includes(s, 'verse-os.css?v=20261224g', `verse-os: layout layer on ${f}`);
