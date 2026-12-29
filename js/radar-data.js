@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-29",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-29",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-28",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -55,12 +59,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-41455v1",
-    "date": "2026-12-24",
+    "id": "arxiv-2612-42515v1",
+    "date": "2026-12-26",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+    "title": "Shape-Morphing Mechanisms with Freeform Plates",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -69,16 +73,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.41455v1"
+      "url": "https://arxiv.org/abs/2612.42515v1"
     }
   },
   {
-    "id": "arxiv-2612-41454v1",
-    "date": "2026-12-24",
+    "id": "arxiv-2612-42508v1",
+    "date": "2026-12-26",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+    "title": "RoboTisan: Robotic English-Wheel Forming with Vision-Language Planning and Online Adaptation",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -87,16 +91,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.41454v1"
+      "url": "https://arxiv.org/abs/2612.42508v1"
     }
   },
   {
-    "id": "arxiv-2612-41447v1",
-    "date": "2026-12-24",
+    "id": "arxiv-2612-42500v1",
+    "date": "2026-12-26",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Strongly Language-Centric Causal World Models",
+    "title": "Limits of peer review: Persistent misalignment with later scientific attention and methodological gaps",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -105,16 +109,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.41447v1"
+      "url": "https://arxiv.org/abs/2612.42500v1"
     }
   },
   {
-    "id": "arxiv-2612-41437v1",
-    "date": "2026-12-24",
+    "id": "arxiv-2612-42497v1",
+    "date": "2026-12-26",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+    "title": "Beyond Answer Correctness: Executable Derivation Faithfulness for Urban Spatial Reasoning",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -123,16 +127,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.41437v1"
+      "url": "https://arxiv.org/abs/2612.42497v1"
     }
   },
   {
-    "id": "arxiv-2612-41435v1",
-    "date": "2026-12-24",
+    "id": "arxiv-2612-42494v1",
+    "date": "2026-12-26",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+    "title": "Curvature-Aware Federated Edge Fine-Tuning: An Adaptive Sparse Framework with Fisher Information for Wireless Embodied Agents",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -141,7 +145,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.41435v1"
+      "url": "https://arxiv.org/abs/2612.42494v1"
     }
   },
   {

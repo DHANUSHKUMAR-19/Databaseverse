@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-28",
-  "fetchedAt": "2026-12-28T03:46:54.895Z",
+  "lastUpdated": "2026-12-29",
+  "fetchedAt": "2026-12-29T03:46:44.597Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,127 +21,126 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-senior-forward-deployed-engineer-118664",
-    "title": "Senior Forward Deployed Engineer",
-    "company": "Camunda",
-    "location": "Remote",
+    "id": "arbeitnow-remote-senior-product-engineer-germany-76337",
+    "title": "Senior Product Engineer (m/f/x)",
+    "company": "Makersite GmbH",
+    "location": "Remote job",
     "workType": "Remote",
     "level": "Senior",
     "category": "Backend",
     "tags": [
-      "Sales"
+      "Product",
+      "Remote"
     ],
-    "posted": "2026-12-27",
+    "posted": "2026-12-29",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-118664"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-product-engineer-germany-76337"
   },
   {
-    "id": "arbeitnow-remote-middle-senior-staff-site-reliability-engineer-k8s-46387",
-    "title": "Middle/Senior/Staff Site Reliability Engineer (K8s)",
-    "company": "Npv",
+    "id": "arbeitnow-remote-android-engineer-creative-app-146110",
+    "title": "Android Engineer - Creative App",
+    "company": "ElevenLabs",
     "location": "Remote",
     "workType": "Remote",
-    "level": "Senior+",
+    "level": "Mid",
     "category": "Backend",
     "tags": [
-      "PulsePoint"
+      "Engineering & Product"
     ],
-    "posted": "2026-12-27",
+    "posted": "2026-12-28",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/npv/remote-middle-senior-staff-site-reliability-engineer-k8s-46387"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-android-engineer-creative-app-146110"
   },
   {
-    "id": "arbeitnow-remote-senior-value-engineer-public-sector-227908",
-    "title": "Senior Value Engineer - Public Sector",
-    "company": "celonis",
+    "id": "arbeitnow-remote-mobile-engineer-elevenmusic-258275",
+    "title": "Mobile Engineer - ElevenMusic",
+    "company": "ElevenLabs",
     "location": "Remote",
     "workType": "Remote",
-    "level": "Senior",
+    "level": "Mid",
     "category": "Backend",
     "tags": [
-      "Value Engineering"
+      "Engineering & Product"
     ],
-    "posted": "2026-12-27",
+    "posted": "2026-12-28",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/celonis/remote-senior-value-engineer-public-sector-227908"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-mobile-engineer-elevenmusic-258275"
   },
   {
-    "id": "arbeitnow-remote-senior-management-technology-consultant-ai-focus-polizei-bundeswehr-20529",
-    "title": "Senior Management & Technology Consultant (AI-focus) - Polizei / Bundeswehr",
-    "company": "celonis",
+    "id": "arbeitnow-remote-full-stack-engineer-elevencreative-enterprise-74494",
+    "title": "Full-Stack Engineer - ElevenCreative Enterprise",
+    "company": "ElevenLabs",
     "location": "Remote",
     "workType": "Remote",
-    "level": "Senior",
+    "level": "Mid",
+    "category": "Full-stack",
+    "tags": [
+      "Engineering & Product"
+    ],
+    "posted": "2026-12-28",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-elevencreative-enterprise-74494"
+  },
+  {
+    "id": "arbeitnow-remote-full-stack-engineer-ads-engine-267944",
+    "title": "Full-Stack Engineer - Ads Engine",
+    "company": "ElevenLabs",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Full-stack",
+    "tags": [
+      "Engineering & Product"
+    ],
+    "posted": "2026-12-28",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-ads-engine-267944"
+  },
+  {
+    "id": "arbeitnow-remote-full-stack-engineer-creative-agents-126813",
+    "title": "Full-Stack Engineer - Creative Agents",
+    "company": "ElevenLabs",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Full-stack",
+    "tags": [
+      "Engineering & Product"
+    ],
+    "posted": "2026-12-28",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-creative-agents-126813"
+  },
+  {
+    "id": "arbeitnow-remote-lawyer-ai-expert-germany-455427",
+    "title": "Lawyer, AI Expert",
+    "company": "Weekday 1",
+    "location": "Germany",
+    "workType": "Remote",
+    "level": "Mid",
     "category": "AI/ML",
     "tags": [
-      "Value Engineering"
-    ],
-    "posted": "2026-12-27",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/celonis/remote-senior-management-technology-consultant-ai-focus-polizei-bundeswehr-205293"
-  },
-  {
-    "id": "arbeitnow-remote-data-analytics-engineer-bonn-203956",
-    "title": "Data Analytics Engineer (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Data",
-    "tags": [
-      "Customer Cluster Defense & Public Security",
+      "AI Training",
       "Remote"
     ],
-    "posted": "2026-12-27",
+    "posted": "2026-12-28",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-data-analytics-engineer-bonn-203956"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/weekday-1/remote-lawyer-ai-expert-germany-455427"
   },
   {
-    "id": "arbeitnow-remote-senior-gca-infrastructure-engineer-bonn-249790",
-    "title": "Senior GCA Infrastructure Engineer (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "DevOps",
-    "tags": [
-      "Customer Cluster Defense & Public Security",
-      "Remote"
-    ],
-    "posted": "2026-12-27",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-gca-infrastructure-engineer-bonn-249790"
-  },
-  {
-    "id": "arbeitnow-remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-62562",
-    "title": "Cloud DevSecOps Engineer – Software Supply Chain Security (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "Customer Cluster Defense & Public Security",
-      "Remote"
-    ],
-    "posted": "2026-12-27",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-62562"
-  },
-  {
-    "id": "arbeitnow-remote-developer-advocate-france-350338",
-    "title": "Developer Advocate (France)",
-    "company": "Adapty.io",
+    "id": "arbeitnow-remote-senior-software-engineer-database-query-performance-smithdb-261772",
+    "title": "Senior Software Engineer, Database Query Performance (SmithDB)",
+    "company": "LangChain",
     "location": "Remote",
     "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
+    "level": "Senior",
+    "category": "Database",
     "tags": [
-      "Adapty"
+      "Engineering"
     ],
-    "posted": "2026-12-27",
+    "posted": "2026-12-28",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/adaptyio/remote-developer-advocate-france-350338"
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/langchain/remote-senior-software-engineer-database-query-performance-smithdb-261772"
   },
   {
     "id": "arbeitnow-remote-software-test-engineer-bern-151541",
@@ -525,24 +524,19 @@ export const JOBS = [
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-monitoring-engineer-unisys-1139430"
   },
   {
-    "id": "remotive-2091138",
-    "title": "Senior React Full-stack Developer",
-    "company": "Lemon.io",
-    "location": "USA, Canada, South Africa, Morocco, Europe, APAC, Latin America (LATAM), Western Asia (Middle East)",
+    "id": "remoteok-1139421",
+    "title": "Manager, AI Implementation (Firm Library & Integrations)",
+    "company": "Thomson Reuters",
+    "location": "US Only",
     "workType": "Remote",
-    "level": "Senior",
+    "level": "Senior+",
     "category": "AI/ML",
     "tags": [
-      ".Net",
-      "android",
-      "AWS",
-      "C++",
-      "fullstack",
-      "golang"
+      "programming"
     ],
-    "posted": "2026-12-18",
-    "source": "Remotive",
-    "applyUrl": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138"
+    "posted": "2026-12-22",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-manager-ai-implementation-firm-library-integrations-thomson-reuters-1139421"
   },
   {
     "id": "remotive-2091045",
