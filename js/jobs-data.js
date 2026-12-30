@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-29",
-  "fetchedAt": "2026-12-29T03:46:44.597Z",
+  "lastUpdated": "2026-12-30",
+  "fetchedAt": "2026-12-30T03:46:49.986Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,101 +21,75 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-senior-product-engineer-germany-76337",
-    "title": "Senior Product Engineer (m/f/x)",
-    "company": "Makersite GmbH",
-    "location": "Remote job",
+    "id": "arbeitnow-remote-teamleiter-fur-haushaltshilfen-quereinsteiger-willkommen-bayern-89579",
+    "title": "Teamleiter für Haushaltshilfen (m/w/d) – Quereinsteiger willkommen!",
+    "company": "Agentur für Haushaltshilfe GmbH",
+    "location": "Homeoffice",
     "workType": "Remote",
-    "level": "Senior",
+    "level": "Mid",
     "category": "Backend",
     "tags": [
-      "Product",
+      "Teamleitung",
       "Remote"
     ],
     "posted": "2026-12-29",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-product-engineer-germany-76337"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/agentur-fur-haushaltshilfe-gmbh/remote-teamleiter-fur-haushaltshilfen-quereinsteiger-willkommen-bayern-89579"
   },
   {
-    "id": "arbeitnow-remote-android-engineer-creative-app-146110",
-    "title": "Android Engineer - Creative App",
-    "company": "ElevenLabs",
-    "location": "Remote",
+    "id": "arbeitnow-unpaid-internship-ai-stable-diffusion-generative-ai-image-generation-berlin-2916",
+    "title": "Unpaid Internship- AI-Stable diffusion & Generative AI Image generation",
+    "company": "IndieKidz GmbH",
+    "location": "Berlin",
     "workType": "Remote",
-    "level": "Mid",
+    "level": "Entry",
+    "category": "AI/ML",
+    "tags": [
+      "Remote",
+      "Data Scientist"
+    ],
+    "posted": "2026-12-29",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/indiekidz-gmbh/unpaid-internship-ai-stable-diffusion-generative-ai-image-generation-berlin-291649"
+  },
+  {
+    "id": "arbeitnow-remote-senior-elixir-engineer-germany-106507",
+    "title": "Senior Elixir Engineer",
+    "company": "Driftrock",
+    "location": "Germany",
+    "workType": "Remote",
+    "level": "Senior",
     "category": "Backend",
     "tags": [
-      "Engineering & Product"
+      "Engineering",
+      "Marketing and Advertising",
+      "Engineering Team",
+      "Remote"
     ],
-    "posted": "2026-12-28",
+    "posted": "2026-12-29",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-android-engineer-creative-app-146110"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/driftrock/remote-senior-elixir-engineer-germany-106507"
   },
   {
-    "id": "arbeitnow-remote-mobile-engineer-elevenmusic-258275",
-    "title": "Mobile Engineer - ElevenMusic",
-    "company": "ElevenLabs",
+    "id": "arbeitnow-remote-systems-engineering-manager-uk-government-and-public-sector-443736",
+    "title": "Systems Engineering Manager, UK Government and Public Sector.",
+    "company": "purestorage",
     "location": "Remote",
     "workType": "Remote",
-    "level": "Mid",
+    "level": "Senior+",
     "category": "Backend",
     "tags": [
-      "Engineering & Product"
+      "Sales"
     ],
-    "posted": "2026-12-28",
+    "posted": "2026-12-29",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-mobile-engineer-elevenmusic-258275"
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/purestorage/remote-systems-engineering-manager-uk-government-and-public-sector-443736"
   },
   {
-    "id": "arbeitnow-remote-full-stack-engineer-elevencreative-enterprise-74494",
-    "title": "Full-Stack Engineer - ElevenCreative Enterprise",
-    "company": "ElevenLabs",
-    "location": "Remote",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Full-stack",
-    "tags": [
-      "Engineering & Product"
-    ],
-    "posted": "2026-12-28",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-elevencreative-enterprise-74494"
-  },
-  {
-    "id": "arbeitnow-remote-full-stack-engineer-ads-engine-267944",
-    "title": "Full-Stack Engineer - Ads Engine",
-    "company": "ElevenLabs",
-    "location": "Remote",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Full-stack",
-    "tags": [
-      "Engineering & Product"
-    ],
-    "posted": "2026-12-28",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-ads-engine-267944"
-  },
-  {
-    "id": "arbeitnow-remote-full-stack-engineer-creative-agents-126813",
-    "title": "Full-Stack Engineer - Creative Agents",
-    "company": "ElevenLabs",
-    "location": "Remote",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Full-stack",
-    "tags": [
-      "Engineering & Product"
-    ],
-    "posted": "2026-12-28",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-creative-agents-126813"
-  },
-  {
-    "id": "arbeitnow-remote-lawyer-ai-expert-germany-455427",
+    "id": "arbeitnow-remote-lawyer-ai-expert-france-497775",
     "title": "Lawyer, AI Expert",
     "company": "Weekday 1",
-    "location": "Germany",
+    "location": "France",
     "workType": "Remote",
     "level": "Mid",
     "category": "AI/ML",
@@ -123,40 +97,132 @@ export const JOBS = [
       "AI Training",
       "Remote"
     ],
-    "posted": "2026-12-28",
+    "posted": "2026-12-29",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/weekday-1/remote-lawyer-ai-expert-germany-455427"
+    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/weekday-1/remote-lawyer-ai-expert-france-497775"
   },
   {
-    "id": "arbeitnow-remote-senior-software-engineer-database-query-performance-smithdb-261772",
-    "title": "Senior Software Engineer, Database Query Performance (SmithDB)",
-    "company": "LangChain",
-    "location": "Remote",
+    "id": "arbeitnow-remote-senior-elixir-engineer-netherlands-415664",
+    "title": "Senior Elixir Engineer",
+    "company": "Driftrock",
+    "location": "Netherlands",
     "workType": "Remote",
     "level": "Senior",
-    "category": "Database",
-    "tags": [
-      "Engineering"
-    ],
-    "posted": "2026-12-28",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/langchain/remote-senior-software-engineer-database-query-performance-smithdb-261772"
-  },
-  {
-    "id": "arbeitnow-remote-software-test-engineer-bern-151541",
-    "title": "Software Test Engineer",
-    "company": "SwissPeak Partners GmbH",
-    "location": "Remote job",
-    "workType": "Remote",
-    "level": "Mid",
     "category": "Backend",
     "tags": [
-      "Software Engineering",
+      "Engineering",
+      "Marketing and Advertising",
+      "Engineering Team",
       "Remote"
     ],
-    "posted": "2026-12-27",
+    "posted": "2026-12-29",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/remote-software-test-engineer-bern-151541"
+    "applyUrl": "https://www.arbeitnow.nl/jobs/companies/driftrock/remote-senior-elixir-engineer-netherlands-415664"
+  },
+  {
+    "id": "remoteok-1139563",
+    "title": "Product Manager - AI Inference & Model Serving",
+    "company": "Mirantis",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "product"
+    ],
+    "posted": "2026-12-29",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-model-serving-mirantis-1139563"
+  },
+  {
+    "id": "remoteok-1139562",
+    "title": "Product Manager, AI Inference Infrastructure",
+    "company": "Mirantis",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "AI/ML",
+    "tags": [
+      "product"
+    ],
+    "posted": "2026-12-29",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562"
+  },
+  {
+    "id": "remoteok-1139560",
+    "title": "Specialist Adoption Architect",
+    "company": "Red Hat",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-28",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560"
+  },
+  {
+    "id": "remoteok-1139558",
+    "title": "Cloud Services Software Engineer",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-28",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558"
+  },
+  {
+    "id": "remoteok-1139549",
+    "title": "Senior HPC Networking Engineer",
+    "company": "Mirantis",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "customer support"
+    ],
+    "posted": "2026-12-28",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-hpc-networking-engineer-mirantis-1139549"
+  },
+  {
+    "id": "remoteok-1139548",
+    "title": "Principal Specialist Sales Engineer, Zero Trust Branch - South/East Majors",
+    "company": "Zscaler",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "Backend",
+    "tags": [
+      "customer support"
+    ],
+    "posted": "2026-12-28",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-specialist-sales-engineer-zero-trust-branch-south-east-majors-zscaler-1139548"
+  },
+  {
+    "id": "remoteok-1139541",
+    "title": "Senior Director of Engineering, Security Solutions (AI-First)",
+    "company": "PDI Technologies",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "AI/ML",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-28",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541"
   },
   {
     "id": "remoteok-1139534",
@@ -464,21 +530,6 @@ export const JOBS = [
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-software-engineer-cloud-networking-vultr-1139450"
   },
   {
-    "id": "remoteok-1139441",
-    "title": "Staff Software Engineer - Backend",
-    "company": "agiloft",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "product"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-backend-agiloft-1139441"
-  },
-  {
     "id": "remoteok-1139438",
     "title": "Solutions Engineer Management (India, Bangalore, Remote)",
     "company": "Broadcom",
@@ -492,51 +543,6 @@ export const JOBS = [
     "posted": "2026-12-22",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-engineer-management-india-bangalore-remote-broadcom-1139438"
-  },
-  {
-    "id": "remoteok-1139431",
-    "title": "Audit/Accounting AI Solutions Specialist",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "finance"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431"
-  },
-  {
-    "id": "remoteok-1139430",
-    "title": "Monitoring Engineer",
-    "company": "Unisys",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-monitoring-engineer-unisys-1139430"
-  },
-  {
-    "id": "remoteok-1139421",
-    "title": "Manager, AI Implementation (Firm Library & Integrations)",
-    "company": "Thomson Reuters",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "AI/ML",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-22",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-manager-ai-implementation-firm-library-integrations-thomson-reuters-1139421"
   },
   {
     "id": "remotive-2091045",

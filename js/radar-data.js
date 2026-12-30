@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-29",
+  "lastUpdated": "2026-12-30",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-30",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-29",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -59,12 +63,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-42515v1",
-    "date": "2026-12-26",
+    "id": "arxiv-2612-45942v1",
+    "date": "2026-12-29",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Shape-Morphing Mechanisms with Freeform Plates",
+    "title": "Why Do LLM Guardrails Overturn Correct Decisions? Diagnosing and Repairing Late-Layer Errors",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -73,16 +77,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.42515v1"
+      "url": "https://arxiv.org/abs/2612.45942v1"
     }
   },
   {
-    "id": "arxiv-2612-42508v1",
-    "date": "2026-12-26",
+    "id": "arxiv-2612-45929v1",
+    "date": "2026-12-29",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "RoboTisan: Robotic English-Wheel Forming with Vision-Language Planning and Online Adaptation",
+    "title": "Self-Editing of Small Open-Weight Language Models with Trial Forward Passes",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -91,16 +95,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.42508v1"
+      "url": "https://arxiv.org/abs/2612.45929v1"
     }
   },
   {
-    "id": "arxiv-2612-42500v1",
-    "date": "2026-12-26",
+    "id": "arxiv-2612-45924v1",
+    "date": "2026-12-29",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Limits of peer review: Persistent misalignment with later scientific attention and methodological gaps",
+    "title": "Scalable photonic neural processing on networking chiplets",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -109,16 +113,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.42500v1"
+      "url": "https://arxiv.org/abs/2612.45924v1"
     }
   },
   {
-    "id": "arxiv-2612-42497v1",
-    "date": "2026-12-26",
+    "id": "arxiv-2612-45923v1",
+    "date": "2026-12-29",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Beyond Answer Correctness: Executable Derivation Faithfulness for Urban Spatial Reasoning",
+    "title": "Evaluating Fluency and Knowledge Transfer in LLM Weight Editing",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -127,16 +131,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.42497v1"
+      "url": "https://arxiv.org/abs/2612.45923v1"
     }
   },
   {
-    "id": "arxiv-2612-42494v1",
-    "date": "2026-12-26",
+    "id": "arxiv-2612-45919v1",
+    "date": "2026-12-29",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Curvature-Aware Federated Edge Fine-Tuning: An Adaptive Sparse Framework with Fisher Information for Wireless Embodied Agents",
+    "title": "Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -145,7 +149,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.42494v1"
+      "url": "https://arxiv.org/abs/2612.45919v1"
     }
   },
   {
