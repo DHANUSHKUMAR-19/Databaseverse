@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-30",
-  "fetchedAt": "2026-12-30T03:46:49.986Z",
+  "lastUpdated": "2026-12-31",
+  "fetchedAt": "2026-12-31T03:47:13.958Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,103 +21,225 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-teamleiter-fur-haushaltshilfen-quereinsteiger-willkommen-bayern-89579",
-    "title": "Teamleiter für Haushaltshilfen (m/w/d) – Quereinsteiger willkommen!",
-    "company": "Agentur für Haushaltshilfe GmbH",
+    "id": "arbeitnow-remote-forward-deployed-ai-engineer-koln-288044",
+    "title": "Forward Deployed AI Engineer (m/w/d)",
+    "company": "ANGEHEUERT GmbH",
     "location": "Homeoffice",
     "workType": "Remote",
     "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "Teamleitung",
-      "Remote"
-    ],
-    "posted": "2026-12-29",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/agentur-fur-haushaltshilfe-gmbh/remote-teamleiter-fur-haushaltshilfen-quereinsteiger-willkommen-bayern-89579"
-  },
-  {
-    "id": "arbeitnow-unpaid-internship-ai-stable-diffusion-generative-ai-image-generation-berlin-2916",
-    "title": "Unpaid Internship- AI-Stable diffusion & Generative AI Image generation",
-    "company": "IndieKidz GmbH",
-    "location": "Berlin",
-    "workType": "Remote",
-    "level": "Entry",
     "category": "AI/ML",
     "tags": [
-      "Remote",
-      "Data Scientist"
+      "IT",
+      "Remote"
     ],
-    "posted": "2026-12-29",
+    "posted": "2026-12-31",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/indiekidz-gmbh/unpaid-internship-ai-stable-diffusion-generative-ai-image-generation-berlin-291649"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/angeheuert-gmbh/remote-forward-deployed-ai-engineer-koln-288044"
   },
   {
-    "id": "arbeitnow-remote-senior-elixir-engineer-germany-106507",
-    "title": "Senior Elixir Engineer",
-    "company": "Driftrock",
+    "id": "arbeitnow-remote-senior-python-backend-engineer-berlin-282242",
+    "title": "Senior Python Backend Engineer (m/f/x)",
+    "company": "Makersite GmbH",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "Technology",
+      "Remote"
+    ],
+    "posted": "2026-12-30",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-python-backend-engineer-berlin-282242"
+  },
+  {
+    "id": "arbeitnow-remote-senior-endpoint-management-engineer-germany-448314",
+    "title": "Senior Endpoint Management Engineer",
+    "company": "Fioneer",
     "location": "Germany",
     "workType": "Remote",
     "level": "Senior",
     "category": "Backend",
     "tags": [
-      "Engineering",
-      "Marketing and Advertising",
-      "Engineering Team",
+      "Information Technology",
+      "Information Technology and Services",
+      "Corporate Functions",
       "Remote"
     ],
-    "posted": "2026-12-29",
+    "posted": "2026-12-30",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/driftrock/remote-senior-elixir-engineer-germany-106507"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/fioneer/remote-senior-endpoint-management-engineer-germany-448314"
   },
   {
-    "id": "arbeitnow-remote-systems-engineering-manager-uk-government-and-public-sector-443736",
-    "title": "Systems Engineering Manager, UK Government and Public Sector.",
-    "company": "purestorage",
-    "location": "Remote",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "Sales"
-    ],
-    "posted": "2026-12-29",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/purestorage/remote-systems-engineering-manager-uk-government-and-public-sector-443736"
-  },
-  {
-    "id": "arbeitnow-remote-lawyer-ai-expert-france-497775",
-    "title": "Lawyer, AI Expert",
-    "company": "Weekday 1",
-    "location": "France",
+    "id": "arbeitnow-forward-deployed-ai-engineer-berlin-235448",
+    "title": "Forward Deployed AI Engineer (m/w/d)",
+    "company": "ANGEHEUERT GmbH Personalberatung",
+    "location": "Berlin",
     "workType": "Remote",
     "level": "Mid",
     "category": "AI/ML",
     "tags": [
-      "AI Training",
-      "Remote"
+      "Remote",
+      "System and Network Administration"
     ],
-    "posted": "2026-12-29",
+    "posted": "2026-12-30",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/weekday-1/remote-lawyer-ai-expert-france-497775"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/angeheuert-gmbh-personalberatung/forward-deployed-ai-engineer-berlin-235448"
   },
   {
-    "id": "arbeitnow-remote-senior-elixir-engineer-netherlands-415664",
-    "title": "Senior Elixir Engineer",
-    "company": "Driftrock",
-    "location": "Netherlands",
+    "id": "arbeitnow-remote-ai-solution-architect-nurnberg-mittelfranken-283613",
+    "title": "AI Solution Architect (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
     "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
+    "level": "Senior+",
+    "category": "AI/ML",
     "tags": [
-      "Engineering",
-      "Marketing and Advertising",
-      "Engineering Team",
+      "Customer Cluster Environment",
+      "Transportation & Energy",
       "Remote"
     ],
-    "posted": "2026-12-29",
+    "posted": "2026-12-30",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.nl/jobs/companies/driftrock/remote-senior-elixir-engineer-netherlands-415664"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-ai-solution-architect-nurnberg-mittelfranken-283613"
+  },
+  {
+    "id": "arbeitnow-remote-senior-oracle-data-engineer-karlsruhe-192686",
+    "title": "Senior Oracle Data Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Data",
+    "tags": [
+      "Customer Cluster Finance",
+      "Remote"
+    ],
+    "posted": "2026-12-30",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-oracle-data-engineer-karlsruhe-192686"
+  },
+  {
+    "id": "arbeitnow-remote-technical-support-engineer-l2-paris-110201",
+    "title": "Technical Support Engineer, L2",
+    "company": "Lemonway",
+    "location": "Poste à distance",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "Operations",
+      "Remote"
+    ],
+    "posted": "2026-12-30",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/lemonway/remote-technical-support-engineer-l2-paris-110201"
+  },
+  {
+    "id": "arbeitnow-remote-sps-software-engineer-industrieautomation-80-100-lenzburg-286179",
+    "title": "SPS-Software Engineer Industrieautomation 80-100% (m/w/x)",
+    "company": "Autexis AG",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "Process",
+      "Remote"
+    ],
+    "posted": "2026-12-30",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/autexis-ag/remote-sps-software-engineer-industrieautomation-80-100-lenzburg-286179"
+  },
+  {
+    "id": "remoteok-1139586",
+    "title": "Lead Salesforce Developer",
+    "company": "Fundingo",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "DevOps",
+    "tags": [
+      "salesforce",
+      "dev",
+      "design",
+      "infosec",
+      "education",
+      "consulting"
+    ],
+    "posted": "2026-12-30",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-lead-salesforce-developer-fundingo-1139586"
+  },
+  {
+    "id": "remoteok-1139578",
+    "title": "Founding Software Engineer",
+    "company": "Neuroscale AI",
+    "location": "Remote",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Full-stack",
+    "tags": [
+      "dev",
+      "design",
+      "saas",
+      "react",
+      "redis",
+      "hr"
+    ],
+    "posted": "2026-12-29",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578"
+  },
+  {
+    "id": "remoteok-1139577",
+    "title": "Staff DevOps Eng",
+    "company": "Ad Hoc",
+    "location": "Mc Lean",
+    "workType": "Remote",
+    "level": "Senior+",
+    "category": "DevOps",
+    "tags": [
+      "design",
+      "ansible",
+      "sys admin",
+      "infosec",
+      "technical",
+      "customer support"
+    ],
+    "posted": "2026-12-29",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-staff-devops-eng-ad-hoc-1139577"
+  },
+  {
+    "id": "remoteok-1139576",
+    "title": "Senior Software Engineer - Distributed Systems Engineer, EDA Infrastructure",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-29",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-distributed-systems-engineer-eda-infrastructure-nvidia-1139576"
+  },
+  {
+    "id": "remoteok-1139573",
+    "title": "System Software Engineer",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-29",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-system-software-engineer-nvidia-1139573"
   },
   {
     "id": "remoteok-1139563",
@@ -258,21 +380,6 @@ export const JOBS = [
     "posted": "2026-12-26",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530"
-  },
-  {
-    "id": "remoteok-1139529",
-    "title": "Program Manager, Customer Data & AI Enablement",
-    "company": "Thomson Reuters",
-    "location": "Canada Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "AI/ML",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-25",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-program-manager-customer-data-ai-enablement-thomson-reuters-1139529"
   },
   {
     "id": "remoteok-1139527",
@@ -438,96 +545,6 @@ export const JOBS = [
     "posted": "2026-12-23",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-staff-software-engineer-r14418-oportun-1139447"
-  },
-  {
-    "id": "remoteok-1139484",
-    "title": "Senior Linux Security Engineer",
-    "company": "eBay",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-linux-security-engineer-ebay-1139484"
-  },
-  {
-    "id": "remoteok-1139476",
-    "title": "Principal Solutions Engineer, Amazon Connect",
-    "company": "CDW",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-solutions-engineer-amazon-connect-cdw-1139476"
-  },
-  {
-    "id": "remoteok-1139457",
-    "title": "System Software Integration and CI Engineer",
-    "company": "NVIDIA",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-system-software-integration-and-ci-engineer-nvidia-1139457"
-  },
-  {
-    "id": "remoteok-1139454",
-    "title": "VP, AI Safety",
-    "company": "CrowdStrike",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-vp-ai-safety-crowdstrike-1139454"
-  },
-  {
-    "id": "remoteok-1139451",
-    "title": "Senior Forward Deployed Engineer",
-    "company": "Vultr",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-forward-deployed-engineer-vultr-1139451"
-  },
-  {
-    "id": "remoteok-1139450",
-    "title": "Principal Software Engineer Cloud Networking",
-    "company": "Vultr",
-    "location": "US Only",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "DevOps",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-principal-software-engineer-cloud-networking-vultr-1139450"
   },
   {
     "id": "remoteok-1139438",
