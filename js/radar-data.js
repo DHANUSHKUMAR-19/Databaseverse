@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2026-12-31",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-30",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -63,12 +67,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-45942v1",
-    "date": "2026-12-29",
+    "id": "arxiv-2612-47763v1",
+    "date": "2026-12-30",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Why Do LLM Guardrails Overturn Correct Decisions? Diagnosing and Repairing Late-Layer Errors",
+    "title": "From $\\mathcal{A}$ to $(\\mathcal{A} \\mid \\boldsymbol{s})$: State-Conditioned Optimization Algorithm Design with Large Language Models",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -77,16 +81,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.45942v1"
+      "url": "https://arxiv.org/abs/2612.47763v1"
     }
   },
   {
-    "id": "arxiv-2612-45929v1",
-    "date": "2026-12-29",
+    "id": "arxiv-2612-47759v1",
+    "date": "2026-12-30",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Self-Editing of Small Open-Weight Language Models with Trial Forward Passes",
+    "title": "SQLAct: SQL as the Action Space for Web Agents",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -95,16 +99,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.45929v1"
+      "url": "https://arxiv.org/abs/2612.47759v1"
     }
   },
   {
-    "id": "arxiv-2612-45924v1",
-    "date": "2026-12-29",
+    "id": "arxiv-2612-47757v1",
+    "date": "2026-12-30",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Scalable photonic neural processing on networking chiplets",
+    "title": "AirDive: Selective Corrections for Frozen Robot Policies",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -113,16 +117,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.45924v1"
+      "url": "https://arxiv.org/abs/2612.47757v1"
     }
   },
   {
-    "id": "arxiv-2612-45923v1",
-    "date": "2026-12-29",
+    "id": "arxiv-2612-47753v1",
+    "date": "2026-12-30",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Evaluating Fluency and Knowledge Transfer in LLM Weight Editing",
+    "title": "Predictive Energy-Based Attractors for Open-Ended Streaming Visual Memory",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -131,16 +135,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.45923v1"
+      "url": "https://arxiv.org/abs/2612.47753v1"
     }
   },
   {
-    "id": "arxiv-2612-45919v1",
-    "date": "2026-12-29",
+    "id": "arxiv-2612-47747v1",
+    "date": "2026-12-30",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging",
+    "title": "Placement, Not Variance: Redefining the Axis of Security for Multi-Agent AI Systems",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -149,7 +153,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.45919v1"
+      "url": "https://arxiv.org/abs/2612.47747v1"
     }
   },
   {
