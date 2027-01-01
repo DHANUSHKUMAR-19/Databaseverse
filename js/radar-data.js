@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2027-01-01",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2026-12-31",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -55,10 +59,6 @@ export const RADAR_META = {
     {
       "date": "2026-12-21",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
-    },
-    {
-      "date": "2026-12-20",
-      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
     }
   ]
 };
@@ -67,12 +67,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-47763v1",
-    "date": "2026-12-30",
+    "id": "arxiv-2612-50228v1",
+    "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "From $\\mathcal{A}$ to $(\\mathcal{A} \\mid \\boldsymbol{s})$: State-Conditioned Optimization Algorithm Design with Large Language Models",
+    "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -81,16 +81,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.47763v1"
+      "url": "https://arxiv.org/abs/2612.50228v1"
     }
   },
   {
-    "id": "arxiv-2612-47759v1",
-    "date": "2026-12-30",
+    "id": "arxiv-2612-50226v1",
+    "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "SQLAct: SQL as the Action Space for Web Agents",
+    "title": "When Memory Misleads: Learning Task-Conditioned Applicability for Reliable Conversational Memory",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -99,16 +99,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.47759v1"
+      "url": "https://arxiv.org/abs/2612.50226v1"
     }
   },
   {
-    "id": "arxiv-2612-47757v1",
-    "date": "2026-12-30",
+    "id": "arxiv-2612-50218v1",
+    "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "AirDive: Selective Corrections for Frozen Robot Policies",
+    "title": "$μ$AP: Feature Learning with Standard Attention in the Infinite-Width Limit",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -117,16 +117,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.47757v1"
+      "url": "https://arxiv.org/abs/2612.50218v1"
     }
   },
   {
-    "id": "arxiv-2612-47753v1",
-    "date": "2026-12-30",
+    "id": "arxiv-2612-50213v1",
+    "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Predictive Energy-Based Attractors for Open-Ended Streaming Visual Memory",
+    "title": "E-CONAN Framework for Evaluating Textual Generative Models",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -135,16 +135,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.47753v1"
+      "url": "https://arxiv.org/abs/2612.50213v1"
     }
   },
   {
-    "id": "arxiv-2612-47747v1",
-    "date": "2026-12-30",
+    "id": "arxiv-2612-50198v1",
+    "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Placement, Not Variance: Redefining the Axis of Security for Multi-Agent AI Systems",
+    "title": "Superhuman AI for real-world multiplayer poker",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -153,7 +153,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.47747v1"
+      "url": "https://arxiv.org/abs/2612.50198v1"
     }
   },
   {

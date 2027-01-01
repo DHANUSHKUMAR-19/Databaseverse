@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2026-12-31",
-  "fetchedAt": "2026-12-31T03:47:13.958Z",
+  "lastUpdated": "2027-01-01",
+  "fetchedAt": "2027-01-01T03:46:44.932Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,135 +21,164 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-forward-deployed-ai-engineer-koln-288044",
-    "title": "Forward Deployed AI Engineer (m/w/d)",
-    "company": "ANGEHEUERT GmbH",
+    "id": "arbeitnow-remote-data-analytics-engineer-bonn-237718",
+    "title": "Data Analytics Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
     "location": "Homeoffice",
     "workType": "Remote",
     "level": "Mid",
-    "category": "AI/ML",
+    "category": "Data",
     "tags": [
-      "IT",
+      "Customer Cluster Defense & Public Security",
+      "Remote"
+    ],
+    "posted": "2027-01-01",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-data-analytics-engineer-bonn-237718"
+  },
+  {
+    "id": "arbeitnow-remote-senior-gca-infrastructure-engineer-bonn-66362",
+    "title": "Senior GCA Infrastructure Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "DevOps",
+    "tags": [
+      "Customer Cluster Defense & Public Security",
+      "Remote"
+    ],
+    "posted": "2027-01-01",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-gca-infrastructure-engineer-bonn-66362"
+  },
+  {
+    "id": "arbeitnow-remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-274944",
+    "title": "Cloud DevSecOps Engineer – Software Supply Chain Security (m/w/d)",
+    "company": "virtual7 GmbH",
+    "location": "Homeoffice",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "Customer Cluster Defense & Public Security",
+      "Remote"
+    ],
+    "posted": "2027-01-01",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-274944"
+  },
+  {
+    "id": "arbeitnow-remote-quality-engineer-software-testing-abnahme-koln-152464",
+    "title": "Quality Engineer – Software Testing & Abnahme (w/m/d)",
+    "company": "Timetoact Group",
+    "location": "Köln",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "Professional",
+      "Engineering",
+      "Remote",
+      "Kontakt Thomas",
+      "intern",
+      "Benefits Standard"
+    ],
+    "posted": "2026-12-31",
+    "source": "Arbeitnow",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/timetoact-group/remote-quality-engineer-software-testing-abnahme-koln-152464"
+  },
+  {
+    "id": "arbeitnow-remote-software-test-engineer-bern-281286",
+    "title": "Software Test Engineer",
+    "company": "SwissPeak Partners GmbH",
+    "location": "Remote job",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "Backend",
+    "tags": [
+      "Software Engineering",
       "Remote"
     ],
     "posted": "2026-12-31",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/angeheuert-gmbh/remote-forward-deployed-ai-engineer-koln-288044"
+    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/remote-software-test-engineer-bern-281286"
   },
   {
-    "id": "arbeitnow-remote-senior-python-backend-engineer-berlin-282242",
-    "title": "Senior Python Backend Engineer (m/f/x)",
-    "company": "Makersite GmbH",
-    "location": "Remote job",
+    "id": "arbeitnow-remote-junior-system-engineer-apeldoorn-191996",
+    "title": "Junior System Engineer",
+    "company": "The Trainee Company",
+    "location": "Werken op afstand",
     "workType": "Remote",
-    "level": "Senior",
+    "level": "Entry",
     "category": "Backend",
     "tags": [
-      "Technology",
+      "Business & ICT",
       "Remote"
     ],
-    "posted": "2026-12-30",
+    "posted": "2026-12-31",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-python-backend-engineer-berlin-282242"
+    "applyUrl": "https://www.arbeitnow.nl/jobs/companies/the-trainee-company/remote-junior-system-engineer-apeldoorn-191996"
   },
   {
-    "id": "arbeitnow-remote-senior-endpoint-management-engineer-germany-448314",
-    "title": "Senior Endpoint Management Engineer",
-    "company": "Fioneer",
-    "location": "Germany",
-    "workType": "Remote",
-    "level": "Senior",
-    "category": "Backend",
-    "tags": [
-      "Information Technology",
-      "Information Technology and Services",
-      "Corporate Functions",
-      "Remote"
-    ],
-    "posted": "2026-12-30",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/fioneer/remote-senior-endpoint-management-engineer-germany-448314"
-  },
-  {
-    "id": "arbeitnow-forward-deployed-ai-engineer-berlin-235448",
-    "title": "Forward Deployed AI Engineer (m/w/d)",
-    "company": "ANGEHEUERT GmbH Personalberatung",
-    "location": "Berlin",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "Remote",
-      "System and Network Administration"
-    ],
-    "posted": "2026-12-30",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/angeheuert-gmbh-personalberatung/forward-deployed-ai-engineer-berlin-235448"
-  },
-  {
-    "id": "arbeitnow-remote-ai-solution-architect-nurnberg-mittelfranken-283613",
-    "title": "AI Solution Architect (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
+    "id": "remoteok-1139602",
+    "title": "Sr. Principal Engineer, Frontier Agentic AI (Remote)",
+    "company": "CrowdStrike",
+    "location": "US Only",
     "workType": "Remote",
     "level": "Senior+",
     "category": "AI/ML",
     "tags": [
-      "Customer Cluster Environment",
-      "Transportation & Energy",
-      "Remote"
+      "devops"
     ],
     "posted": "2026-12-30",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-ai-solution-architect-nurnberg-mittelfranken-283613"
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-sr-principal-engineer-frontier-agentic-ai-remote-crowdstrike-1139602"
   },
   {
-    "id": "arbeitnow-remote-senior-oracle-data-engineer-karlsruhe-192686",
-    "title": "Senior Oracle Data Engineer (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
+    "id": "remoteok-1139601",
+    "title": "DevOps Engineer (US Remote)",
+    "company": "Motorola Solutions",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "DevOps",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-30",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-devops-engineer-us-remote-motorola-solutions-1139601"
+  },
+  {
+    "id": "remoteok-1139594",
+    "title": "Senior COBOL Programmer, zOS Mainframe",
+    "company": "Unisys",
+    "location": "US Only",
     "workType": "Remote",
     "level": "Senior",
-    "category": "Data",
+    "category": "Backend",
     "tags": [
-      "Customer Cluster Finance",
-      "Remote"
+      "programming"
     ],
     "posted": "2026-12-30",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-oracle-data-engineer-karlsruhe-192686"
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-cobol-programmer-zos-mainframe-unisys-1139594"
   },
   {
-    "id": "arbeitnow-remote-technical-support-engineer-l2-paris-110201",
-    "title": "Technical Support Engineer, L2",
-    "company": "Lemonway",
-    "location": "Poste à distance",
+    "id": "remoteok-1139589",
+    "title": "Sales Engineering Director - Emerging Markets",
+    "company": "Zscaler",
+    "location": "EMEA",
     "workType": "Remote",
     "level": "Mid",
     "category": "Backend",
     "tags": [
-      "Operations",
-      "Remote"
+      "programming"
     ],
     "posted": "2026-12-30",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/lemonway/remote-technical-support-engineer-l2-paris-110201"
-  },
-  {
-    "id": "arbeitnow-remote-sps-software-engineer-industrieautomation-80-100-lenzburg-286179",
-    "title": "SPS-Software Engineer Industrieautomation 80-100% (m/w/x)",
-    "company": "Autexis AG",
-    "location": "Homeoffice",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "Process",
-      "Remote"
-    ],
-    "posted": "2026-12-30",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.ch/jobs/companies/autexis-ag/remote-sps-software-engineer-industrieautomation-80-100-lenzburg-286179"
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-sales-engineering-director-emerging-markets-zscaler-1139589"
   },
   {
     "id": "remoteok-1139586",
@@ -517,21 +546,6 @@ export const JOBS = [
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-solution-architect-us-stardog-1139488"
   },
   {
-    "id": "remoteok-1139453",
-    "title": "Implementation Engineer - Identity Threat Detection & Response (Remote, IND)",
-    "company": "CrowdStrike",
-    "location": "Asia",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "DevOps",
-    "tags": [
-      "devops"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-implementation-engineer-identity-threat-detection-response-remote-ind-crowdstrike-1139453"
-  },
-  {
     "id": "remoteok-1139447",
     "title": "Senior Staff Software Engineer (R14418)",
     "company": "Oportun",
@@ -547,19 +561,19 @@ export const JOBS = [
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-staff-software-engineer-r14418-oportun-1139447"
   },
   {
-    "id": "remoteok-1139438",
-    "title": "Solutions Engineer Management (India, Bangalore, Remote)",
-    "company": "Broadcom",
-    "location": "Asia",
+    "id": "remoteok-1139484",
+    "title": "Senior Linux Security Engineer",
+    "company": "eBay",
+    "location": "US Only",
     "workType": "Remote",
-    "level": "Mid",
+    "level": "Senior",
     "category": "DevOps",
     "tags": [
       "devops"
     ],
-    "posted": "2026-12-22",
+    "posted": "2026-12-23",
     "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-solutions-engineer-management-india-bangalore-remote-broadcom-1139438"
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-linux-security-engineer-ebay-1139484"
   },
   {
     "id": "remotive-2091045",
@@ -580,25 +594,5 @@ export const JOBS = [
     "posted": "2026-12-07",
     "source": "Remotive",
     "applyUrl": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045"
-  },
-  {
-    "id": "remotive-2091165",
-    "title": "Full-Stack Developer",
-    "company": "Fluence International, Inc.",
-    "location": "Worldwide",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "AI/ML",
-    "tags": [
-      "admin",
-      "api",
-      "AWS",
-      "backend",
-      "cloud",
-      "docker"
-    ],
-    "posted": "2026-11-29",
-    "source": "Remotive",
-    "applyUrl": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165"
   }
 ];
