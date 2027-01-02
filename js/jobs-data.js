@@ -7,8 +7,8 @@
 'use strict';
 
 export const JOBS_META = {
-  "lastUpdated": "2027-01-01",
-  "fetchedAt": "2027-01-01T03:46:44.932Z",
+  "lastUpdated": "2027-01-02",
+  "fetchedAt": "2027-01-02T03:47:19.029Z",
   "sources": [
     "Remotive (remotive.com/api)",
     "Arbeitnow (arbeitnow.com/api)",
@@ -21,72 +21,50 @@ export const JOB_CATEGORIES = ['Backend', 'Data', 'AI/ML', 'DevOps', 'Full-stack
 
 export const JOBS = [
   {
-    "id": "arbeitnow-remote-data-analytics-engineer-bonn-237718",
-    "title": "Data Analytics Engineer (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
+    "id": "arbeitnow-senior-qa-manager-automation-ai-fully-remote-berlin-42625",
+    "title": "Senior QA Manager Automation & AI - Fully Remote",
+    "company": "SOFTGAMES",
+    "location": "Remote job",
     "workType": "Remote",
-    "level": "Mid",
-    "category": "Data",
+    "level": "Senior+",
+    "category": "AI/ML",
     "tags": [
-      "Customer Cluster Defense & Public Security",
       "Remote"
     ],
     "posted": "2027-01-01",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-data-analytics-engineer-bonn-237718"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/softgames/senior-qa-manager-automation-ai-fully-remote-berlin-42625"
   },
   {
-    "id": "arbeitnow-remote-senior-gca-infrastructure-engineer-bonn-66362",
-    "title": "Senior GCA Infrastructure Engineer (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
+    "id": "arbeitnow-remote-product-manager-agent-platform-88618",
+    "title": "Product Manager, Agent Platform",
+    "company": "0G",
+    "location": "Remote",
     "workType": "Remote",
-    "level": "Senior",
+    "level": "Senior+",
     "category": "DevOps",
     "tags": [
-      "Customer Cluster Defense & Public Security",
-      "Remote"
+      "Product"
     ],
     "posted": "2027-01-01",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-senior-gca-infrastructure-engineer-bonn-66362"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/0g/remote-product-manager-agent-platform-88618"
   },
   {
-    "id": "arbeitnow-remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-274944",
-    "title": "Cloud DevSecOps Engineer – Software Supply Chain Security (m/w/d)",
-    "company": "virtual7 GmbH",
-    "location": "Homeoffice",
+    "id": "arbeitnow-ki-entwickler-fullstack-ki-agenten-und-sprache-in-apps-typescript-oder-python-st",
+    "title": "KI-Entwickler Fullstack – KI-Agenten und Sprache in Apps, TypeScript oder Python (m/w/d)",
+    "company": "Rockstardevelopers GmbH",
+    "location": "Berlin",
     "workType": "Remote",
     "level": "Mid",
-    "category": "DevOps",
+    "category": "Full-stack",
     "tags": [
-      "Customer Cluster Defense & Public Security",
-      "Remote"
-    ],
-    "posted": "2027-01-01",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-cloud-devsecops-engineer-software-supply-chain-security-bonn-274944"
-  },
-  {
-    "id": "arbeitnow-remote-quality-engineer-software-testing-abnahme-koln-152464",
-    "title": "Quality Engineer – Software Testing & Abnahme (w/m/d)",
-    "company": "Timetoact Group",
-    "location": "Köln",
-    "workType": "Remote",
-    "level": "Mid",
-    "category": "Backend",
-    "tags": [
-      "Professional",
-      "Engineering",
       "Remote",
-      "Kontakt Thomas",
-      "intern",
-      "Benefits Standard"
+      "Software Development"
     ],
-    "posted": "2026-12-31",
+    "posted": "2027-01-01",
     "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/timetoact-group/remote-quality-engineer-software-testing-abnahme-koln-152464"
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/rockstardevelopers-gmbh/ki-entwickler-fullstack-ki-agenten-und-sprache-in-apps-typescript-oder-python-stuttgart-31040"
   },
   {
     "id": "arbeitnow-remote-software-test-engineer-bern-281286",
@@ -105,20 +83,49 @@ export const JOBS = [
     "applyUrl": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/remote-software-test-engineer-bern-281286"
   },
   {
-    "id": "arbeitnow-remote-junior-system-engineer-apeldoorn-191996",
-    "title": "Junior System Engineer",
-    "company": "The Trainee Company",
-    "location": "Werken op afstand",
+    "id": "remoteok-1139624",
+    "title": "Applied AI Solution Architect (Remote Opportunity)",
+    "company": "VetsEZ",
+    "location": "US Only",
     "workType": "Remote",
-    "level": "Entry",
-    "category": "Backend",
+    "level": "Senior+",
+    "category": "AI/ML",
     "tags": [
-      "Business & ICT",
-      "Remote"
+      "programming"
     ],
     "posted": "2026-12-31",
-    "source": "Arbeitnow",
-    "applyUrl": "https://www.arbeitnow.nl/jobs/companies/the-trainee-company/remote-junior-system-engineer-apeldoorn-191996"
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-applied-ai-solution-architect-remote-opportunity-vetsez-1139624"
+  },
+  {
+    "id": "remoteok-1139622",
+    "title": "Cybersecurity AI Product Engineer, Software Enterprise Products",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Mid",
+    "category": "AI/ML",
+    "tags": [
+      "devops"
+    ],
+    "posted": "2026-12-31",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-cybersecurity-ai-product-engineer-software-enterprise-products-nvidia-1139622"
+  },
+  {
+    "id": "remoteok-1139621",
+    "title": "Senior Perception Software Engineer",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "workType": "Remote",
+    "level": "Senior",
+    "category": "Backend",
+    "tags": [
+      "programming"
+    ],
+    "posted": "2026-12-31",
+    "source": "Remote OK",
+    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-perception-software-engineer-nvidia-1139621"
   },
   {
     "id": "remoteok-1139602",
@@ -544,21 +551,6 @@ export const JOBS = [
     "posted": "2026-12-24",
     "source": "Remote OK",
     "applyUrl": "https://remoteOK.com/remote-jobs/remote-solution-architect-us-stardog-1139488"
-  },
-  {
-    "id": "remoteok-1139447",
-    "title": "Senior Staff Software Engineer (R14418)",
-    "company": "Oportun",
-    "location": "Asia",
-    "workType": "Remote",
-    "level": "Senior+",
-    "category": "Backend",
-    "tags": [
-      "programming"
-    ],
-    "posted": "2026-12-23",
-    "source": "Remote OK",
-    "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-staff-software-engineer-r14418-oportun-1139447"
   },
   {
     "id": "remoteok-1139484",

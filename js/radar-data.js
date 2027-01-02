@@ -9,9 +9,13 @@
 'use strict';
 
 export const RADAR_META = {
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "cadence": "Reviewed weekly; offers verified against official pages before any amount is published.",
   "updateLog": [
+    {
+      "date": "2027-01-02",
+      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
+    },
     {
       "date": "2027-01-01",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
@@ -55,10 +59,6 @@ export const RADAR_META = {
     {
       "date": "2026-12-22",
       "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
-    },
-    {
-      "date": "2026-12-21",
-      "note": "Auto-update bot: 36 job listings refreshed; 5 new radar signals added; 19 curated entries preserved."
     }
   ]
 };
@@ -67,12 +67,12 @@ export const RADAR_CATEGORIES = ["Models","Agents","Tools","Free credits","Marke
 
 export const RADAR_ENTRIES = [
   {
-    "id": "arxiv-2612-50228v1",
+    "id": "arxiv-2612-51184v1",
     "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
+    "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -81,16 +81,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.50228v1"
+      "url": "https://arxiv.org/abs/2612.51184v1"
     }
   },
   {
-    "id": "arxiv-2612-50226v1",
+    "id": "arxiv-2612-51130v1",
     "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "When Memory Misleads: Learning Task-Conditioned Applicability for Reliable Conversational Memory",
+    "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -99,16 +99,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.50226v1"
+      "url": "https://arxiv.org/abs/2612.51130v1"
     }
   },
   {
-    "id": "arxiv-2612-50218v1",
+    "id": "arxiv-2612-51122v1",
     "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "$μ$AP: Feature Learning with Standard Attention in the Infinite-Width Limit",
+    "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -117,16 +117,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.50218v1"
+      "url": "https://arxiv.org/abs/2612.51122v1"
     }
   },
   {
-    "id": "arxiv-2612-50213v1",
+    "id": "arxiv-2612-51117v1",
     "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "E-CONAN Framework for Evaluating Textual Generative Models",
+    "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -135,16 +135,16 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.50213v1"
+      "url": "https://arxiv.org/abs/2612.51117v1"
     }
   },
   {
-    "id": "arxiv-2612-50198v1",
+    "id": "arxiv-2612-51114v1",
     "date": "2026-12-31",
     "category": "Research",
     "signal": 3,
     "curated": false,
-    "title": "Superhuman AI for real-world multiplayer poker",
+    "title": "Modeling Longitudinal Patient States with an EHR World Model",
     "tags": [
       "arxiv",
       "cs.AI",
@@ -153,7 +153,7 @@ export const RADAR_ENTRIES = [
     "summary": "New arXiv cs.AI paper. Skim the abstract and method before believing benchmark claims.",
     "source": {
       "name": "arXiv",
-      "url": "https://arxiv.org/abs/2612.50198v1"
+      "url": "https://arxiv.org/abs/2612.51114v1"
     }
   },
   {
